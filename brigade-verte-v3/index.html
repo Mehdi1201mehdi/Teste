@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#0e3b28">
+<meta name="theme-color" content="#0b3d2b">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Brigade Verte d'Amiens : relevé des dépôts sauvages pendant la tournée, carte du territoire, rapport prêt à envoyer.">
@@ -19,7 +19,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <link rel="preload" href="assets/fonts/InstrumentSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/JetBrainsMono-500.woff2" as="font" type="font/woff2" crossorigin>
 
 <title>Brigade Verte · Amiens</title>
 
@@ -43,7 +42,7 @@
      Sobre : emblème, identité, vraie progression du chargement. -->
 <div class="splash" id="splash">
   <div class="splashCore" aria-hidden="true">
-    <svg class="splashLogo" id="splashLogo" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#17573a"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
+    <svg class="splashLogo" id="splashLogo" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#11663f"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
     <p class="splashTitle"><span>Police municipale d'Amiens</span><b>Brigade Verte</b></p>
     <div class="splashBar"><i id="splashBar"></i></div>
     <p class="splashNote" id="splashNote">Chargement de la tournée…</p>
@@ -111,7 +110,7 @@
        barre basse (mobile) · rail (tablette, téléphone en paysage) · barre latérale (≥ 1024 px). -->
   <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
     <a class="brand sideBrand" href="#accueil">
-      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#17573a"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
+      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#11663f"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
       <span class="wordmark"><b>Brigade Verte</b> <span>Police municipale · Amiens</span></span>
     </a>
 
@@ -124,7 +123,6 @@
 
     <div class="sideFoot">
       <button type="button" class="sideSettings" data-open-settings aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg><span class="vsLabel">Réglages</span></button>
-      <p class="sideStatus saveStatus" data-save-status data-tone="ok"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg><span class="saveText"><span class="saveWord">Enregistré</span><span class="saveTime"></span></span></p>
     </div>
   </aside>
 
@@ -132,22 +130,20 @@
   <header class="appbar">
     <h1 class="visually-hidden">Brigade Verte Amiens — relevé des dépôts sauvages</h1>
     <a class="brand" href="#accueil" aria-label="Brigade Verte — accueil">
-      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#17573a"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
+      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#11663f"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
       <span class="wordmark" aria-hidden="true"><b>Brigade Verte</b><span>Amiens</span></span>
     </a>
 
     <div class="appbar__title">
       <p class="appbarView" id="appbarView">Accueil</p>
-      <p class="appbarSub" id="appbarSub"></p>
     </div>
 
-    <p class="appbar__status statusPill saveStatus" data-save-status data-tone="ok"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg><span class="saveText"><span class="saveWord">Enregistré</span><span class="saveTime"></span></span></p>
+    <p class="appbar__status statusPill saveStatus" data-save-status data-tone="ok"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"></use></svg><span class="saveWord">Enregistré</span></p>
 
     <button type="button" class="stamp" id="openSettings" aria-haspopup="dialog">
-      <span class="stampLabel">Tournée</span>
       <time id="tourDate" class="stampDate">—</time>
       <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>
-      <span class="visually-hidden">— réglages de la tournée</span>
+      <span class="visually-hidden">, date de tournée et réglages</span>
     </button>
   </header>
 
@@ -194,7 +190,7 @@
       <!-- ─── Vue TERRAIN : composeur de bon de passage ─── -->
       <div class="view view--terrain" id="viewTerrain">
         <div class="composerHead">
-          <p class="eyebrow" id="composerEyebrow">Nouveau bon de passage <span class="mono" id="composerNum">n°1</span></p>
+          <p class="eyebrow" id="composerEyebrow">Nouveau dépôt <b id="composerNum">n°1</b></p>
           <ol class="stages" aria-label="Étapes du bon de passage">
             <li><button type="button" class="stageBtn" data-stage-target="1"><span class="stageDot">1</span><span class="stageName">Lieu</span></button></li>
             <li><button type="button" class="stageBtn" data-stage-target="2"><span class="stageDot">2</span><span class="stageName">Déchets</span></button></li>
@@ -206,47 +202,46 @@
 
           <!-- Étape 1 · LIEU -->
           <fieldset class="stagePane" id="stage1" data-stage="1">
-            <legend class="stageTitle">Où est le dépôt&nbsp;?</legend>
+            <legend class="visually-hidden">Où est le dépôt&nbsp;?</legend>
 
-            <div class="field">
-              <label class="label" for="streetInput">Rue</label>
-              <div class="streetRow">
-                <div class="combo" id="streetCombo">
-                  <svg class="icon comboIcon" aria-hidden="true"><use href="#i-search"></use></svg>
-                  <input id="streetInput" class="input input--combo" autocomplete="off" autocapitalize="off" enterkeyhint="search" spellcheck="false" placeholder="Nom de la rue…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="streetSuggest">
-                  <button type="button" class="comboClear" id="streetClear" aria-label="Effacer la rue" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
-                  <div id="streetSuggest" class="suggest" role="listbox" aria-label="Rues correspondantes"></div>
-                </div>
-                <button type="button" class="chipBtn locateBtn" id="locateBtn"><svg class="icon" aria-hidden="true"><use href="#i-locate"></use></svg><span>Ma position</span></button>
+            <!-- Rue pas encore choisie : la chercher, se localiser ou reprendre la précédente -->
+            <div class="field" id="streetField">
+              <label class="label" for="streetInput">Dans quelle rue&nbsp;?</label>
+              <div class="combo" id="streetCombo">
+                <svg class="icon comboIcon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input id="streetInput" class="input input--combo" autocomplete="off" autocapitalize="off" enterkeyhint="search" spellcheck="false" placeholder="Nom de la rue" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="streetSuggest">
+                <button type="button" class="comboClear" id="streetClear" aria-label="Effacer la rue" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                <div id="streetSuggest" class="suggest" role="listbox" aria-label="Rues correspondantes"></div>
               </div>
               <div class="quickRow">
+                <button type="button" class="chipBtn" id="locateBtn"><svg class="icon" aria-hidden="true"><use href="#i-locate"></use></svg><span>Ma position</span></button>
                 <button type="button" class="chipBtn" id="duplicateLast" hidden><svg class="icon" aria-hidden="true"><use href="#i-corner"></use></svg><span id="duplicateLastLabel">Même adresse</span></button>
               </div>
-              <div class="gpsPanel" id="gpsPanel" role="region" aria-labelledby="gpsPanelTitle" aria-live="polite" hidden></div>
             </div>
+            <div class="gpsPanel" id="gpsPanel" role="region" aria-labelledby="gpsPanelTitle" aria-live="polite" hidden></div>
 
+            <!-- Rue choisie : la plaque, à comparer avec celle du mur -->
             <div class="place" id="placeCard" hidden>
-              <div class="placeMain">
-                <span class="placePin" aria-hidden="true"><svg class="icon"><use href="#i-map-pin"></use></svg></span>
-                <div class="placeText">
-                  <b id="placeStreet">—</b>
-                  <span class="placeQuartier" id="placeQuartier" hidden></span>
-                  <button type="button" class="placeCollecte" id="placeCollecte" hidden></button>
-                  <button type="button" class="sectorTag" id="sectorTag" aria-expanded="false" aria-controls="sectorPicker">
-                    <span class="sectorSwatch" aria-hidden="true"></span><span id="sectorTagText">Secteur ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
-                  </button>
-                </div>
-                <div class="field field--num">
-                  <label class="label" for="numeroRue">N°</label>
-                  <input id="numeroRue" class="input input--num mono" inputmode="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" maxlength="8" placeholder="—" aria-describedby="numHelp">
+              <div class="plates">
+                <p class="plate"><span class="plate__quartier" id="placeQuartier" hidden></span><b id="placeStreet">—</b></p>
+                <div class="plateNum">
+                  <label for="numeroRue">N°<span class="visually-hidden">, facultatif</span></label>
+                  <input id="numeroRue" inputmode="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" maxlength="8" placeholder="–" aria-describedby="numHelp">
                 </div>
               </div>
-              <p class="help" id="numHelp">Numéro facultatif — il affine le secteur quand le réseau est disponible.</p>
+              <p class="visually-hidden" id="numHelp">Le numéro affine le secteur quand le réseau est disponible.</p>
+              <div class="placeInfo">
+                <button type="button" class="sectorTag" id="sectorTag" aria-expanded="false" aria-controls="sectorPicker">
+                  <span class="sectorSwatch" aria-hidden="true"></span><span id="sectorTagText">Secteur ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                </button>
+                <button type="button" class="linkBtn" id="changeStreet">Changer de rue</button>
+              </div>
               <div class="sectorPicker" id="sectorPicker" role="radiogroup" aria-label="Secteur" hidden></div>
+              <button type="button" class="placeCollecte" id="placeCollecte" hidden></button>
             </div>
 
             <div class="field" id="precField">
-              <span class="label" id="precLabel">Emplacement précis <span class="opt">facultatif</span></span>
+              <span class="label" id="precLabel">À quel endroit&nbsp;? <span class="opt">facultatif</span></span>
               <div class="toggles precGrid" role="group" aria-labelledby="precLabel">
                 <button class="toggle precBtn" type="button" data-key="angle" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8a4 4 0 0 1 4-4h12"/><path d="M9 20v-7a4 4 0 0 1 4-4h7"/></svg><span>À l'angle</span></button>
                 <button class="toggle precBtn" type="button" data-key="face" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg><span>En face du n°</span></button>
@@ -257,16 +252,16 @@
                 <button class="toggle precBtn" type="button" data-key="pav" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M9 7V4h6v3"/><path d="M10 15h4"/></svg><span>Pied du PAV</span></button>
               </div>
               <label class="visually-hidden" for="precCustom">Autre précision</label>
-              <input id="precCustom" class="input input--quiet" autocomplete="off" enterkeyhint="done" maxlength="120" placeholder="Autre précision… (ex. près du portail bleu)">
+              <input id="precCustom" class="input input--quiet" autocomplete="off" enterkeyhint="done" maxlength="120" placeholder="Autre précision, ex. près du portail bleu">
             </div>
           </fieldset>
 
           <!-- Étape 2 · DÉCHETS -->
           <fieldset class="stagePane" id="stage2" data-stage="2">
-            <legend class="stageTitle">Qu'avez-vous constaté&nbsp;?</legend>
+            <legend class="visually-hidden">Qu'avez-vous constaté&nbsp;?</legend>
 
             <div class="found" id="foundBox" aria-live="polite">
-              <span class="label" id="wasteChipsLabel">Constaté <span class="foundCount" id="foundCount" hidden></span></span>
+              <span class="label" id="wasteChipsLabel">Déchets constatés <span class="foundCount" id="foundCount" hidden></span></span>
               <div id="wasteChips" class="chips" role="group" aria-labelledby="wasteChipsLabel" data-focus-after="wasteInput"></div>
             </div>
 
@@ -285,7 +280,6 @@
               </div>
             </div>
 
-
             <div class="field famField">
               <span class="label" id="catLabel">Par famille</span>
               <div class="famGrid" id="catTabs" role="group" aria-labelledby="catLabel"></div>
@@ -294,7 +288,7 @@
 
             <div class="lineOut" id="lineOut" hidden>
               <span class="label">Ligne du rapport</span>
-              <p class="lineOutText mono" id="linePreview">—</p>
+              <p class="lineOutText" id="linePreview">—</p>
             </div>
             <div class="dupNote" id="dupNote" role="status" hidden></div>
           </fieldset>
@@ -313,26 +307,26 @@
       <div class="view view--rapport" id="viewRapport" hidden>
         <div class="reportScroll">
           <header class="reportHead">
-            <p class="eyebrow">Rapport de tournée</p>
             <h2 class="viewTitle" id="reportTitle">Îlotage du —</h2>
-            <p class="reportLead" id="reportLead">Relisez le message, ouvrez-le dans votre messagerie pour l'envoyer, puis clôturez la tournée.</p>
+            <div class="reportStats" id="reportStats"></div>
           </header>
 
           <div class="reportEmpty" id="reportEmpty" hidden>
             <div class="emptyArt" aria-hidden="true"><span></span><span></span><span></span></div>
             <h2>Aucun dépôt relevé pour l'instant</h2>
-            <p>Chaque bon de passage enregistré sur le terrain s'ajoute ici, classé par secteur, dans le format du message habituel.</p>
+            <p>Le rapport se rédige tout seul, secteur par secteur, à mesure que vous relevez.</p>
             <button type="button" class="btn btn--primary" data-view-target="terrain"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Relever un premier dépôt</button>
           </div>
 
-          <div class="reportBody rpLayout" id="reportBody">
+          <div class="reportBody rpLayout" id="reportBody" data-tab="message">
+            <!-- Téléphone, tablette : le message ou les bons. Ordinateur : les deux côte à côte. -->
+            <div class="segmented rpTabs" role="group" aria-label="Afficher">
+              <button type="button" data-rp-tab="message" aria-pressed="true">Message</button>
+              <button type="button" data-rp-tab="bons" aria-pressed="false">Bons <span class="navCount">0</span></button>
+            </div>
+
             <!-- Colonne principale (ordinateur : à gauche) -->
             <div class="rpMain">
-              <section class="rpStats" aria-label="Chiffres de la tournée">
-                <div class="reportStats" id="reportStats"></div>
-                <div class="reportQuartiers" id="reportQuartiers" hidden></div>
-              </section>
-
               <section class="ledger" aria-labelledby="ledgerTitle">
                 <div class="sectionHead">
                   <h2 id="ledgerTitle" tabindex="-1">Bons de passage</h2>
@@ -369,6 +363,7 @@
                   <button type="button" class="btn btn--secondary" id="ledgerReset"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg><span>Effacer la recherche et le filtre</span></button>
                 </div>
               </section>
+              <details class="reportQuartiers" id="reportQuartiers" hidden></details>
             </div>
 
             <!-- Colonne du message (ordinateur : à droite, collante) -->
@@ -381,17 +376,17 @@
                 <div class="docTo">
                   <label class="docLabel" for="mailTo">Destinataire</label>
                   <div class="docToField">
-                    <input id="mailTo" class="docToInput" type="text" inputmode="email" enterkeyhint="done" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Adresse du service destinataire" aria-describedby="mailToNote mailToHelp">
+                    <input id="mailTo" class="docToInput" type="text" inputmode="email" enterkeyhint="done" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Adresse du service" aria-describedby="mailToNote mailToHelp">
                     <svg class="icon docToIcon" aria-hidden="true"><use href="#i-pencil"></use></svg>
                   </div>
-                  <p class="docToHelp" id="mailToHelp">Mémorisé sur cet appareil. Plusieurs adresses : séparez-les par une virgule.</p>
+                  <p class="docToHelp" id="mailToHelp">À saisir une seule fois. Plusieurs adresses : séparez-les par une virgule.</p>
                 </div>
                 <p class="docToNote" id="mailToNote" hidden></p>
                 <div class="docHead">
                   <span class="docLabel">Objet</span>
                   <span id="docSubject" class="docSubject">Dépôts sauvages</span>
                 </div>
-                <div id="mail" class="docBody mono" spellcheck="false" aria-label="Texte du message"></div>
+                <div id="mail" class="docBody" spellcheck="false" aria-label="Texte du message"></div>
                 <div class="docTools">
                   <button class="linkBtn" id="editMail" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg><span>Modifier le texte</span></button>
                   <button class="linkBtn" id="resetMail" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg><span>Rétablir le texte automatique</span></button>
@@ -403,7 +398,14 @@
                 <button class="btn btn--line" id="openMailWeb" type="button" title="Outlook sur le web, sans application"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><span>Outlook Web</span></button>
                 <button class="btn btn--line" id="copyMail" type="button" aria-label="Copier le message"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Copier</span></button>
               </div>
-              <p class="sendStatus" id="sendStatus" role="status" aria-live="polite" hidden></p>
+              <section class="sent" id="sentAsk" role="status" aria-labelledby="sentAskTitle" hidden>
+                <h2 id="sentAskTitle">Le message est parti&nbsp;?</h2>
+                <p id="sendStatus"></p>
+                <div class="sent__actions">
+                  <button type="button" class="btn btn--primary" id="sentYes">Oui, clôturer la tournée</button>
+                  <button type="button" class="btn btn--line" id="sentNo">Pas encore</button>
+                </div>
+              </section>
               <div class="sendFallback" id="sendFallback" role="region" aria-labelledby="sendFallbackTitle" hidden>
                 <p class="sendFallbackTitle" id="sendFallbackTitle">Outlook ne s'est pas ouvert&nbsp;?</p>
                 <p class="sendFallbackText" id="sendFallbackText">Choisissez une autre façon d'envoyer ce rapport.</p>
@@ -413,14 +415,14 @@
                   <button class="btn btn--line" id="fallbackCopy" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Copier</span></button>
                 </div>
               </div>
-              <p class="sendNote">Outlook s'ouvre avec le message prérempli, secteurs en <b>gras</b>&nbsp;: vérifiez-le puis envoyez-le depuis Outlook. Le message est aussi copié&nbsp;: collez-le si votre messagerie l'affiche mal.</p>
+              <p class="sendNote">Outlook s'ouvre avec le message prérempli, à relire avant l'envoi. Il est aussi copié, à coller si votre messagerie l'affiche mal.</p>
 
               <section class="closeTour" aria-labelledby="closeTourTitle">
                 <div>
                   <h2 id="closeTourTitle">Fin de tournée</h2>
-                  <p>Une fois le message envoyé depuis votre messagerie, clôturez pour repartir de zéro. Les bons seront effacés de cet appareil.</p>
+                  <p>Le message est parti&nbsp;? Clôturez pour repartir de zéro. Les bons seront effacés de cet appareil.</p>
                 </div>
-                <button class="btn btn--danger closeTour__btn" id="clearAllBps" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg>Clôturer la tournée</button>
+                <button class="btn btn--line closeTour__btn" id="clearAllBps" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg>Clôturer la tournée</button>
               </section>
             </div>
           </div>
@@ -433,19 +435,19 @@
           <div class="colWrap">
           <header class="collecteHead">
             <div>
-              <p class="eyebrow">Jour de collecte</p>
               <h2 class="viewTitle">Quand passe la benne&nbsp;?</h2>
-              <p class="collecteLead">Ordures ménagères et poubelle jaune, à l'adresse près.</p>
             </div>
-            <p class="colWeekNow"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span id="colWeekNow"></span></p>
+            <p class="colWeekNow" id="colWeekNow"></p>
           </header>
+
+          <p class="colDoubt" id="colDoubt" hidden>Fin d'année : les semaines 53 et 1 sont toutes les deux impaires. Pour une collecte une semaine sur deux, vérifiez la date sur <a href="https://www.amiens.fr/mjdc" target="_blank" rel="noopener">amiens.fr/mjdc</a>.</p>
 
           <form class="colForm" id="colForm" role="search" aria-label="Chercher un jour de collecte" novalidate>
             <div class="field colRueField">
               <label class="label" for="colInput">Rue d'Amiens ou commune</label>
               <div class="combo" id="colCombo">
                 <svg class="icon comboIcon" aria-hidden="true"><use href="#i-search"></use></svg>
-                <input id="colInput" type="search" class="input input--combo" autocomplete="off" autocapitalize="off" enterkeyhint="search" spellcheck="false" placeholder="Rue Jules Barni, Longueau…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="colSuggest" aria-describedby="colHelp">
+                <input id="colInput" type="search" class="input input--combo" autocomplete="off" autocapitalize="off" enterkeyhint="search" spellcheck="false" placeholder="Rue ou commune" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="colSuggest" aria-describedby="colHelp">
                 <button type="button" class="comboClear" id="colClear" aria-label="Effacer la recherche" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
                 <div id="colSuggest" class="suggest" role="listbox" aria-label="Rues et communes"></div>
               </div>
@@ -461,7 +463,6 @@
           <div class="colRecent" id="colRecent" hidden></div>
 
           <div class="colEmpty empty" id="colEmpty">
-            <div class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></div>
             <h3>Des sacs sur le trottoir&nbsp;?</h3>
             <p>Cherchez la rue ou la commune : si la collecte passe le lendemain, ce n'est pas un dépôt sauvage.</p>
             <p class="colLegend" aria-hidden="true"><span><span class="bin bin--om"></span>Ordures ménagères</span><span><span class="bin bin--tri"></span>Poubelle jaune</span></p>
@@ -471,7 +472,7 @@
           <div class="colResult" id="colResult" aria-live="polite"></div>
 
           <details class="colRules">
-            <summary><span class="colRules__title">Jours fériés et semaines paires</span><span class="colRules__week" id="colRulesWeek"></span><svg class="icon colRules__chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+            <summary><span class="colRules__title">Jours fériés et semaines paires</span><svg class="icon colRules__chev" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
             <div class="colRules__body">
               <p>Les jours fériés sont collectés normalement, <b>sauf le 1<sup>er</sup> janvier, le 1<sup>er</sup> mai et le 25 décembre</b>. À Amiens, la collecte de ces jours-là a lieu le mercredi de la même semaine ; dans les autres communes, le lendemain. À Amiens, quand ce jour tombe un mercredi ou un dimanche, l'application indique «&nbsp;férié — à vérifier&nbsp;».</p>
               <p>« Semaines paires » : numérotation officielle des semaines (ISO 8601). <span id="colWeek"></span></p>

@@ -159,9 +159,6 @@
   animation: ticketIn var(--t) var(--ease-out) both;
 }
 
-.found.has-items {
-  animation: rise var(--t) var(--ease-out);
-}
 
 /* Toast d'alerte : petit balancement horizontal (feedback d'erreur, 360 ms) */
 @keyframes toastNudge {

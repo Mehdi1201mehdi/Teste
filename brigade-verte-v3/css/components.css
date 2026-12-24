@@ -73,13 +73,7 @@
   border-color: var(--glow);
   background: rgba(199, 242, 107, 0.06);
 }
-.stampLabel {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--track-label);
-  color: var(--slate-muted);
-}
+
 .stampDate {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
@@ -218,24 +212,12 @@
 .stagePane.is-active {
   display: block;
 }
-.stageTitle {
-  display: block;
-  margin: var(--s4) 0 var(--s4);
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: var(--fs-lg);
-  letter-spacing: -0.02em;
-  line-height: var(--lh-tight);
-}
 
 /* ──────────────────────────────── Champs ─────────────────────────────────── */
 .field {
   margin-top: var(--s5);
 }
-.stageTitle + .field,
-.stageTitle + .found {
-  margin-top: 0;
-}
+
 .label {
   display: flex;
   align-items: baseline;
@@ -605,52 +587,7 @@
 }
 
 /* ─────────────────────────────── Carte « lieu » ──────────────────────────── */
-.place {
-  margin-top: var(--s4);
-  padding: var(--s3);
-  border-radius: var(--r);
-  background: var(--sheet-raised);
-  border: 1.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-.placeMain {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-}
-.placePin {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-sm);
-  display: grid;
-  place-items: center;
-  background: var(--signal);
-  color: var(--signal-ink);
-  flex: 0 0 auto;
-}
-.placeText {
-  flex: 1;
-  min-width: 0;
-}
-.placeText b {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: var(--fs-md);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  /* Coupe entre les mots, puis à la syllabe (fr) — jamais « Rochefouca / uld » */
-  overflow-wrap: break-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-}
-.placeQuartier {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--ink-2);
-}
+
 .sectorTag {
   margin-top: 4px;
   display: inline-flex;
@@ -677,20 +614,6 @@
 }
 .sectorTag .auto {
   color: var(--muted);
-}
-.field--num {
-  margin: 0;
-  width: 92px;
-  flex: 0 0 auto;
-}
-.field--num .label {
-  margin-bottom: 4px;
-}
-.input--num {
-  min-height: var(--tap);
-  padding: 0 var(--s3);
-  text-align: center;
-  font-size: var(--fs-md);
 }
 
 .sectorPicker {
@@ -884,128 +807,9 @@
 .catTabs::-webkit-scrollbar {
   display: none;
 }
-.catTab {
-  flex: 0 0 auto;
-  min-height: 40px;
-  padding: 0 var(--s3);
-  border-radius: var(--r-pill);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--muted);
-  scroll-snap-align: start;
-  white-space: nowrap;
-  border: 1px solid transparent;
-}
-.catTab:hover {
-  color: var(--ink);
-}
-.catTab[aria-selected="true"] {
-  color: var(--ink);
-  border-color: var(--ink);
-  background: var(--sheet);
-}
 
 /* ──────────────────────────── Ticket (bon de passage) ────────────────────── */
 /* Un BP = un talon perforé : le numéro vit dans le talon, le contenu à droite. */
-.ticket {
-  --sec: var(--sec-none);
-  position: relative;
-  display: grid;
-  grid-template-columns: 58px 1fr;
-  border-radius: var(--r);
-  background: var(--sheet-raised);
-  border: 1px solid var(--line);
-  box-shadow: var(--e1);
-  overflow: hidden;
-}
-.ticketStub {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  background: var(--sec);
-  color: #fff;
-}
-.ticketStub::after {
-  /* perforation */
-  content: "";
-  position: absolute;
-  right: -1px;
-  top: 8px;
-  bottom: 8px;
-  border-right: 2px dotted var(--sheet-raised);
-}
-.ticketStub small {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-}
-.ticketStub b {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1;
-}
-.ticketBody {
-  min-width: 0;
-  padding: var(--s3) var(--s3) var(--s3) var(--s4);
-}
-.ticketAddr {
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: var(--fs-md);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-}
-.ticketMeta {
-  margin-top: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1) var(--s3);
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-.ticketWaste {
-  margin-top: var(--s2);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.ticketWaste span {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--signal-tint);
-  color: var(--signal-strong);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
-.ticketActions {
-  display: flex;
-  gap: var(--s1);
-  margin-top: var(--s3);
-  padding-top: var(--s2);
-  border-top: 1px dashed var(--line);
-}
-.ticketActions .linkBtn {
-  min-height: 40px;
-  padding: 0 var(--s2);
-  font-size: var(--fs-sm);
-}
-.ticketActions .linkBtn--danger {
-  margin-left: auto;
-  color: var(--danger);
-}
-.ticket.is-preview {
-  box-shadow: var(--e2);
-  border-color: var(--ink);
-}
-.ticket.is-editing {
-  outline: 2px solid var(--info);
-  outline-offset: 2px;
-}
 
 .lineOut {
   margin-top: var(--s5);
@@ -1153,354 +957,20 @@
   font-size: var(--fs-xl);
   font-weight: 700;
 }
-.reportStats {
-  margin-top: var(--s5);
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: end;
-  gap: var(--s5);
-}
-.stat b {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-hero);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-.stat span {
-  display: block;
-  margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--track-label);
-  color: var(--muted);
-}
-.stat--signal b {
-  color: var(--signal);
-}
-.sectorBreak {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 6px;
-  min-width: 0;
-}
-.sectorBreak ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 10px;
-}
-.sectorBreak li {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  color: var(--ink-2);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.sectorBreak li::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  transform: rotate(45deg);
-  background: var(--sec);
-}
-
-.sectorBar {
-  display: flex;
-  height: 8px;
-  gap: 2px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--paper-2);
-}
-.sectorBar i {
-  display: block;
-  background: var(--sec);
-  flex-grow: var(--n);
-  flex-basis: 0;
-  transition: flex-grow var(--t-slow) var(--ease-out);
-}
-
-.reportBody {
-  margin-top: var(--s6);
-}
 
 /* Répartition par quartier officiel */
-.reportQuartiers {
-  margin-top: var(--s5);
-}
-.reportQuartiers ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1);
-}
-.reportQuartiers li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  min-height: 32px;
-  padding: 0 4px 0 var(--s3);
-  border-radius: var(--r-pill);
-  background: var(--sheet-raised);
-  border: 1px solid var(--line);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-}
-.reportQuartiers li b {
-  min-width: 24px;
-  height: 24px;
-  padding: 0 6px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: var(--r-pill);
-  background: var(--signal-tint);
-  color: var(--signal-strong);
-  font-size: var(--fs-micro);
-}
 
 /* Document — le message tel qu'il partira */
-.doc {
-  border-radius: var(--r);
-  background: var(--sheet-raised);
-  border: 1px solid var(--line);
-  box-shadow: var(--e2);
-  overflow: hidden;
-}
-.docHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-  padding: var(--s3) var(--s4);
-  border-bottom: 1px solid var(--line);
-  background: var(--sheet);
-}
-.docLabel {
-  font-size: var(--fs-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--track-label);
-  color: var(--muted);
-}
-.docSubject {
-  font-weight: 600;
-  font-size: var(--fs-sm);
-  flex: 1;
-  min-width: 0;
-}
-.docState {
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: #e6eefb;
-  color: var(--info);
-  font-size: var(--fs-micro);
-  font-weight: 600;
-}
-.docBody {
-  padding: var(--s4);
-  white-space: pre-wrap;
-  font-size: var(--fs-sm);
-  line-height: 1.7;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-  min-height: 120px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(1.7em - 1px),
-    rgba(17, 25, 21, 0.045) calc(1.7em - 1px),
-    rgba(17, 25, 21, 0.045) 1.7em
-  );
-  background-position: 0 var(--s4);
-}
-.docBody[contenteditable="true"] {
-  background-color: #fffdf2;
-  box-shadow: inset 3px 0 0 var(--info);
-  cursor: text;
-}
-.docTools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1);
-  padding: var(--s2) var(--s3);
-  border-top: 1px dashed var(--line);
-}
-.docTools .linkBtn[aria-pressed="true"] {
-  background: var(--info);
-  color: #fff;
-}
 
 /* Destinataire(s) — mémorisé sur l'appareil */
-.docTo {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  padding: var(--s2) var(--s4);
-  border-bottom: 1px solid var(--line);
-  background: var(--sheet);
-}
-.docToInput {
-  flex: 1;
-  min-width: 0;
-  min-height: 40px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--ink);
-}
-.docToInput::placeholder { color: var(--muted); font-weight: 500; }
-.docToInput:focus-visible { outline: none; }
-.docTo:focus-within { box-shadow: inset 0 -2px 0 var(--info); }
-.docToInput[aria-invalid="true"] { color: var(--danger); }
-.docToNote {
-  padding: 6px var(--s4);
-  font-size: var(--fs-xs);
-  color: var(--danger);
-  background: var(--danger-tint);
-  border-bottom: 1px solid var(--line);
-}
-.docToNote[data-tone="info"] { color: var(--info); background: #e6eefb; }
-.mailSector u { text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
 
 /* Replis d'envoi : proposés quand l'appli ne s'est pas ouverte */
-.sendFallback {
-  margin-top: var(--s3);
-  padding: var(--s3);
-  border-radius: var(--r);
-  border: 1.5px solid var(--line);
-  border-left: 4px solid #b7791f;
-  background: var(--sheet-raised);
-}
-.sendFallbackTitle { font-weight: 700; font-size: var(--fs-base); }
-.sendFallbackText { margin-top: 2px; font-size: var(--fs-sm); color: var(--ink-2); }
-.sendFallbackActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2);
-  margin-top: var(--s3);
-}
-.sendFallbackActions .btn { flex: 1 1 9rem; min-height: var(--tap); padding: 0 var(--s3); white-space: nowrap; }
-.sendNote {
-  margin-top: var(--s3);
-  font-size: var(--fs-xs);
-  line-height: var(--lh);
-  color: var(--muted);
-}
-.sendNote b { color: var(--ink-2); }
 
-.sendBar {
-  position: sticky;
-  bottom: 0;
-  z-index: 4;
-  display: flex;
-  gap: var(--s2);
-  margin: var(--s4) calc(var(--s4) * -1) 0;
-  padding: var(--s3) var(--s4);
-  padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-.sendBar .btn--line {
-  padding: 0 var(--s4);
-}
 /* Toujours sur deux lignes : l'envoi Outlook pleine largeur, puis Copier et
    Outlook Web côte à côte (le panneau desktop fait 452 px : même besoin). */
-.sendBar {
-  flex-wrap: wrap;
-}
-.sendBar .btn--primary {
-  flex: 1 1 100%;
-}
-.sendBar .btn--line {
-  flex: 1;
-  min-height: var(--tap);
-}
-
-.sectionHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: var(--s7) 0 var(--s3);
-}
-.sectionHead h2 {
-  font-size: var(--fs-md);
-}
-.tickets {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-}
-.ticketGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-}
-.ticketGroup + .ticketGroup {
-  margin-top: var(--s3);
-}
-.ticketGroupHead {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--track-label);
-  color: var(--ink-2);
-}
-.ticketGroupHead::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-
-.closeTour {
-  margin-top: var(--s7);
-  padding: var(--s4);
-  border-radius: var(--r);
-  border: 1.5px dashed rgba(180, 35, 24, 0.4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s3);
-}
-.closeTour h2 {
-  font-size: var(--fs-base);
-}
-.closeTour p {
-  margin-top: 2px;
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
 
 /* État vide du rapport */
-.reportEmpty {
-  margin-top: var(--s7);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s3);
-}
-.reportEmpty h2 {
-  font-size: var(--fs-lg);
-}
-.reportEmpty p {
-  max-width: 34ch;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  margin-bottom: var(--s3);
-}
+
 .emptyArt {
   position: relative;
   width: 132px;
@@ -1855,17 +1325,7 @@ dialog::backdrop {
   background: var(--signal-tint);
   border-color: color-mix(in srgb, var(--signal) 40%, transparent);
 }
-.colStreamText b {
-  display: block;
-  font-size: var(--fs-sm);
-  font-weight: 650;
-}
-.colStreamText span {
-  display: block;
-  margin-top: 1px;
-  font-size: var(--fs-base);
-  color: var(--ink);
-}
+
 /* Pictogramme de bac : cuve + couvercle, dessiné en CSS (léger, net à toute taille) */
 .bin {
   position: relative;
@@ -1991,41 +1451,6 @@ dialog::backdrop {
 }
 
 /* Ligne « collecte » dans la carte du lieu (Terrain) */
-.placeCollecte {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 4px 6px;
-  margin-top: 6px;
-  min-height: 32px;
-  padding: 2px 0;
-  text-align: left;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--ink-2);
-  border-radius: var(--r-xs);
-}
-.placeCollecte .icon {
-  width: 15px;
-  height: 15px;
-  margin-top: 2px;
-  color: var(--brand);
-}
-.placeCollecte:hover span {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.placeToday {
-  grid-column: 2;
-  justify-self: start;
-  padding: 1px 8px;
-  white-space: nowrap;
-  border-radius: var(--r-pill);
-  background: var(--signal-tint);
-  color: var(--signal-strong);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-}
 
 /* ─────────────────────────── Doublon probable ────────────────────────────
    Avertit sans bloquer : l'agent peut avoir deux dépôts à la même adresse. */
@@ -2066,12 +1491,6 @@ dialog::backdrop {
   margin-left: calc(var(--s2) * -1);
   color: var(--signal-strong);
   font-weight: 650;
-}
-.ticket:focus {
-  outline: none;
-}
-.ticket.is-flash {
-  animation: ticketFlash 1.4s var(--ease-out);
 }
 
 /* ─────────────────────────────────── Toast ─────────────────────────────────
@@ -2178,7 +1597,6 @@ dialog::backdrop {
 .gpsPanel.is-compact .gpsNum { margin-top: var(--s1); }
 #stageNextLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-
 /* ==========================================================================
    Ergonomie terrain (audit 11/2026)
    · cibles tactiles ≥ 44 px partout (gants, pouce) — 48 px pour les actions ;
@@ -2189,12 +1607,9 @@ dialog::backdrop {
 .stamp,
 .chipBtn,
 .chip,
-.catTab,
 .linkBtn,
-.ticketActions .linkBtn,
 .gpsMore > summary,
 .colRules summary,
-.placeCollecte,
 .toastAction,
 .sectorTag {
   min-height: 44px;
@@ -2208,21 +1623,10 @@ dialog::backdrop {
   position: absolute;
   inset: -8px -4px;
 }
-.docToInput,
-.input--quiet,
-.docBody[contenteditable="true"] {
+.input--quiet{
   font-size: max(16px, 1em);
 }
-.ticketActions {
-  flex-wrap: wrap;
-}
-.ticketActions .linkBtn--danger {
-  min-width: 44px;
-  justify-content: center;
-}
-.docTo {
-  scroll-margin-top: calc(var(--bar-h) + 16px);
-}
+
 @media (max-width: 359px) {
   #stageBack span {
     display: none;
@@ -2239,12 +1643,7 @@ dialog::backdrop {
 .chips .chip {
   min-height: 44px;
 }
-.docTo {
-  min-height: 52px;
-}
-.docToInput {
-  min-height: 44px;
-}
+
 .brand {
   min-width: 44px;
   min-height: 44px;
@@ -2256,4 +1655,26 @@ dialog::backdrop {
     outline: 2px solid CanvasText;
     outline-offset: 2px;
   }
+}
+
+/* Numéro d'un bon, à la couleur de son secteur (Accueil, Rapports) */
+.bpNum {
+  flex: 0 0 auto;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: var(--sec);
+  color: #fff;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-b);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Champ de numéro court (Collecte) */
+.input--num {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }

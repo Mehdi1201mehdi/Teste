@@ -14,11 +14,13 @@ import { toast, confirmDialog, replay } from "./ui.js";
 import { go } from "./router.js";
 import * as map from "./map.js";
 
-let hooks = { changed: () => {}, edit: () => {} };
+let hooks = { changed: () => {}, edit: () => {}, dropEdit: () => {} };
 
 /* ─── État de la liste (recherche, filtre, tri, détails dépliés) ─── */
 const ledger = { q: "", sector: "all", sort: "sector" };
 const SORTS = ["sector", "recent", "old"];
+/** Au-delà de ce nombre de bons, la recherche, le filtre et le tri apparaissent. */
+const TOOLS_FROM = 5;
 /** Bons dont la consultation détaillée est dépliée (par identifiant stable). */
 const openKeys = new Set();
 const keyOf = (bp, i) => (bp && bp.id) || `idx-${i}`;
@@ -33,9 +35,12 @@ export function sectorBarHtml(counts) {
   return counts.map(({ s, n }) => `<i class="s-${s}" style="--n:${n};${secStyle(s)}" title="${esc(TITRE[s])} : ${n}"></i>`).join("");
 }
 
-function statHtml(label, value, meta = "") {
-  // Ligne de sous-titre toujours présente : les valeurs restent alignées d'une tuile à l'autre.
-  return `<div class="stat"><span class="stat__label">${label}</span><b class="stat__value">${value}</b>${meta ? `<span class="stat__meta">${meta}</span>` : `<span class="stat__meta" aria-hidden="true">&nbsp;</span>`}</div>`;
+/* ─── Message ou bons ───
+   Téléphone et tablette : un seul des deux à la fois (css/rapport.css) ; sur
+   ordinateur les deux colonnes sont affichées et les onglets masqués. */
+function showTab(tab) {
+  $("reportBody").dataset.tab = tab;
+  document.querySelectorAll(".rpTabs [data-rp-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rpTab === tab)));
 }
 
 export function renderReport() {
@@ -43,24 +48,14 @@ export function renderReport() {
   $("reportTitle").textContent = state.date ? `Îlotage du ${dateFr(state.date)}` : "Îlotage du jour";
   $("reportEmpty").hidden = n > 0;
   $("reportBody").hidden = n === 0;
-  $("reportLead").hidden = n === 0;
 
   // Indicateurs honnêtes : 1 bon = 1 dépôt = 1 ligne du rapport.
   const counts = sectorCounts();
   const streets = new Set(state.bps.map((b) => b.rue)).size;
   const wastes = state.bps.reduce((sum, b) => sum + (b.wastes || []).length, 0);
   $("reportStats").innerHTML = n
-    ? `<div class="statGrid">
-         ${statHtml("Dépôts relevés", n, n > 1 ? "bons de passage" : "bon de passage")}
-         ${statHtml("Rues distinctes", streets)}
-         ${statHtml("Secteurs concernés", `${counts.length}<small> / 5</small>`)}
-         ${statHtml("Déchets relevés", wastes)}
-       </div>
-       <div class="sectorBreak">
-         <span class="sectorBreak__label">Répartition par secteur</span>
-         <div class="sectorBar" aria-hidden="true">${sectorBarHtml(counts)}</div>
-         <ul>${counts.map(({ s, n: k }) => `<li style="${secStyle(s)}">${esc(sectorName(s))} <b>${k}</b></li>`).join("")}</ul>
-       </div>`
+    ? `<p>${plural(n, "dépôt")}, ${plural(streets, "rue")}, ${plural(wastes, "déchet")}, ${counts.length} ${counts.length > 1 ? "secteurs" : "secteur"} sur 5</p>
+       <div class="sectorBar" aria-hidden="true">${sectorBarHtml(counts)}</div>`
     : "";
 
   // Répartition par quartier officiel
@@ -71,8 +66,8 @@ export function renderReport() {
   });
   const qList = [...qCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"));
   $("reportQuartiers").hidden = !n || !map.quartiersReady();
-  $("reportQuartiers").innerHTML = `<span class="label">Par quartier</span><ul>${qList
-    .map(([q, k]) => `<li><span>${esc(q)}</span><b class="mono">${k}</b></li>`)
+  $("reportQuartiers").innerHTML = `<summary>Dépôts par quartier</summary><ul>${qList
+    .map(([q, k]) => `<li><span>${esc(q)}</span><b>${k}</b></li>`)
     .join("")}</ul>`;
 
   // Document
@@ -81,6 +76,8 @@ export function renderReport() {
   if (mailEl.getAttribute("contenteditable") !== "true") mailEl.innerHTML = buildEmailBody(mailText()).previewHtml;
   const to = $("mailTo");
   if (document.activeElement !== to) to.value = state.mailTo || "";
+  // L'aide ne sert qu'à la première saisie : ensuite l'adresse est mémorisée.
+  $("mailToHelp").hidden = !!state.mailTo;
   $("docSubject").textContent = mailSubject();
   $("docState").hidden = !state.mailCustom;
   $("resetMail").hidden = !state.mailCustom;
@@ -124,7 +121,6 @@ function tickets(items, level) {
         index: i,
         address: adresseText(bp),
         quartier: map.quartierOfStreet(bp.rue),
-        actions: true,
         editing: state.editing === i,
         open: openKeys.has(keyOf(bp, i)),
         level,
@@ -215,7 +211,9 @@ function renderLedger() {
     const where = ledger.sector !== "all" ? ` dans le secteur ${sectorName(ledger.sector)}` : "";
     $("ledgerEmptyText").textContent = norm(ledger.q) ? `Aucun bon ne correspond à « ${ledger.q.trim()} »${where}.` : `Aucun bon${where}.`;
   }
-  $("ledgerTools").hidden = total === 0;
+  // Peu de bons : tout se voit d'un coup d'œil, les outils ne feraient qu'encombrer.
+  $("ledgerTools").hidden = total <= TOOLS_FROM && !filtered && ledger.sort === "sector";
+  $("ledgerCount").hidden = !filtered;
 }
 
 function toggleDetails(i) {
@@ -245,6 +243,7 @@ export function revealBp(i) {
   const bp = state.bps[i];
   if (bp && !matches(bp)) resetLedgerFilters();
   if (bp && !$("bp-" + i)) renderLedger();
+  showTab("bons");
   go("rapport");
   requestAnimationFrame(() => {
     const t = $("bp-" + i);
@@ -253,6 +252,14 @@ export function revealBp(i) {
     t.focus({ preventScroll: true });
     replay(t, "is-flash");
   });
+}
+
+/** Ouvre la liste des bons d'un secteur ("all" : toute la tournée). */
+export function revealSector(sector) {
+  resetLedgerFilters();
+  ledger.sector = sector;
+  showTab("bons");
+  go("rapport");
 }
 
 /**
@@ -327,28 +334,44 @@ function delBp(i) {
   });
 }
 
-async function clearTour() {
+/**
+ * Clôture : confirmée, puis annulable quelques secondes. `sent` : l'agent vient
+ * de répondre que le message est parti, on ne lui fait pas cocher la case.
+ */
+async function clearTour({ sent = false } = {}) {
   const n = state.bps.length;
-  if (!n) return toast("Aucun bon à effacer — la tournée est déjà vide.");
+  if (!n) return toast("Aucun bon à effacer : la tournée est déjà vide.");
   const ok = await confirmDialog({
     title: "Clôturer la tournée ?",
-    text: `${plural(n, "bon de passage", "bons de passage")} ${n > 1 ? "seront supprimés" : "sera supprimé"} de cet appareil. Cette action est définitive.`,
-    check: "J'ai envoyé ou sauvegardé le message.",
-    ok: "Clôturer et tout effacer",
+    text: `${plural(n, "bon de passage", "bons de passage")} ${n > 1 ? "seront effacés" : "sera effacé"} de cet appareil.`,
+    check: sent ? "" : "J'ai envoyé ou sauvegardé le message.",
+    ok: "Clôturer",
   });
   if (!ok) return;
+  const before = { bps: state.bps, mailCustom: state.mailCustom, staleSince: state.staleSince };
+  // Un bon rouvert en modification n'existe plus : sa saisie est abandonnée avec lui.
+  if (state.editing != null) hooks.dropEdit();
   state.bps = [];
   invalidateMail();
-  state.editing = null;
   openKeys.clear();
   resetLedgerFilters();
-  $("sendStatus").hidden = true;
-  hooks.changed({ reset: true });
-  go("terrain", 1);
+  askSent("");
+  showTab("message");
+  hooks.changed({});
+  go("accueil");
   save();
-  // Prêt pour la tournée suivante (sans ouvrir le clavier de force sur mobile).
-  (window.matchMedia("(pointer: coarse)").matches ? $("panel") : $("streetInput")).focus({ preventScroll: true });
-  toast("Tournée clôturée — prêt pour la prochaine.", null, "ok");
+  toast("Tournée clôturée.", {
+    label: "Annuler",
+    onClick: () => {
+      // Un bon relevé entre-temps est conservé, à la suite des anciens.
+      state.bps = [...before.bps, ...state.bps];
+      state.mailCustom = before.mailCustom;
+      state.staleSince = before.staleSince;
+      hooks.changed({});
+      save();
+      toast("Clôture annulée : vos bons sont de retour.", null, "ok");
+    },
+  }, "warn");
 }
 
 /* ─── Envoi ───
@@ -437,24 +460,25 @@ function showFallback(text) {
  */
 export function showOutlookAndroidFailed() {
   rememberAndroidMailto();
+  showTab("message");
   showFallback(
     "L'appli Outlook n'a pas pu s'ouvrir directement sur ce téléphone. Touchez « Autre messagerie », choisissez Outlook puis « Toujours » : les prochains envois l'ouvriront directement.",
   );
 }
 
-/** Message d'état sous la barre d'envoi : jamais « envoyé », seulement « ouvert ». */
-function showSendStatus(text) {
-  const st = $("sendStatus");
-  clearTimeout(st._t);
-  st.textContent = text;
-  st.hidden = !text;
-  if (text) st._t = setTimeout(() => (st.hidden = true), 15000);
+/**
+ * La messagerie s'est ouverte : au retour, l'agent dit lui-même si le message est
+ * parti. L'application ne peut pas le savoir et ne l'affirme donc jamais.
+ */
+function askSent(text) {
+  $("sendStatus").textContent = text;
+  $("sentAsk").hidden = !text;
 }
 
 const OPENED = {
-  app: { btn: "Messagerie ouverte", text: "Messagerie ouverte avec le message prérempli : vérifiez-le puis envoyez-le depuis Outlook. Pensez ensuite à clôturer la tournée." },
-  web: { btn: "Outlook Web ouvert", text: "Outlook Web ouvert avec le message prérempli : vérifiez-le puis envoyez-le depuis Outlook. Pensez ensuite à clôturer la tournée." },
-  mailto: { btn: "Messagerie ouverte", text: "Messagerie ouverte avec le message prérempli : vérifiez-le puis envoyez-le. Pensez ensuite à clôturer la tournée." },
+  app: { btn: "Outlook ouvert", text: "Votre messagerie s'est ouverte avec le rapport. Si vous l'avez envoyé, clôturez la tournée." },
+  web: { btn: "Ouvert", text: "Outlook Web s'est ouvert avec le rapport. Si vous l'avez envoyé, clôturez la tournée." },
+  mailto: { btn: "Ouvert", text: "Votre messagerie s'est ouverte avec le rapport. Si vous l'avez envoyé, clôturez la tournée." },
 };
 
 /**
@@ -476,7 +500,7 @@ async function sendVia(channel, { fromFallback = false, btn = null } = {}) {
   const plan = openEmailClient(channel, m, {
     onNotOpened: (p) => {
       restoreButton(btn);
-      showSendStatus("");
+      askSent("");
       showFallback(
         p.kind === "app"
           ? "L'appli Outlook ne semble pas installée (ou le lien a été bloqué). Essayez Outlook Web ou une autre messagerie."
@@ -486,7 +510,7 @@ async function sendVia(channel, { fromFallback = false, btn = null } = {}) {
   });
   const o = OPENED[channel] || OPENED.app;
   flashButton(btn, o.btn);
-  showSendStatus(o.text);
+  askSent(o.text);
   if (plan.truncated) {
     const copied = await copying;
     toast(copied ? "Rapport trop long pour un lien : il est copié — collez-le dans le corps du message." : "Rapport trop long pour un lien : copiez-le puis collez-le dans le message.", null, "warn");
@@ -498,8 +522,8 @@ function bindSend() {
     const res = await copyEmail();
     if (!res) return;
     toast(res === "rich" ? "Message copié avec la mise en forme — collez-le dans votre messagerie." : "Message copié (texte simple) — collez-le dans votre messagerie.", null, "ok");
-    flashButton($("copyMail"), "Copié ✓");
-    if (extra) flashButton(extra, "Copié ✓");
+    flashButton($("copyMail"), "Copié");
+    if (extra) flashButton(extra, "Copié");
   };
   $("copyMail").onclick = () => doCopy();
 
@@ -570,7 +594,9 @@ function bindSend() {
     toast("Texte automatique rétabli.");
   };
 
-  $("clearAllBps").onclick = clearTour;
+  $("clearAllBps").onclick = () => clearTour();
+  $("sentYes").onclick = () => clearTour({ sent: true });
+  $("sentNo").onclick = () => askSent("");
 }
 
 /** Barre d'outils de la liste : recherche, filtre secteur (segment), tri. */
@@ -599,4 +625,9 @@ export function initReport(opts = {}) {
   hooks = { ...hooks, ...opts };
   bindSend();
   bindLedgerTools();
+  // Onglets, et raccourci « Envoyer le rapport » de l'Accueil.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rp-tab]");
+    if (b) showTab(b.dataset.rpTab);
+  });
 }

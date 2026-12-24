@@ -104,17 +104,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.appbarSub {
-  margin-top: 2px;
-  font-size: var(--fs-14);
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.appbarSub:empty {
-  display: none;
-}
 
 /* État de sauvegarde (en-tête) : poussé à droite, avant Réglages. */
 .appbar__status {
@@ -221,7 +210,7 @@
   border-radius: var(--r-pill);
   display: inline-grid;
   place-items: center;
-  background: var(--warn);
+  background: var(--green-700);
   color: #fff;
   font-family: var(--font-ui);
   font-size: 0.6875rem;
@@ -258,9 +247,12 @@
   overflow: hidden;
   transition: height var(--t-slow) var(--ease-out);
 }
-/* Bande réduite (posée par le module Terrain au défilement) */
-.territory.is-compact {
-  height: var(--map-band-min);
+/* Étape Déchets : le lieu est choisi, toute la place va aux déchets.
+   (Ordinateur et téléphone en paysage : la carte reste à côté.) */
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 1023px) and (min-height: 501px) {
+  .app[data-stage="2"] .territory {
+    display: none;
+  }
 }
 /* Frappe au clavier sur mobile : la carte cède la place */
 .app.is-typing .territory {
@@ -415,6 +407,8 @@
     height: 22px;
   }
   .sidebar .vsBtn .count {
+    background: var(--nav-active);
+    color: var(--green-900);
     box-shadow: 0 0 0 2px var(--green-900);
   }
   .sidebar .vsBtn:focus-visible,
@@ -438,9 +432,6 @@
   .sideSettings .icon {
     width: 22px;
     height: 22px;
-  }
-  .sideStatus {
-    display: none;
   }
 
   /* En-tête : blanc, sans logo (il est dans le rail) */
@@ -593,6 +584,8 @@
     min-width: 22px;
     height: 22px;
     font-size: var(--fs-12);
+    background: var(--nav-active);
+    color: var(--green-900);
     box-shadow: none;
   }
   .sidebar .vsBtn .count[data-zero] {
@@ -610,15 +603,6 @@
   .sideSettings {
     display: flex;
     align-items: center;
-  }
-  .sideStatus {
-    display: flex;
-    align-items: center;
-    gap: var(--s2);
-    min-height: 32px;
-    padding: 0 var(--s3);
-    font-size: var(--fs-14);
-    color: var(--on-dark-2);
   }
 
   /* En-tête : blanc, 72 px, titre de la vue ; il défile avec le contenu. */
@@ -655,8 +639,7 @@
     min-height: 0;
   }
   .app[data-view="terrain"] .territory,
-  .app[data-view="terrain"].is-typing .territory,
-  .app[data-view="terrain"] .territory.is-compact {
+  .app[data-view="terrain"].is-typing .territory {
     position: absolute;
     inset: 0;
     height: auto;
@@ -709,9 +692,6 @@
   .app {
     --sticky-top: calc(48px + env(safe-area-inset-top));
   }
-  .appbarSub {
-    display: none;
-  }
   .sideBrand {
     display: none;
   }
@@ -735,8 +715,7 @@
     min-height: 0;
   }
   .app[data-view="terrain"] .territory,
-  .app[data-view="terrain"].is-typing .territory,
-  .app[data-view="terrain"] .territory.is-compact {
+  .app[data-view="terrain"].is-typing .territory {
     height: auto;
   }
   .app[data-view="terrain"] .panel,

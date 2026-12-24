@@ -149,3 +149,12 @@ Analyse : audit technique & données, expert métier, designer UX/UI. Réalisati
 - **Collecte** : une carte par type, badges Aujourd'hui / Reporté / Férié — à vérifier ; moteur inchangé.
 - **Inchangé** : format du rapport (mail.js, phrase.js, email.js), moteur de collecte, clé de stockage et compatibilité des sauvegardes v3/v4/v5.
 - **Restant** : semaine 53 à confirmer avec Amiens Métropole ; essais sur vrais téléphones (Outlook, GPS) ; un bouton de déchet peut être partiellement couvert par la barre d'action selon le défilement.
+
+
+## 9. Version 7 (24/12/2026)
+
+- **Design** : voir `DESIGN-SYSTEM.md` (silhouette des secteurs, plaque de rue, une action principale par écran).
+- **Publication** : `build.mjs` regroupe scripts et styles (49 → 9 requêtes au premier chargement).
+- **Tests** : versionnés dans `tests/`, lancés sur la version construite, mise à jour depuis la v6.1 comprise.
+- **Semaine 53** : aucune règle publiée trouvée. L'écran Collecte invite à vérifier la date sur amiens.fr autour des semaines 53 et 1.
+- **Restant** : essais sur vrais téléphones (ouverture d'Outlook Android, GPS en rue) ; `/suivi/` garde son ancien style.

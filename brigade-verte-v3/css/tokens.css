@@ -18,20 +18,12 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../assets/fonts/JetBrainsMono-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* — Couleurs — */
-  --green-900: #0e3b28;   /* barre latérale, en-tête mobile */
-  --green-800: #114530;   /* survol du bouton primaire */
-  --green-700: #17573a;   /* PRINCIPAL : boutons, page active, liens */
-  --green-50: #e7f1eb;    /* fond de la page active, teintes */
+  --green-900: #0b3d2b;   /* barre latérale, en-tête mobile */
+  --green-800: #0d5236;   /* survol du bouton primaire */
+  --green-700: #11663f;   /* PRINCIPAL : boutons, page active, liens */
+  --green-50: #e4f2ea;    /* fond de la page active, teintes */
   --ok: #1e7b47;
   --ok-ink: #166a3b;
   --ok-tint: #ddf3e5;     /* vert clair : validations */
@@ -42,16 +34,17 @@
   --danger-ink: #912018;
   --danger-tint: #fdecea; /* rouge : erreurs, suppressions */
   --surface: #ffffff;
-  --bg: #f3f5f4;
-  --bg-sunken: #e9edeb;
-  --border: #e2e7e4;          /* séparateur décoratif */
+  --bg: #f1f4f1;
+  --bg-sunken: #e5eae6;
+  --border: #dfe5e0;          /* séparateur décoratif */
   --border-strong: #8a9590;   /* bord de champ, 3,1:1 */
-  --text: #1f2933;
-  --text-2: #4b5563;
-  --muted: #5b6670;
+  --text: #17221c;
+  --text-2: #435048;
+  --muted: #56635b;
   --on-dark: #e7f1eb;
   --on-dark-2: #a9c7b5;
   --focus-c: #1f5fa8;
+  --plate: #173f8f;           /* bleu émaillé des plaques de rue */
   --nav-active: #86d3a3;      /* filet de la page active (barre latérale), action du toast */
 
   /* Secteurs (≥ 4,8:1 sur blanc) */
@@ -65,7 +58,7 @@
   /* — Typographie — */
   --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-ui);
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-mono: var(--font-ui); /* chiffres : font-variant-numeric: tabular-nums */
   --fs-12: 0.75rem;
   --fs-14: 0.875rem;
   --fs-16: 1rem;
@@ -99,6 +92,7 @@
   --r-md: 12px;
   --r-lg: 16px;
   --r-xl: 20px;
+  --r-2xl: 28px;
   --r-pill: 999px;
 
   /* — Ombres (neutres, courtes) — */

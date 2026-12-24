@@ -210,9 +210,11 @@ function resized() {
     map._sizeChanged = true; // Leaflet garde en cache la taille nulle du démarrage
     applyPendingView();
     if (!map._loaded) map.fitBounds(cityBounds(), { ...padOpts({ padding: [16, 16] }), animate: false });
+    requestAnimationFrame(syncLabels);
     return;
   }
   map.invalidateSize({ animate: false });
+  requestAnimationFrame(syncLabels);
 }
 
 function syncDots() {
@@ -268,11 +270,8 @@ export async function loadAreas() {
       return { nom: f.properties.nom, secteur: sec, secteurs: f.properties.secteur, geom: f.geometry, layer, label, color, area };
     });
     syncLabels();
-    // Les largeurs changent quand la police mono arrive (souvent après fonts.ready,
-    // car elle n'est demandée qu'à l'affichage des noms) : on remesure à son arrivée.
-    const resync = () => requestAnimationFrame(syncLabels);
-    document.fonts?.load('500 10px "JetBrains Mono"').then(resync, () => {});
-    document.fonts?.addEventListener?.("loadingdone", resync);
+    // Les largeurs changent quand la police arrive : on remesure.
+    document.fonts?.ready.then(() => requestAnimationFrame(syncLabels));
     if (!pinsData.length && !targetStreet) whenSized(() => map.fitBounds(cityBounds(), { ...padOpts({ padding: [16, 16] }), animate: false }));
   } catch (e) {
     /* données absentes : la carte fonctionne sans les quartiers */
@@ -282,7 +281,9 @@ export async function loadAreas() {
 function syncLabels() {
   if (!map) return;
   const z = map.getZoom();
-  host.dataset.zoom = z >= 15 ? "near" : z >= 12.5 ? "mid" : "far";
+  // Bande étroite (téléphone) : les noms n'ont la place qu'une fois rapproché.
+  const midZoom = host.clientHeight < 300 ? 13.5 : 12.5;
+  host.dataset.zoom = z >= 15 ? "near" : z >= midZoom ? "mid" : "far";
   // Anti-chevauchement : les grands quartiers d'abord, un nom qui en recouvre
   // un autre est masqué (il réapparaît en zoomant). Le quartier actif gagne toujours.
   const shown = [];

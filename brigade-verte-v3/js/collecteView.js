@@ -21,6 +21,7 @@ import {
   relDay,
   weekParity,
   isoWeek,
+  parityInDoubt,
   parseNumero,
   OFFICIAL_URL,
 } from "./collecte.js";
@@ -33,7 +34,7 @@ let renderedDay = ""; // jour du dernier calcul (« aujourd'hui » change à min
 
 const icon = (id, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"></use></svg>`;
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-const weekLabel = (d = new Date()) => `Semaine ${isoWeek(d)} — ${weekParity(d)}`;
+const weekLabel = (d = new Date()) => `Semaine ${isoWeek(d)}, ${weekParity(d)}`;
 
 /* ─── Recherches récentes (terrain : on revient souvent sur les mêmes rues) ─── */
 function readRecent() {
@@ -114,7 +115,7 @@ function suggest(q) {
   if (q.trim().length >= 3 && !/\d/.test(q)) {
     const name = q.trim().replace(/\s+/g, " ");
     entries.push({
-      html: `<span class="sugName">Commune « ${esc(name)} »</span><span class="sugMeta">hors Amiens</span>`,
+      html: `<span class="sugName sugCommune">Commune « ${esc(name)} »</span><span class="sugMeta">hors Amiens</span>`,
       onClick: () => chooseCommune(name),
     });
   }
@@ -424,10 +425,8 @@ function submit() {
 function refreshWeek() {
   const now = new Date();
   $("colWeek").textContent = `Cette semaine : n° ${isoWeek(now)}, ${weekParity(now)}.`;
-  const pill = $("colWeekNow");
-  if (pill) pill.textContent = weekLabel(now);
-  const sum = $("colRulesWeek");
-  if (sum) sum.textContent = weekLabel(now);
+  $("colWeekNow").textContent = weekLabel(now);
+  $("colDoubt").hidden = !parityInDoubt(now);
 }
 
 export function initCollecte(opts = {}) {

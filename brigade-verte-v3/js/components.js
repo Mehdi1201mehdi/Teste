@@ -5,6 +5,7 @@ import { esc, bpWhen } from "./utils.js";
 import { icon } from "./icons.js";
 import { secStyle, TITRE } from "./sectors.js";
 import { mailLine } from "./bp.js";
+import { dechet } from "./phrase.js";
 
 /**
  * Affiche une liste de suggestions accessibles.
@@ -128,55 +129,33 @@ export function fullStamp(iso) {
  * Ticket de bon de passage.
  * Le numéro affiché est l'ordre de saisie (index + 1) : c'est celui du rapport.
  * @param {object} bp
- * @param {object} o  { num, index, address, quartier, actions:boolean, preview:boolean,
- *                      editing:boolean, open:boolean (consultation détaillée dépliée),
- *                      level: niveau de titre de l'adresse (3 par défaut) }
+ * @param {object} o  { num, index, address, quartier, editing:boolean,
+ *                      open:boolean (détails dépliés), level: niveau de titre }
  */
 export function ticketHtml(bp, o) {
-  const id = o.actions ? `bp-${o.index}` : "";
-  const lvl = [2, 3, 4, 5].includes(o.level) ? o.level : 3; // niveau de titre de l'adresse
-  const wastes = (bp.wastes || []).map((w) => `<li>${esc(w)}</li>`).join("");
-  const precs = (bp.precisions || []).join(", ");
-  const when = bpWhen(bp);
-  const open = !!(o.actions && o.open);
-  const created = fullStamp(bp.createdAt);
+  const id = `bp-${o.index}`;
+  const wastes = (bp.wastes || []).map(dechet).join(", ");
+  const precs = (bp.precisions || []).join(", ").replace(/ de$/, ""); // « À l'angle de » → « À l'angle »
   const updated = fullStamp(bp.updatedAt);
-  const details = o.actions
-    ? `<div class="ticketDetails" id="${id}-details"${open ? "" : " hidden"}>
-        <dl>
-          <div class="ticketDetails__line"><dt>Ligne du rapport</dt><dd class="mono">• ${esc(mailLine(bp))}</dd></div>
-          <div><dt>Secteur</dt><dd>${esc(TITRE[bp.secteur] || "Secteur non renseigné")}</dd></div>
-          <div><dt>Quartier</dt><dd>${esc(o.quartier || "Non déterminé")}</dd></div>
-          <div><dt>Emplacement précis</dt><dd>${esc(precs || "Aucune précision")}</dd></div>
-          <div><dt>Enregistré le</dt><dd>${created ? esc(created) : "Heure non enregistrée"}</dd></div>
-          ${updated ? `<div><dt>Modifié le</dt><dd>${esc(updated)}</dd></div>` : ""}
-        </dl>
-      </div>`
-    : "";
-  const actions = o.actions
-    ? `<div class="ticketActions">
-        <button class="tAct tAct--details" type="button" data-action="details" data-i="${o.index}" aria-expanded="${open}" aria-controls="${id}-details">${icon("chevron")}<span>Détails</span></button>
-        <button class="tAct" type="button" data-action="edit" data-i="${o.index}" aria-label="Modifier le bon n°${o.num}">${icon("pencil")}<span>Modifier</span></button>
-        <button class="tAct" type="button" data-action="duplicate" data-i="${o.index}" aria-label="Dupliquer le bon n°${o.num}">${icon("copy")}<span>Dupliquer</span></button>
-        <button class="tAct tAct--danger" type="button" data-action="delete" data-i="${o.index}" aria-label="Supprimer le bon n°${o.num}">${icon("trash")}<span>Supprimer</span></button>
-      </div>`
-    : "";
-  const cls = ["ticket", o.preview ? "is-preview" : "", o.editing ? "is-editing" : "", open ? "is-open" : ""].join(" ").replace(/\s+/g, " ").trim();
-  const attrs = o.actions ? ` id="${id}" tabindex="-1" data-i="${o.index}" data-id="${esc(bp.id || "")}" aria-labelledby="${id}-title"` : ` aria-label="Bon de passage n°${o.num}"`;
-  return `<article class="${cls}"${attrs} style="${secStyle(bp.secteur)}">
-    <div class="ticketHead">
-      <div class="ticketStub" aria-hidden="true"><small>BP</small><b>${o.num}</b></div>
-      <h${lvl} class="ticketAddr"${id ? ` id="${id}-title"` : ""}><span class="visually-hidden">Bon n°${o.num} : </span>${esc(o.address)}</h${lvl}>
-      ${o.editing ? `<span class="ticketBadge">En cours de modification</span>` : ""}
-    </div>
+  const sub = [o.quartier, bpWhen(bp) || "Heure non enregistrée"].filter(Boolean).join(" · ");
+  const act = (action, ico, label, cls = "") =>
+    `<button class="tAct${cls}" type="button" data-action="${action}" data-i="${o.index}">${icon(ico)}<span>${label}</span><span class="visually-hidden"> le bon n°${o.num}</span></button>`;
+  return `<article class="ticket${o.editing ? " is-editing" : ""}${o.open ? " is-open" : ""}" id="${id}" tabindex="-1" data-i="${o.index}" data-id="${esc(bp.id || "")}" aria-labelledby="${id}-title" style="${secStyle(bp.secteur)}">
+    <span class="bpNum" aria-hidden="true">${o.num}</span>
     <div class="ticketBody">
-      <div class="ticketMeta"><span class="sectorChip">${esc(sectorName(bp.secteur))}</span>${o.quartier ? `<span class="ticketQuartier">${esc(o.quartier)}</span>` : ""}</div>
-      ${precs ? `<p class="ticketPrec">${icon("map-pin")}<span><span class="visually-hidden">Emplacement précis : </span>${esc(precs)}</span></p>` : ""}
-      ${wastes ? `<ul class="ticketWaste" aria-label="Déchets constatés">${wastes}</ul>` : ""}
-      <p class="ticketTime${when ? "" : " is-unknown"}">${icon("calendar")}<span>${when ? `<span class="visually-hidden">Relevé : </span>${esc(when)}` : "Heure non enregistrée"}</span></p>
-      ${details}
+      <h${o.level} class="ticketAddr" id="${id}-title"><span class="visually-hidden">Bon n°${o.num} : </span>${esc(o.address)}</h${o.level}>
+      <p class="ticketWaste">${esc(wastes.charAt(0).toUpperCase() + wastes.slice(1))}</p>
+      ${precs ? `<p class="ticketPrec">${esc(precs)}</p>` : ""}
+      <p class="ticketSub">${o.editing ? "En cours de modification" : esc(sub)}</p>
     </div>
-    ${actions}
+    <button class="iconBtn" type="button" data-action="edit" data-i="${o.index}" aria-label="Modifier le bon n°${o.num}">${icon("pencil")}</button>
+    <button class="iconBtn ticketMore" type="button" data-action="details" data-i="${o.index}" aria-expanded="${!!o.open}" aria-controls="${id}-details" aria-label="Détails du bon n°${o.num}">${icon("chevron")}</button>
+    <div class="ticketDetails" id="${id}-details"${o.open ? "" : " hidden"}>
+      <p class="ticketLine">${esc(mailLine(bp))}</p>
+      <p class="ticketSub">${esc([TITRE[bp.secteur] || "Secteur non renseigné", o.quartier && `quartier ${o.quartier}`].filter(Boolean).join(", "))}</p>
+      ${updated ? `<p class="ticketSub">Modifié le ${esc(updated)}</p>` : ""}
+      <div class="ticketActions">${act("duplicate", "copy", "Dupliquer")}${act("delete", "trash", "Supprimer", " tAct--danger")}</div>
+    </div>
   </article>`;
 }
 

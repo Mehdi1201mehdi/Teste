@@ -171,6 +171,15 @@ export function isoWeek(d) {
   return Math.ceil(((t - y0) / 86400000 + 1) / 7);
 }
 
+/**
+ * Année à 53 semaines (2026) : la 53 et la 1 se suivent et sont toutes deux
+ * impaires. Aucune règle officielle publiée ne dit laquelle est collectée : on
+ * le signale (de la semaine 52 à la semaine 1) au lieu de trancher.
+ */
+export function parityInDoubt(d = new Date()) {
+  return [-7, 0, 7].some((k) => isoWeek(new Date(d.getFullYear(), d.getMonth(), d.getDate() + k)) === 53);
+}
+
 // Seuls jours fériés NON collectés (règle d'Amiens Métropole).
 const isOffDay = (d) => (d.getMonth() === 0 && d.getDate() === 1) || (d.getMonth() === 4 && d.getDate() === 1) || (d.getMonth() === 11 && d.getDate() === 25);
 

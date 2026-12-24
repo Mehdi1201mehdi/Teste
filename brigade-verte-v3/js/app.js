@@ -15,7 +15,7 @@ import { loadWaste } from "./waste.js";
 import { adresseText } from "./bp.js";
 import { loadSectorContours } from "./sectors.js";
 import { initComposer, renderAllComposer, renderComposer, chooseRue, editBp, resetCurrent } from "./composer.js";
-import { initReport, renderReport, sectorCounts, sectorBarHtml, revealBp, showOutlookAndroidFailed } from "./report.js";
+import { initReport, renderReport, sectorCounts, sectorBarHtml, revealBp, revealSector, showOutlookAndroidFailed } from "./report.js";
 import { ANDROID_RETURN_PARAM } from "./email.js";
 import { showSuggestions } from "./components.js";
 import { fmtDist } from "./geo.js";
@@ -39,15 +39,9 @@ function renderTour({ fresh = -1 } = {}) {
   $("hudCount").textContent = n;
   $("hudCountLabel").textContent = n > 1 ? "dépôts relevés" : "dépôt relevé";
   $("hudSectors").innerHTML = sectorBarHtml(sectorCounts());
-  // « jeu. 24.09 » : le jour de la semaine s'efface sur les petits écrans (3 onglets).
-  const [day, ...rest] = stampDate(state.date).split(" ");
-  $("tourDate").innerHTML = rest.length ? `<span class="stampDay">${esc(day)}</span> ${esc(rest.join(" "))}` : esc(day);
+  $("tourDate").textContent = stampDate(state.date);
   $("tourDate").setAttribute("datetime", state.date || "");
-  const sub = $("appbarSub");
-  if (sub) sub.textContent = state.date ? `Tournée du ${dateLongue(state.date)}` : "";
   renderSaveStatus();
-  // La sauvegarde suit souvent le rendu (même geste) : l'heure est relue juste après.
-  setTimeout(renderSaveStatus, 0);
   map.setPins(
     state.bps.map((bp, i) => ({ rue: bp.rue, label: `n°${i + 1} · ${adresseText(bp)}` })),
     { fresh, editing: state.editing },
@@ -56,50 +50,28 @@ function renderTour({ fresh = -1 } = {}) {
   renderDashboard();
 }
 
-/* ─── État de sauvegarde (en-tête, barre latérale) ───
-   « Enregistré · 14:32 » depuis state.lastSaved ; « Hors connexion » (la
-   sauvegarde reste locale) ; « Sauvegarde impossible » si le stockage est plein. */
+/* ─── État de sauvegarde (en-tête) ───
+   Une coche discrète quand tout va bien ; des mots seulement s'il y a quelque
+   chose à savoir : hors connexion (la sauvegarde reste locale), stockage plein. */
 let saveFailed = false;
 function renderSaveStatus() {
-  const t = state.lastSaved || "";
   const offline = !navigator.onLine;
   const tone = saveFailed ? "danger" : offline ? "warn" : "ok";
-  const word = saveFailed ? "Sauvegarde impossible" : offline ? "Hors connexion" : "Enregistré";
-  const iconId = tone === "ok" ? "i-circle-check" : tone === "warn" ? "i-wifi-off" : "i-alert";
-  const title = saveFailed
-    ? "Stockage plein : exportez vos bons de passage depuis les Réglages."
-    : `${offline ? "Hors connexion — " : ""}${t ? `Tournée enregistrée sur l'appareil à ${t}` : "Tournée enregistrée sur l'appareil"}`;
-  document.querySelectorAll("[data-save-status]").forEach((el) => {
-    if (el.dataset.tone !== tone) el.dataset.tone = tone;
-    el.title = title;
-    const w = el.querySelector(".saveWord");
-    const tm = el.querySelector(".saveTime");
-    const use = el.querySelector("use");
-    if (w && w.textContent !== word) w.textContent = word;
-    const time = saveFailed ? "" : t;
-    if (tm && tm.textContent !== time) tm.textContent = time;
-    if (use && use.getAttribute("href") !== `#${iconId}`) use.setAttribute("href", `#${iconId}`);
-  });
+  const el = document.querySelector("[data-save-status]");
+  el.dataset.tone = tone;
+  el.title = saveFailed ? "Stockage plein : exportez vos bons de passage depuis les Réglages." : `Tournée enregistrée sur l'appareil${state.lastSaved ? ` à ${state.lastSaved}` : ""}`;
+  el.querySelector(".saveWord").textContent = saveFailed ? "Non enregistré" : offline ? "Hors ligne" : "Enregistré";
+  el.querySelector("use").setAttribute("href", { ok: "#i-circle-check", warn: "#i-wifi-off", danger: "#i-alert" }[tone]);
 }
 function watchSaveStatus() {
-  // Événement prévu côté storage.js (« bv:saved ») ; à défaut, relecture régulière.
-  document.addEventListener("bv:saved", () => {
-    saveFailed = false;
+  const mark = (failed) => () => {
+    saveFailed = failed;
     renderSaveStatus();
-  });
-  document.addEventListener("bv:quota", () => {
-    saveFailed = true;
-    renderSaveStatus();
-  });
+  };
+  document.addEventListener("bv:saved", mark(false));
+  document.addEventListener("bv:savefail", mark(true));
   window.addEventListener("online", renderSaveStatus);
   window.addEventListener("offline", renderSaveStatus);
-  let last = state.lastSaved;
-  setInterval(() => {
-    if (state.lastSaved !== last) {
-      last = state.lastSaved;
-      renderSaveStatus();
-    }
-  }, 2000);
   renderSaveStatus();
 }
 
@@ -109,13 +81,16 @@ function changed(opts = {}) {
 }
 
 /* ─── Réglages de tournée ─── */
+/** Le service worker a tout mis en cache : l'application s'ouvre sans réseau. */
+let offlineReady = false;
+
 function bindSettings() {
   const dlg = $("settingsDlg");
   closeOnBackdrop(dlg);
   const openSettings = () => {
     if (dlg.open) return;
     $("date").value = state.date;
-    $("saveStatus").textContent = state.lastSaved ? `Enregistré sur l'appareil à ${state.lastSaved}` : "Enregistré sur l'appareil";
+    $("saveStatus").textContent = `Enregistré sur l'appareil${state.lastSaved ? ` à ${state.lastSaved}` : ""}${offlineReady ? ". Fonctionne aussi hors connexion." : ""}`;
     dlg.showModal();
   };
   // En-tête (#openSettings) et barre latérale ([data-open-settings]) : même réglages.
@@ -140,6 +115,7 @@ function bindSettings() {
     state.gps = !state.gps;
     applyGps();
     save();
+    renderDashboard();
     toast(state.gps ? "Localisation GPS activée." : "Localisation GPS désactivée.");
   };
   applyGps();
@@ -325,7 +301,7 @@ function bindShell() {
     e.preventDefault();
     if (state.view !== "terrain") go("terrain", state.stage);
     requestAnimationFrame(() => {
-      const target = state.stage === 1 ? $("streetInput") : $("panel");
+      const target = state.stage === 1 && !state.current.rue ? $("streetInput") : $("panel");
       (target && target.offsetParent ? target : $("panel")).focus();
     });
   });
@@ -391,13 +367,8 @@ function registerServiceWorker() {
     $("updateBanner").hidden = false;
   });
   $("updateReload").onclick = doReload;
-  // Premier lancement : l'agent est prévenu une fois que tout est gardé sur
-  // l'appareil (avant cela, l'application a encore besoin du réseau).
-  if (!hadController) {
-    navigator.serviceWorker.ready
-      .then(() => toast("Application prête hors connexion.", null, "ok"))
-      .catch(() => {});
-  }
+  // Tout est gardé sur l'appareil : dit dans les réglages, pas par-dessus les boutons.
+  navigator.serviceWorker.ready.then(() => (offlineReady = true)).catch(() => {});
   const register = () => navigator.serviceWorker.register("service-worker.js").catch(() => {});
   if (document.readyState === "complete") register();
   else window.addEventListener("load", register);
@@ -451,8 +422,17 @@ async function main() {
   });
 
   initComposer({ changed, reveal: revealBp });
-  initReport({ changed, edit: editBp });
-  initDashboard({ edit: editBp, reveal: revealBp });
+  initReport({ changed, edit: editBp, dropEdit: () => resetCurrent({ silent: true }) });
+  initDashboard({
+    edit: editBp,
+    reveal: revealBp,
+    sector: revealSector,
+    // « Ici » : un seul geste pour ouvrir la saisie et lancer la localisation.
+    locate: () => {
+      go("terrain", 1);
+      $("locateBtn").click();
+    },
+  });
   initCollecte({
     // « Relever un dépôt ici » depuis la vue Collecte : l'adresse passe au Terrain.
     useAddress: (rue, num) => {

@@ -3,7 +3,7 @@
 // elles passent directement au réseau et l'application retombe déjà, côté JS,
 // sur le secteur embarqué dans data/streets.json si le réseau est indisponible.
 
-const VERSION = "v6.1.0";
+const VERSION = "v7.0.0";
 const SHELL_CACHE = `brigade-verte-shell-${VERSION}`;
 const DATA_CACHE = `brigade-verte-data-${VERSION}`;
 // Tuiles du Plan IGN : cache persistant entre versions, borné (~700 tuiles ≈ 20 Mo).
@@ -49,6 +49,7 @@ const SHELL_ASSETS = [
   "./js/report.js",
   "./js/router.js",
   "./js/search.js",
+  "./js/sectorMap.js",
   "./js/sectors.js",
   "./js/splash.js",
   "./js/storage.js",
@@ -63,7 +64,6 @@ const SHELL_ASSETS = [
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/fonts/InstrumentSans-var.woff2",
-  "./assets/fonts/JetBrainsMono-500.woff2",
   "./suivi/",
   "./suivi/index.html",
 ];

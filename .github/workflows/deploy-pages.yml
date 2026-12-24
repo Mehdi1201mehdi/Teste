@@ -29,19 +29,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # La version du cache hors ligne inclut l'empreinte du contenu publié :
-      # toute modification (même sans changer VERSION à la main) déclenche la
-      # mise à jour sur les téléphones, sans jamais toucher aux données locales.
-      - name: Version du cache = empreinte du contenu
-        run: bash build.sh --version-only
-
-      # Le code publié est minifié (illisible) ; le code source lisible
-      # ne quitte jamais le dépôt.
-      - name: Minifier le code publié
-        run: |
-          npx --yes esbuild@0.25.0 brigade-verte-v3/js/*.js --minify --format=esm --outdir=brigade-verte-v3/js --allow-overwrite
-          npx --yes esbuild@0.25.0 brigade-verte-v3/service-worker.js --minify --outfile=brigade-verte-v3/service-worker.js --allow-overwrite
-          npx --yes esbuild@0.25.0 brigade-verte-v3/css/*.css --minify --outdir=brigade-verte-v3/css --allow-overwrite
+      # Un seul fichier JS et un seul fichier CSS, minifiés ; la version du cache
+      # hors ligne est liée au contenu : toute modification déclenche la mise à
+      # jour sur les téléphones, sans jamais toucher aux données locales.
+      - name: Assembler et minifier le code publié
+        run: bash build.sh
 
       - name: Configurer Pages
         uses: actions/configure-pages@v5

@@ -8,7 +8,7 @@
 
 import { $, esc, scrollBehavior } from "./utils.js";
 import { state, save, emptyCurrent, newBpId } from "./storage.js";
-import { SECTEURS, secStyle, resolveSector } from "./sectors.js";
+import { SECTEURS, TITRE, secStyle, resolveSector } from "./sectors.js";
 import { buildBp, adresseText, mailLine, splitPrecisions, addressOk, wastesOk, findDuplicate } from "./bp.js";
 import { showStreetSuggest, streetEntry, getStreets } from "./streets.js";
 import { showWasteSuggest, resolveTypedWaste, frequent, categories, categoryItems, shortCat, pickButtons, familyIcon, familyGroups } from "./waste.js";
@@ -124,18 +124,20 @@ function renderPlaceCollecte() {
 function renderPlace() {
   const c = state.current;
   const card = $("placeCard");
+  // La plaque remplace la recherche : une seule rue à l'écran, celle du dépôt.
   card.hidden = !c.rue;
+  $("streetField").hidden = !!c.rue;
   $("streetClear").hidden = !$("streetInput").value;
   if (!c.rue) return;
   $("placeStreet").textContent = c.rue.rue;
   const quartier = map.quartierOfStreet(c.rue.rue);
   $("placeQuartier").hidden = !quartier;
-  $("placeQuartier").textContent = quartier ? "Quartier " + quartier : "";
+  $("placeQuartier").textContent = quartier || "";
   renderPlaceCollecte();
   const tag = $("sectorTag");
   tag.setAttribute("style", secStyle(c.secteur));
   $("sectorTagText").innerHTML = c.secteur
-    ? `${esc(c.secteur)} <span class="auto">· ${c.secteurAuto ? "auto" : "choisi"}</span>`
+    ? `${esc(TITRE[c.secteur])}${c.secteurAuto ? "" : ' <span class="auto">choisi à la main</span>'}`
     : "Secteur à choisir";
   if (!c.secteur) {
     $("sectorPicker").hidden = false;
@@ -479,7 +481,7 @@ function renderWastes() {
       renderComposer();
       save();
     },
-    "Rien pour l'instant — touchez un déchet ci-dessous.",
+    "Touchez ce que vous voyez, plusieurs choix possibles.",
     freshWaste,
   );
   freshWaste = null;
@@ -531,7 +533,7 @@ function renderFamilies(list) {
     const n = others.reduce((s, c) => s + famCount(c, list), 0);
     cards.push(`<button type="button" class="wasteFam wasteFam--more" data-more aria-expanded="${othersOpen}">
       <span class="wasteFam__icon">${familyIcon("*others")}</span>
-      <span class="wasteFam__name">${othersOpen ? "Moins de familles" : "Autres familles"}<small>${others.length} familles</small></span>${famCountHtml(othersOpen ? 0 : n)}
+      <span class="wasteFam__name">${othersOpen ? "Moins" : "Autres"}<small>${others.length} familles</small></span>${famCountHtml(othersOpen ? 0 : n)}
     </button>`);
     if (othersOpen) others.forEach((c) => cards.push(famCard(c, list)));
   }
@@ -787,7 +789,7 @@ export function renderComposer() {
   const num = editing ? state.editing + 1 : state.bps.length + 1;
   const eyebrow = $("composerEyebrow");
   eyebrow.dataset.mode = editing ? "edit" : "new";
-  eyebrow.firstChild.textContent = editing ? "Modification du bon " : "Nouveau bon de passage ";
+  eyebrow.firstChild.textContent = editing ? "Modification du bon " : "Nouveau dépôt ";
   $("composerNum").textContent = "n°" + num;
   $("cancelEdit").hidden = !editing;
 
@@ -816,13 +818,13 @@ export function renderComposer() {
   let hint = "";
   if (state.stage === 1) {
     ready = addressOk(c);
-    label = "Déchets";
+    label = "Choisir les déchets";
     if (!ready && !c.rue && suggested) {
       ready = true;
-      label = `${suggested.r.rue} · Déchets`;
-      hint = "Rue la plus probable — sinon touchez la bonne ci-dessus.";
+      label = `C'est ${suggested.r.rue}`;
+      hint = "La plus proche de vous. Sinon, touchez la bonne ci-dessus.";
     }
-    if (!ready) hint = c.rue ? "Choisissez le secteur pour continuer." : "Choisissez une rue : recherche, position ou carte.";
+    if (!ready) hint = c.rue ? "Choisissez le secteur pour continuer." : "";
   } else {
     // Déchets : on enregistre directement (la ligne du rapport est affichée au-dessus).
     ready = wastesOk(c);
@@ -838,10 +840,6 @@ export function renderComposer() {
   if (saving) next.setAttribute("aria-label", editing ? label : `Enregistrer le dépôt n°${num}`);
   else next.removeAttribute("aria-label");
   next.setAttribute("aria-disabled", String(!ready));
-  next.classList.remove("btn--signal");
-  next.classList.add("btn--primary");
-  next.classList.toggle("btn--save", saving && !editing);
-  next.classList.toggle("btn--update", saving && editing);
   $("stageHint").textContent = hint;
 
   // Même adresse
@@ -885,6 +883,7 @@ export function initComposer(opts = {}) {
   });
   bindComboKeys(streetInput, $("streetSuggest"));
   $("streetClear").onclick = clearRue;
+  $("changeStreet").onclick = clearRue;
   $("locateBtn").onclick = () => useMyPosition($("locateBtn"));
   $("mapLocate").onclick = () => useMyPosition($("mapLocate"));
   $("duplicateLast").onclick = duplicateLastAddress;
@@ -994,7 +993,13 @@ export function initComposer(opts = {}) {
     renderWastes();
     const card = $("catTabs").querySelector(`.wasteFam[data-cat="${CSS.escape(cat)}"]`);
     card?.focus({ preventScroll: true });
-    if (activeCat && card) requestAnimationFrame(() => revealFamily(card));
+    if (!activeCat) return;
+    // Animé à l'ouverture seulement : le panneau est réinséré à chaque déchet
+    // touché, et clignoterait à chaque fois.
+    const panel = $("catWaste");
+    panel.classList.add("is-opening");
+    panel.addEventListener("animationend", () => panel.classList.remove("is-opening"), { once: true });
+    if (card) requestAnimationFrame(() => revealFamily(card));
   });
 
   // Étapes & barre d'action
@@ -1015,9 +1020,6 @@ export function initComposer(opts = {}) {
 
   onRoute((view) => {
     renderComposer();
-    // Étape Déchets (mobile, tablette) : la bande de carte se réduit, la
-    // place va aux cartes de déchets. Sans effet sur ordinateur (carte en fond).
-    $("territory").classList.toggle("is-compact", view === "terrain" && state.stage === 2);
     if (view !== "terrain" || state.stage === 2) hideSavedFlash();
     if (view !== "terrain") return;
     if (state.stage === 2) {

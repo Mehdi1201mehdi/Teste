@@ -66,14 +66,6 @@
 .stamp:active {
   transform: scale(0.98);
 }
-.stampLabel {
-  font-family: var(--font-ui);
-  font-size: var(--fs-12);
-  font-weight: var(--fw-m);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--on-dark-2);
-}
 .stampDate {
   font-family: var(--font-ui);
   font-size: var(--fs-14);
@@ -87,76 +79,36 @@
   height: 20px;
   color: #fff;
 }
-/* Mobile : date sans jour de semaine ni étiquette */
-.stampLabel,
-.stampDay {
-  display: none;
-}
-
-/* Pastille d'état de sauvegarde */
+/* État de sauvegarde : une coche quand tout va bien, des mots sinon */
 .statusPill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  padding: 0 10px;
-  border-radius: var(--r-pill);
   font-size: var(--fs-14);
   font-weight: var(--fw-sb);
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--on-dark);
 }
-.statusPill .icon,
-.sideStatus .icon {
-  width: 16px;
-  height: 16px;
-}
-.statusPill[data-tone="ok"] .icon {
+.statusPill[data-tone="ok"] {
   color: var(--nav-active);
 }
-.statusPill[data-tone="warn"] {
+.statusPill[data-tone="ok"] .saveWord {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.statusPill[data-tone="warn"],
+.statusPill[data-tone="danger"] {
+  padding: 0 10px;
+  border-radius: var(--r-sm);
   background: var(--warn-tint);
   color: var(--warn-ink);
 }
 .statusPill[data-tone="danger"] {
   background: var(--danger-tint);
   color: var(--danger-ink);
-}
-.saveWord::after {
-  content: " · ";
-}
-.saveTime:empty {
-  display: none;
-}
-.saveTime:empty ~ .saveWord::after,
-.saveText:has(.saveTime:empty) .saveWord::after {
-  content: "";
-}
-.sideStatus[data-tone="ok"] .icon {
-  color: var(--nav-active);
-}
-.sideStatus[data-tone="warn"] .icon {
-  color: #ffb27a;
-}
-.sideStatus[data-tone="danger"] .icon {
-  color: #ff9b91;
-}
-/* Mobile : « 14:32 » suffit, le mot reste lu par les lecteurs d'écran */
-.appbar .saveWord {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-.appbar .saveText:has(.saveTime:empty) .saveWord {
-  position: static;
-  width: auto;
-  height: auto;
-  clip: auto;
 }
 
 /* En-tête blanc (rail et ordinateur) */
@@ -176,31 +128,8 @@
   .stamp .icon {
     color: var(--text-2);
   }
-  .stampLabel {
-    display: inline;
-    color: var(--muted);
-  }
-  .stampDay {
-    display: inline;
-  }
-  .statusPill,
   .statusPill[data-tone="ok"] {
-    background: var(--ok-tint);
-    color: var(--ok-ink);
-  }
-  .statusPill[data-tone="ok"] .icon {
     color: var(--ok);
-  }
-  .appbar .saveWord {
-    position: static;
-    width: auto;
-    height: auto;
-    clip: auto;
-  }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-  .stampLabel {
-    display: none;
   }
 }
 

@@ -60,13 +60,11 @@
   top: 0;
   transform: translate(-50%, -50%);
   display: block;
-  max-width: 130px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  width: max-content;
+  max-width: 120px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
   text-align: center;
   color: color-mix(in srgb, var(--sec) 70%, #111915);
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 0 8px rgba(255, 255, 255, 0.9);

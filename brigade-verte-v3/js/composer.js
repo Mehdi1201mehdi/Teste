@@ -331,7 +331,7 @@ async function useMyPosition(btn) {
   hideSuggestions($("streetSuggest"), $("streetInput"));
   if (state.view !== "terrain" || state.stage !== 1) go("terrain", 1);
   gpsStatus("Recherche du signal GPS…", "seek");
-  showGpsPanel({ state: "seek", title: "Recherche de votre position…", msg: "Restez immobile quelques secondes, téléphone dégagé." });
+  showGpsPanel({ state: "seek", title: "Recherche de votre position…", msg: "Si le téléphone demande l'autorisation, touchez « Autoriser »." });
   if (btn === $("mapLocate")) $("gpsPanel").scrollIntoView({ block: "center", behavior: scrollBehavior() });
   let shown = false;
   let acc = null;
@@ -347,6 +347,7 @@ async function useMyPosition(btn) {
         gpsStatus(`± ${accuracy} m · affinage…`, quality);
         showGpsPanel({ state: "seek", title: "Position reçue, affinage en cours…", msg: "Le cercle se resserre à chaque mesure plus fine.", accuracy });
       },
+      onSlow: () => showGpsPanel({ state: "seek", title: "Le signal tarde un peu…", msg: "La recherche continue. Vous pouvez déjà taper le nom de la rue." }),
       onStage: (stage) => {
         if (stage === "adresse") showGpsPanel({ state: "address", title: "Identification de la rue…", accuracy: acc });
       },
@@ -380,11 +381,16 @@ async function useMyPosition(btn) {
         state: "imprecise",
         title: "Précision insuffisante",
         msg: `Localisation obtenue, mais précision insuffisante (± ${fix.accuracy} m). Déplacez-vous légèrement ou réessayez.`,
-        hint: "Vous pouvez aussi choisir la rue ci-dessous, la rechercher, ou toucher la carte.",
+        hint:
+          fix.accuracy > 500
+            ? "Votre téléphone ne donne qu'une position approximative. Dans ses réglages de localisation, activez « Position exacte » pour ce navigateur."
+            : "Vous pouvez aussi choisir la rue ci-dessous, la rechercher, ou toucher la carte.",
       });
     } else {
       const why = outside
         ? "Position hors d'Amiens : recherchez la rue par son nom ou touchez la carte."
+        : decision.reasons.includes("old")
+        ? "Dernière position connue du téléphone : confirmez la rue."
         : decision.reasons.includes("far")
         ? `Aucune rue connue à moins de ${fmtDist(decision.candidates[0]?.d ?? 0)} (parc, cour, voie privée ?).`
         : decision.reasons.includes("reverse-disagrees")

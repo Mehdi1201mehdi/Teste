@@ -71,13 +71,13 @@ export function resolveSectorAt(street, fix, streetDistance = Infinity) {
  * Résout avec { fix, decision, reverse, reverseError, geometry }.
  * Les erreurs GPS (LocationError) sont propagées telles quelles.
  */
-export async function resolveStreet({ onFix, onStage, signal } = {}) {
+export async function resolveStreet({ onFix, onStage, onSlow, signal } = {}) {
   const geometry = loadStreetGeometry(); // en parallèle du GPS
   onStage?.("position");
   // Dès que la mesure suffit à désigner la rue sans ambiguïté, on s'arrête :
   // pas d'attente inutile quand le GPS plafonne à ± 20 m dans une rue isolée.
   const enough = (f) => index.hasGeometry && decideStreet(f, findNearestStreets(f.lat, f.lon, 6), null).status === "confident";
-  const fix = await getCurrentPosition({ onFix, signal, enough });
+  const fix = await getCurrentPosition({ onFix, onSlow, signal, enough });
   const hasGeometry = await geometry;
   const near = findNearestStreets(fix.lat, fix.lon, 6);
 
@@ -92,6 +92,11 @@ export async function resolveStreet({ onFix, onStage, signal } = {}) {
     }
   }
   const decision = decideStreet(fix, near, reverse);
+  // Dernière position connue du téléphone : l'agent a pu bouger, il confirme.
+  if (fix.old && decision.status === "confident") {
+    decision.status = "ambiguous";
+    decision.reasons.unshift("old");
+  }
   if (decision.street) {
     const d = decision.candidates.find((c) => c.r.rue === decision.street.rue)?.d ?? Infinity;
     decision.secteur = resolveSectorAt(decision.street, fix, d);

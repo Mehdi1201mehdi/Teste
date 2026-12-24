@@ -158,3 +158,4 @@ Analyse : audit technique & données, expert métier, designer UX/UI. Réalisati
 - **Tests** : versionnés dans `tests/`, lancés sur la version construite, mise à jour depuis la v6.1 comprise.
 - **Semaine 53** : aucune règle publiée trouvée. L'écran Collecte invite à vérifier la date sur amiens.fr autour des semaines 53 et 1.
 - **Restant** : essais sur vrais téléphones (ouverture d'Outlook Android, GPS en rue) ; `/suivi/` garde son ancien style.
+- **Localisation (7.0.1)** : « Localisation impossible » sur tous les téléphones. Le délai de 12 s courait pendant la demande d'autorisation, une position de plus de 30 s était ignorée, et Wi-Fi / antennes n'étaient jamais demandés. Corrigé dans `geo.js`, cas reproduits dans `tests/gps.cjs`.

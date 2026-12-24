@@ -27,6 +27,6 @@ l'adresse trouvée (Terrain), le **numéro de bon** dans la couleur de son secte
 ## Construire et vérifier
 - Le site marche tel quel en local (`python3 -m http.server` dans `brigade-verte-v3`).
 - À la publication, `build.mjs` regroupe tout en `js/app.js` + `css/app.css` **dans le dossier donné** : en local, travailler sur une copie.
-- Tests (Playwright requis) : `node tests/parcours.cjs`, `donnees.cjs`, `ecrans.cjs`, `telephone.cjs`,
+- Tests (Playwright requis) : `node tests/parcours.cjs`, `donnees.cjs`, `ecrans.cjs`, `telephone.cjs`, `gps.cjs`,
   et `miseajour.cjs <site construit> [ancien site construit]`. Un dossier de site peut être passé en argument.
   `AXE=<chemin de axe.min.js>` ajoute le contrôle d'accessibilité à `ecrans.cjs`.

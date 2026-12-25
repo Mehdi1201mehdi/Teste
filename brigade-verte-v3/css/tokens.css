@@ -1,56 +1,56 @@
 /* ==========================================================================
-   Brigade Verte — jetons de l'identité « Amiens, affiche et émail »
+   Brigade Verte — jetons de l'identité « Relevé urbain »
    --------------------------------------------------------------------------
-   Des encres plates, comme une affiche imprimée : vert wagon, bleu émail,
-   brique, jaune bac, eau de Somme, blanc de plaque. Chaque encre a un rôle :
-     vert wagon  → fond de ville, action        bleu émail → une adresse
-     jaune bac   → là où je suis, action reine  brique     → le bâti, le compteur
-   Angles presque vifs : la rondeur est réservée à ce qui est rond.
+   La ville comme on la relève : plan, pierre, ardoise, signalétique.
+     pierre (gris clair)  → les fonds              ardoise   → ce qui est secondaire
+     anthracite           → le texte, la structure  vert     → l'action, l'identité
+     vert signal          → là où je suis           ambre    → un dépôt, une alerte
+   Angles vifs, aucune ombre molle : la hiérarchie vient des filets, des
+   tailles et des blancs. Signature : la règle graduée des plans (identite.css).
    Les anciens noms (--paper, --ink, --brand…) restent des alias, plus bas.
    ========================================================================== */
 
 @font-face {
-  font-family: "Encode Sans";
-  src: url("../assets/fonts/EncodeSans-var.woff2") format("woff2-variations"),
-    url("../assets/fonts/EncodeSans-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 75% 125%;
+  font-family: "National Park";
+  src: url("../assets/fonts/NationalPark-var.woff2") format("woff2-variations"),
+    url("../assets/fonts/NationalPark-var.woff2") format("woff2");
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
 :root {
   /* — Couleurs — */
-  --green-900: #0b3d2b;   /* barre latérale, en-tête mobile */
-  --green-800: #0c5239;   /* survol du bouton primaire */
-  --green-700: #0f6b4a;   /* PRINCIPAL : boutons, page active, liens */
-  --green-50: #dcece2;    /* fond de la page active, teintes */
-  --ok: #1a7a4c;
-  --ok-ink: #12603a;
-  --ok-tint: #d5eddd;     /* vert clair : validations */
-  --warn: #b8431c;
-  --warn-ink: #83300f;
-  --warn-tint: #fbe3d3;   /* orange : alertes */
-  --danger: #a92a1c;
-  --danger-ink: #872014;
-  --danger-tint: #f9dcd5; /* rouge : erreurs, suppressions */
+  --green-900: #123833;   /* barre latérale, en-tête mobile */
+  --green-800: #075f3d;   /* survol du bouton primaire */
+  --green-700: #0a7a50;   /* PRINCIPAL : boutons, page active, liens */
+  --green-50: #e0ede6;    /* fond de la page active, teintes */
+  --ok: #0a7a50;
+  --ok-ink: #075f3d;
+  --ok-tint: #d9ecdf;     /* vert clair : validations */
+  --warn: #b45309;
+  --warn-ink: #7a3606;
+  --warn-tint: #fdf0d5;   /* orange : alertes */
+  --danger: #b3261e;
+  --danger-ink: #8a1a14;
+  --danger-tint: #fae3df; /* rouge : erreurs, suppressions */
   --surface: #ffffff;
-  --bg: #e7eee7;
-  --bg-sunken: #d6e0d7;
-  --border: #cad6cc;          /* séparateur décoratif */
-  --border-strong: #76877d;   /* bord de champ, 3,1:1 */
-  --text: #0c2a22;
-  --text-2: #38514a;
-  --muted: #4d625a;
-  --on-dark: #f1f7ee;
-  --on-dark-2: #bcd6c7;
-  --focus-c: #1f449c;
-  --jaune: #f7bd16;           /* couvercle du bac jaune : où je suis, action reine */
-  --brique: #b8503a;
-  --eau: #7cbab1;             /* la Somme */
-  --pierre: #dfe5d8;          /* quai, trottoir */
-  --edge-light: #a9bbae;      /* tranche des blocs clairs */
-  --plate: #1f449c;           /* bleu émaillé des plaques de rue */
-  --nav-active: #f7bd16;      /* filet de la page active (barre latérale), action du toast */
+  --bg: #f0f2ef;
+  --bg-sunken: #dfe5e2;
+  --border: #cdd5d2;          /* séparateur décoratif */
+  --border-strong: #728187;   /* bord de champ, 3,1:1 */
+  --text: #1a2427;
+  --text-2: #3d4c51;
+  --muted: #546367;
+  --on-dark: #f3f6f3;
+  --on-dark-2: #b9ccc6;
+  --focus-c: #1a2427;
+  --signal-v: #35b880;        /* vert signalétique : repères, jamais du texte sur clair */
+  --ambre: #f2a51e;           /* un dépôt à traiter */
+  --pierre: #cfd8d5;          /* table de la maquette, bandeaux */
+  --ardoise: #5b6c72;
+  --edge-light: transparent;
+  --plate: #123833;           /* bleu émaillé des plaques de rue */
+  --nav-active: #4fcf97;      /* filet de la page active (barre latérale), action du toast */
 
   /* Secteurs (≥ 4,8:1 sur blanc) */
   --sec-centre: #6b4fc8;
@@ -61,9 +61,8 @@
   --sec-none: #6b7280;
 
   /* — Typographie — */
-  --font-ui: "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-ui); /* même famille, resserrée : --serre */
-  --serre: 78%;
+  --font-ui: "National Park", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-ui);
   --font-mono: var(--font-ui); /* chiffres : font-variant-numeric: tabular-nums */
   --fs-12: 0.75rem;
   --fs-14: 0.875rem;
@@ -93,23 +92,23 @@
   --s10: 64px;
 
   /* — Rayons — */
-  --r-xs: 2px;
-  --r-sm: 3px;
-  --r-md: 4px;
-  --r-lg: 5px;
-  --r-xl: 6px;
-  --r-2xl: 6px;
-  --r-pill: 4px;
+  --r-xs: 0;
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --r-xl: 0;
+  --r-2xl: 0;
+  --r-pill: 0;
 
   /* — Ombres (neutres, courtes) — */
   --sh-1: 0 0 0 1px var(--border);
-  --sh-2: 0 0 0 1px var(--text), 0 3px 0 rgba(12, 42, 34, 0.35);
-  --sh-3: 0 0 0 1.5px var(--text), 5px 6px 0 rgba(12, 42, 34, 0.28);
+  --sh-2: 0 0 0 1px var(--text);
+  --sh-3: 0 0 0 1px var(--text), 0 10px 24px -12px rgba(18, 36, 39, 0.45);
   --sh-nav: none;
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-c);
 
-  /* — Blocs : tout ce qui se touche a une tranche et s'enfonce — */
-  --edge: 4px;
+  /* — Toucher : pas de tranche, la teinte répond — */
+  --edge: 0px;
   --press: 45ms;
 
   /* — Gabarits — */
@@ -129,18 +128,20 @@
      Sert aux barres collantes (#actionBar, .sendBar) et au toast. */
   --nav-offset: calc(var(--nav-h) + env(safe-area-inset-bottom));
 
-  /* — Filets d'émail à coins rentrants (assets/dessins) — */
-  --filet-blanc: url("../assets/dessins/filet-blanc.svg") 14 / 14px stretch;
-  --filet-vert: url("../assets/dessins/filet-vert.svg") 14 / 14px stretch;
-  --filet-encre: url("../assets/dessins/filet-encre.svg") 14 / 14px stretch;
+  /* — Signature : la règle graduée d'un plan, deux rangs décalés —
+     repeating-conic-gradient(…) 0 0 / 28px 100%, voir identite.css ; couleur : --regle-c */
+  --regle-c: var(--text);
+  --plan: url("../assets/dessins/plan.svg");
+
+  /* — Niveaux — carte 0-510 · barres 10 · en-tête 30 · navigation 40 · messages 1000 · démarrage 2000 */
 
   /* — Mouvement — */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --ease-spring: var(--ease-out); /* plus de rebond */
   --t-fast: 120ms;
   --t: 180ms;
-  --t-slow: 260ms;
+  --t-slow: 220ms;
   --t-toast: 5000ms;
 
   color-scheme: light;
@@ -176,7 +177,7 @@
   --info: var(--focus-c);
   /* ardoise : anciennes surfaces sombres (toast, HUD…) */
   --slate: var(--text);
-  --slate-2: #2a3642;
+  --slate-2: #2c3a3f;
   --slate-line: rgba(255, 255, 255, 0.08);
   --slate-ink: #ffffff;
   --slate-muted: #c3cbd2;

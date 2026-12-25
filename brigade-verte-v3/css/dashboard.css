@@ -1,109 +1,131 @@
-/* css/dashboard.css — Accueil. L'horizon et la maquette d'Amiens (date, compte du jour,
-   secteurs, action principale), puis ce qui vient d'être fait
+/* css/dashboard.css — Accueil. La maquette d'Amiens sur sa table (date, compte
+   du jour, secteurs, action principale), puis ce qui vient d'être fait
    et ce qu'il reste à faire. Tout est rangé sous .view--accueil. */
 
-/* ─── La scène : Amiens sur l'horizon, la maquette sur l'eau, le quai ─── */
+/* ─── La table : le compte à gauche, la maquette et ses lignes d'écho ─── */
 .hero {
-  --ciel: 96px; /* hauteur de l'horizon */
+  --l: min(100vw, calc((100dvh - 396px) * 1.242)); /* largeur de la maquette (328 × 264) */
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-areas: "text" "map" "cta";
-  /* bord à bord sur téléphone : le ciel prolonge l'en-tête */
-  margin: calc(var(--s5) * -1) calc(var(--s4) * -1) 0;
-  background: var(--green-900);
-  color: var(--on-dark);
+  margin: calc(var(--s5) * -1) calc(var(--s4) * -1) 0; /* bord à bord sur téléphone */
+  background: var(--pierre);
+  overflow: hidden;
 }
 .hero__text {
   grid-area: text;
-  position: relative;
+  z-index: 1;
   min-width: 0;
-  padding: var(--s2) var(--s4) 0;
+  padding: var(--s4) var(--s4) 0;
 }
 .hero__date {
   font-size: var(--fs-14);
   font-weight: var(--fw-sb);
-  color: var(--on-dark-2);
+  color: var(--text-2);
 }
 .hero__title {
   display: flex;
   align-items: baseline;
-  gap: var(--s2);
-  font-size: 1.75rem;
-  font-weight: 800;
-  font-stretch: var(--serre);
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 1.625rem;
+  font-weight: 700;
   line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 .hero__title b {
-  font-size: 3.25rem;
-  font-weight: 850;
-  line-height: 1;
-  color: var(--jaune);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 .hero__title b[hidden] {
   display: none;
 }
 .hero__facts {
+  margin-top: 4px;
   font-size: 0.9375rem;
-  color: var(--on-dark-2);
+  color: var(--text-2);
   text-wrap: pretty;
 }
 .hero__map {
   grid-area: map;
   position: relative;
-  isolation: isolate;
-  padding: calc(var(--ciel) + 6px) var(--s4) var(--s3);
-  background:
-    url("../assets/dessins/horizon.svg") 50% 0 / auto var(--ciel) repeat-x,
-    radial-gradient(circle calc(var(--ciel) * 0.25) at calc(50% + var(--ciel) * 0.71) calc(var(--ciel) * 0.44), var(--jaune) 97%, transparent) no-repeat;
+  z-index: 0;
+  justify-self: center;
+  width: var(--l);
+  aspect-ratio: 328 / 264; /* place réservée : rien ne saute au chargement */
 }
-/* La Somme, et une barque des hortillonnages */
+/* Lignes d'écho : calées sur la maquette (dessin de 580 × 488, origine à 130) */
 .hero__map::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: var(--ciel) 0 0;
-  background:
-    url("../assets/dessins/barque.svg") left 14px bottom 22px / 84px auto no-repeat,
-    url("../assets/dessins/eau.svg") 0 4px,
-    var(--eau);
-  border-top: 3px solid var(--pierre);
+  left: -38.42%;
+  top: -43.94%;
+  width: 176.83%;
+  height: 184.85%;
+  background: url("../assets/dessins/echo.svg") 0 0 / 100% 100% no-repeat;
+  opacity: 0.3;
+  pointer-events: none;
 }
 .hero__map svg {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 328 / 264; /* place réservée : rien ne saute au chargement */
+  height: 100%;
   overflow: visible;
 }
-.hero__map:empty::after {
-  content: "";
-  display: block;
-  aspect-ratio: 328 / 264;
-}
 
-/* Socle : une ombre, deux couches de terre, l'herbe */
+/* La maquette : plâtre blanc, rues gravées, socle d'ardoise */
+:root {
+  --mq-blanc: #fbfcfa;
+  --mq-centre: #a996ee;
+  --mq-ouest: #79b2ea;
+  --mq-nord: #74c799;
+  --mq-est: #ee907f;
+  --mq-sud: #e6bc6c;
+}
+.mqGravure use {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.5;
+  stroke-opacity: 0.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mqGravure use + use {
+  stroke-width: 1.2;
+  stroke-opacity: 0.95;
+}
+.mqGravure #mqBlanc use {
+  stroke: #8b9b9c;
+}
+.mqGravure #mqBlanc use + use {
+  stroke: #6f8083;
+}
 .mq-shadow {
-  fill: #4f978d;
-  transform: translate(6px, 8px);
+  fill: #a3b1b0;
+  transform: translate(5px, 7px);
 }
-.mq-soil0 { fill: #b97a4e; }
-.mq-soil0.mq-dark { fill: #965b36; }
-.mq-soil1 { fill: #7a4a2e; }
-.mq-soil1.mq-dark { fill: #5c3520; }
+.mq-soil0 { fill: #7b8b8e; }
+.mq-soil0.mq-dark { fill: #617277; }
+.mq-soil1 { fill: #4c5c61; }
+.mq-soil1.mq-dark { fill: #38464b; }
 .sec {
-  --top: #fbfdf6;
-  --left: #bcd3b4;
-  --right: #8fb08e;
+  --top: url("#mqBlanc") #fbfcfa;
+  --left: #dbe2df;
+  --right: #b7c3c1;
 }
-.sec[data-sector="CENTRE"].is-on { --top: #a893f2; --left: #7d62d6; --right: #5c44ad; }
-.sec[data-sector="OUEST"].is-on { --top: #74b0ec; --left: #3d7ec2; --right: #265e98; }
-.sec[data-sector="NORD"].is-on { --top: #6cc78f; --left: #3a9560; --right: #266f45; }
-.sec[data-sector="EST"].is-on { --top: #f08d7b; --left: #c9523f; --right: #9c3727; }
-.sec[data-sector="SUD"].is-on { --top: #eebb5c; --left: #bd8325; --right: #8d5d12; }
+.sec[data-sector="CENTRE"].is-on { --top: url("#mqCentre") #a996ee; --left: #7d62d6; --right: #5c44ad; }
+.sec[data-sector="OUEST"].is-on { --top: url("#mqOuest") #79b2ea; --left: #3d7ec2; --right: #265e98; }
+.sec[data-sector="NORD"].is-on { --top: url("#mqNord") #74c799; --left: #3a9560; --right: #266f45; }
+.sec[data-sector="EST"].is-on { --top: url("#mqEst") #ee907f; --left: #c9523f; --right: #9c3727; }
+.sec[data-sector="SUD"].is-on { --top: url("#mqSud") #e6bc6c; --left: #bd8325; --right: #8d5d12; }
 .mq-top {
   fill: var(--top);
-  stroke: rgba(255, 255, 255, 0.75);
+  stroke: rgba(255, 255, 255, 0.9);
   stroke-width: 1;
   stroke-linejoin: round;
 }
@@ -124,7 +146,11 @@
 .sec .sec__name {
   font-size: 12.5px;
   font-weight: var(--fw-sb);
-  fill: var(--text-2);
+  fill: var(--text);
+  stroke: #fbfcfa;
+  stroke-width: 4;
+  paint-order: stroke;
+  stroke-linejoin: round;
 }
 .sec.is-on,
 .sign {
@@ -142,12 +168,12 @@
 }
 /* Un cube = un dépôt */
 .cube { pointer-events: none; }
-.cube__top { fill: #ff8b3d; }
-.cube__front { fill: #d65f12; }
-.cube__side { fill: #a9450a; }
+.cube__top { fill: #ffc04a; }
+.cube__front { fill: #ec9a12; }
+.cube__side { fill: #b06c04; }
 .cube path {
-  stroke: #fff;
-  stroke-width: 0.5;
+  stroke: var(--text);
+  stroke-width: 0.8;
   stroke-linejoin: round;
 }
 .sign path {
@@ -155,11 +181,9 @@
   stroke-width: 2;
 }
 .sign circle {
-  fill: #fff;
-  stroke: var(--text);
-  stroke-width: 2;
+  fill: var(--text);
 }
-.sign text { font-size: 15px; }
+.sign text { font-size: 15px; fill: #fff; }
 
 /* Un nouveau dépôt tombe sur la maquette, son secteur encaisse le choc */
 @keyframes cubeDrop {
@@ -189,32 +213,25 @@
   }
 }
 
-/* Le quai : pierre taillée, l'action posée dessus */
+/* L'action : un panneau directionnel, et son raccourci GPS */
 .hero__cta {
   grid-area: cta;
+  z-index: 1;
   display: flex;
-  gap: var(--s3);
-  padding: var(--s4) var(--s4) var(--s3);
-  background:
-    linear-gradient(#f4f6ec 5px, #a8b5a4 5px 6.5px, transparent 6.5px),
-    repeating-linear-gradient(90deg, transparent 0 78px, #b9c4b4 78px 79.5px),
-    var(--pierre);
+  gap: var(--s2);
+  padding: var(--s2) var(--s4) var(--s4);
 }
 .heroBtn {
-  --edge-c: #a87406;
-  min-height: 60px;
+  min-height: 64px;
   padding: 0 var(--s4);
-  border: 1px solid transparent;
-  border-image: var(--filet-encre);
-  border-radius: var(--r-md);
-  background: var(--jaune);
-  color: var(--text);
+  border: 0;
   font-size: 1.25rem;
-  font-weight: 800;
-  font-stretch: var(--serre);
+  font-weight: 700;
 }
 .heroBtn:first-child {
   flex: 1;
+  justify-content: flex-start;
+  color: #fff;
 }
 .heroBtn .icon {
   width: 24px;
@@ -222,44 +239,30 @@
   stroke-width: 2.6;
 }
 .heroBtn--alt {
-  --edge-c: #8ea392;
   flex: 0 0 auto;
-  border-image: var(--filet-vert);
   background: #fff;
-  color: var(--green-800);
+  color: var(--text);
 }
 @media (hover: hover) {
-  .heroBtn:hover {
-    background: #ffcf3d;
-  }
   .heroBtn--alt:hover {
     background: var(--green-50);
   }
 }
-/* Petits écrans : l'action reste visible sans défiler */
-@media (orientation: portrait) and (max-height: 700px) {
-  .hero {
-    --ciel: 60px;
-  }
-  .hero__title {
-    font-size: 1.5rem;
-  }
-  .hero__title b {
-    font-size: 2.5rem;
-  }
-  .hero__map svg,
-  .hero__map:empty::after {
-    height: min(66vw, calc(100dvh - 396px));
-    min-height: 168px;
-    aspect-ratio: auto;
-  }
-}
-
 @media (max-width: 359px) {
-  .heroBtn {
-    padding: 0 var(--s3);
-    font-size: var(--fs-16);
+  .hero__title b {
+    font-size: 3rem;
+  }
+  .hero__cta .heroBtn {
+    gap: 6px;
+    padding-left: 10px;
+    font-size: 1.0625rem;
     white-space: nowrap;
+  }
+  .hero__cta .heroBtn--alt {
+    padding-right: 10px;
+  }
+  .homeGrid .goRow__text b {
+    font-size: var(--fs-16);
   }
 }
 
@@ -455,58 +458,33 @@
   color: var(--warn-ink);
 }
 
-/* ─── Tablette et plus : la scène sur toute la largeur, une plaque posée devant ─── */
+/* ─── Tablette et plus : le compte à gauche, la maquette à droite ─── */
 @media (min-width: 768px), (orientation: landscape) and (max-height: 500px) {
   .hero {
-    grid-template-columns: minmax(316px, 1fr) minmax(0, 0.95fr);
-    grid-template-rows: auto auto;
-    grid-template-areas: "text ." "cta .";
-    align-content: end;
+    --l: 400px;
+    grid-template-columns: minmax(300px, 1fr) var(--l);
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "text map" "cta map";
     margin: 0;
-    padding: calc(var(--ciel) + var(--s5)) 0 var(--s5) var(--s5);
-    border-radius: var(--r-md);
-    overflow: hidden;
-    isolation: isolate;
+    padding: var(--s6);
   }
-  .hero::before {
-    content: "";
-    grid-area: 1 / 1 / 3 / 2;
-    border: 1px solid transparent;
-    border-image: var(--filet-blanc);
-    border-radius: var(--r-md);
-    background: var(--green-900);
-    box-shadow: 0 5px 0 #06281c;
+  .hero__text,
+  .hero__cta {
+    padding: 0;
   }
-  .hero__map {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    display: grid;
-    grid-template-columns: minmax(316px, 1fr) minmax(0, 0.95fr);
-    grid-template-rows: minmax(0, 1fr);
-    align-items: center;
-    padding: calc(var(--ciel) + 4px) 0 var(--s2) var(--s5);
-  }
-  .hero__map svg {
-    grid-column: 2;
-    justify-self: center;
-    width: calc(100% - 32px);
-    height: 100%;
-  }
-  .hero__map::before {
-    background-position: right 18px bottom 14px, 0 4px, 0 0;
-  }
-  .hero__text {
-    padding: var(--s5) var(--s4) 0 var(--s5);
+  .hero__cta {
+    padding-top: var(--s5);
   }
   .hero__title {
     display: block;
+    margin-top: var(--s2);
     font-size: 2rem;
   }
   .hero__title b {
     display: block;
-    font-size: 5rem;
-    line-height: 0.95;
+    font-size: 7rem;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
   }
   .hero__title b[hidden] {
     display: none;
@@ -515,60 +493,58 @@
     margin-top: var(--s2);
     font-size: var(--fs-16);
   }
-  .hero__cta {
-    gap: var(--s2);
-    padding: var(--s4) var(--s4) var(--s5);
-    background: none;
+  .hero__map {
+    align-self: center;
+    margin: 0;
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
+  .hero {
+    --l: 318px;
+    grid-template-columns: 312px minmax(0, 1fr);
+  }
+  .hero__map {
+    grid-column: 1 / -1; /* la maquette passe sous le texte, côté vide */
+    justify-self: end;
+  }
   .heroBtn {
-    padding: 0 var(--s3);
     font-size: var(--fs-18);
     white-space: nowrap;
   }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
   .hero {
-    --ciel: 56px;
-    padding-block: calc(var(--ciel) + var(--s2)) var(--s3);
-  }
-  .hero__text {
-    padding-top: var(--s3);
-  }
-  .hero__title b {
-    display: inline;
-    font-size: 2.75rem;
+    --l: calc((100dvh - 108px) * 1.242);
+    grid-template-columns: minmax(0, 1fr) var(--l);
+    padding: var(--s4);
   }
   .hero__title {
-    font-size: 1.625rem;
+    display: flex;
+    font-size: 1.375rem;
   }
-  .hero__cta {
-    padding-block: var(--s3);
+  .hero__title b {
+    font-size: 3.5rem;
+  }
+  .heroBtn {
+    min-height: 56px;
+    font-size: var(--fs-16);
+    padding-inline: var(--s3);
+    white-space: nowrap;
   }
 }
 @media (min-width: 1024px) {
   .hero {
-    --ciel: 116px;
-    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
-    padding: calc(var(--ciel) + 28px) 0 32px 32px;
-  }
-  .hero__map {
-    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
-    padding-left: 32px;
+    --l: clamp(420px, 40vw, 560px);
+    padding: var(--s7) var(--s8);
   }
   .hero__title {
     font-size: 2.5rem;
   }
   .hero__title b {
-    font-size: 6rem;
-  }
-  .hero__text {
-    padding: var(--s6) var(--s6) 0 var(--s7);
+    font-size: 10rem;
   }
   .hero__cta {
-    gap: var(--s3);
-    padding: var(--s5) var(--s6) var(--s6) var(--s7);
+    max-width: 460px;
   }
   .homeGrid {
     grid-template-columns: minmax(0, 1fr) 340px;

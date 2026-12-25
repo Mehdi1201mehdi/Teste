@@ -1,21 +1,26 @@
-# Brigade Verte – Amiens : repères de design (v8.0)
+# Brigade Verte – Amiens : repères de design (v9.0)
 
-**Direction : « Amiens, affiche et émail ».** Une affiche imprimée en encres plates, et les plaques émaillées des rues françaises.
+**Direction : « Relevé urbain ».** Un plan de ville, la signalétique municipale et un instrument de relevé. Angles vifs, filets, aucune ombre molle.
 
-| Encre | Valeur | Rôle |
+| Teinte | Valeur | Rôle |
 |---|---|---|
-| Vert wagon | `#0b3d2b` (action `#0f6b4a`) | fond de ville, action, choix retenu |
-| Bleu émail | `#1f449c` | une adresse, un titre posé sur la rue |
-| Jaune bac | `#f7bd16` | là où je suis (onglet, filtre), action reine de l'Accueil |
-| Brique | `#b8503a`, compteur `#b8431c` | le bâti, les compteurs |
-| Eau, pierre | `#7cbab1`, `#dfe5d8` | la Somme, le quai |
+| Pierre | `#f0f2ef`, table `#cfd8d5` | les fonds |
+| Anthracite | `#1a2427` | texte, filets, structure |
+| Ardoise | `#546367`, `#728187` | texte secondaire, contours |
+| Vert profond | `#123833` | identité, plaque d'adresse, choix retenu |
+| Vert action | `#0a7a50` | l'action qui fait avancer |
+| Vert signal | `#35b880` | là où je suis, champ actif (jamais du texte sur clair) |
+| Ambre | `#f2a51e` | un dépôt (cube, repère de carte), une alerte |
 
-Trois matières : **la plaque** (ce qui se touche : filet d'émail à coins rentrants, tranche, s'enfonce),
-**la liasse** (ce qui s'écrit : feuillets, souche perforée, numéro de maison), **la rue** (un décor par écran, toujours lié à sa fonction).
+## Quatre éléments, sur tous les écrans
+- **La règle graduée** (la signature) : échelle d'un plan, deux rangs décalés. Sous un titre, étape en cours, écran ouvert, chargement.
+- **Le panneau** : l'action principale est un panneau de direction, sa pointe montre la suite. Dessinée en `background`, le contour de focus n'est pas rogné.
+- **Le relevé** : les listes sont des tableaux réglés, pas des cartes. Un carré numéroté à la couleur du secteur.
+- **Le plan** : les vraies rues d'Amiens (IGN BD TOPO, Licence Ouverte 2.0), en masque CSS sur le démarrage, la barre latérale et les bandeaux.
 
 ## Règles
-1. **Un écran, une action principale** : un seul bouton plein, en bas de l'écran sur téléphone (jaune sur l'Accueil, vert ailleurs).
-2. **La couleur a un sens** : vert = action, couleurs de secteur = lieu, jaune = position, orange = attention, rouge = effacer.
+1. **Un écran, une action principale** : un seul panneau vert, en bas de l'écran sur téléphone.
+2. **La couleur a un sens** : vert = action, couleurs de secteur = lieu, vert signal = position, ambre = dépôt ou attention, rouge = effacer.
    Jamais la couleur seule : le nom ou un pictogramme l'accompagne.
 3. **On montre ce qui sert maintenant** : la recherche de rue disparaît quand la rue est choisie, les outils
    de tri n'apparaissent qu'au-delà de 5 bons, les actions rares sont dans le détail du bon.
@@ -24,30 +29,26 @@ Trois matières : **la plaque** (ce qui se touche : filet d'émail à coins rent
 6. **Au doigt, avec des gants** : 44 px minimum, 48 et plus pour l'essentiel.
 7. Une animation dit d'où vient un élément ; elle ne se rejoue jamais à chaque appui. `prefers-reduced-motion` respecté.
 
-## La maquette et les blocs
-- `js/sectorMap.js` : SVG calculé à partir des contours officiels, sans bibliothèque 3D. Un secteur relevé se soulève
-  et prend sa couleur ; un nouveau dépôt tombe à sa place au retour sur l'Accueil. Toucher un secteur ouvre ses bons.
-- Tout ce qui se touche est un bloc : une tranche (`--edge`, couleur `--edge-c`), et il s'enfonce sous le doigt.
-  Un choix retenu **reste enfoncé**. Styles communs dans `theme.css`, section « Blocs ».
-- `js/motion.js` : nombre qui roule, avion qui part, appui maintenu pour clôturer.
+## La maquette
+`js/sectorMap.js` calcule la maquette à partir des contours officiels. `tools/plan.py` projette les rues **avec la même formule** :
+elles se gravent sur les secteurs par des motifs SVG (`#mqBlanc`, `#mqCentre`… dans `index.html`). Les lignes d'écho autour de la ville
+sont calculées pareil. Si la projection de `sectorMap.js` change, relancer le script. Apparences dans `dashboard.css`.
 
-## Inspirations
-- [UI Moments](https://github.com/guanmo-ai/ui-moments) (MIT) : Odometer, Paper Plane, Hold to Confirm, Stroke Checklist, adaptés ici.
-- [Design Style](https://github.com/guanmo-ai/design-style) : idées seulement (Risographie : encres plates ; Diorama : la maquette est la commande ; Swiss : une police, forts contrastes de taille).
-- [Three Atlas](https://github.com/guanmo-ai/three-atlas) : idées seulement (une animation doit avoir un sens). Pas de licence globale : aucun code repris.
+## Références étudiées (aucun code repris)
+[Segnaletica](https://github.com/Nirleka-Studio/segnaletica) (fléchage), [Swiss Style Theme](https://github.com/rampstackco/swiss-style-theme) (filets, tableaux),
+[Amsterdam Design System](https://github.com/Amsterdam/design-system) (aplats municipaux), [Leaflet GraphicScale](https://github.com/kalisio/leaflet-graphicscale) (échelle alternée),
+[contour-gen](https://github.com/birdjc/contour-gen) (courbes), [StreetComplete](https://github.com/streetcomplete/StreetComplete) (relevé de terrain).
 
 ## Jetons (`css/tokens.css`)
-- Police unique : [Encode Sans](https://github.com/thundernixon/Encode-Sans) variable (licence OFL) ; titres resserrés par `--serre`.
-- Filets d'émail : `--filet-blanc`, `--filet-vert`, `--filet-encre` (`border-image`). Seconde encre des pictogrammes : `--ic2`.
-- Seuils : barre du bas jusqu'à 767 px, rail à partir de 768, menu complet et vues côte à côte à partir de 1024.
+- Police unique : [National Park](https://github.com/national-park-service/fonts) variable (OFL), née des panneaux gravés des parcs américains. Licence dans `assets/fonts/licenses/`.
+- Seconde encre des pictogrammes : `--ic2` (24 % de la couleur du trait). Seuils : barre basse jusqu'à 767 px, rail dès 768, menu complet dès 1024.
 
 ## Dessins (`assets/dessins/`)
-Horizon d'Amiens, rue de maisons amiénoises, dépôt, bacs, mur de brique, eau, barque, 17 vignettes de déchets et filets :
-tous produits par `python3 tools/dessins.py`, à relancer après une retouche. Aucune image extérieure.
+`plan.svg`, `echo.svg` et les tracés de la maquette : `pip install shapely && python3 tools/plan.py`. `familles.svg` : 17 vignettes à deux encres. Aucune image extérieure.
 
 ## Feuilles de style
 `tokens → base → theme → layout → components → animations`, puis une par vue :
-`dashboard`, `terrain`, `rapport`, `collecte`, `map`. `identite.css`, chargée en dernier, porte l'habillage commun.
+`dashboard`, `terrain`, `rapport`, `collecte`, `map`. `identite.css`, chargée en dernier, porte l'habillage commun. `suivi/index.html` porte son propre style, avec les mêmes éléments.
 
 ## Construire et vérifier
 - Le site marche tel quel en local (`python3 -m http.server` dans `brigade-verte-v3`).

@@ -157,7 +157,8 @@ Analyse : audit technique & données, expert métier, designer UX/UI. Réalisati
 - **Publication** : `build.mjs` regroupe scripts et styles (49 → 9 requêtes au premier chargement).
 - **Tests** : versionnés dans `tests/`, lancés sur la version construite, mise à jour depuis la v6.1 comprise.
 - **Semaine 53** : aucune règle publiée trouvée. L'écran Collecte invite à vérifier la date sur amiens.fr autour des semaines 53 et 1.
-- **Restant** : essais sur vrais téléphones (ouverture d'Outlook Android, GPS en rue) ; `/suivi/` garde son ancien style.
+- **Restant** : essais sur vrais téléphones (ouverture d'Outlook Android, GPS en rue).
 - **Localisation (7.0.1)** : « Localisation impossible » sur tous les téléphones. Le délai de 12 s courait pendant la demande d'autorisation, une position de plus de 30 s était ignorée, et Wi-Fi / antennes n'étaient jamais demandés. Corrigé dans `geo.js`, cas reproduits dans `tests/gps.cjs`.
 - **7.1.0 (25/12/2026)** : design « maquette », blocs qui s'enfoncent, appui maintenu pour clôturer. Voir `DESIGN-SYSTEM.md`.
 - **8.0.0 (25/12/2026)** : identité « Amiens, affiche et émail ». Habillage seul : aucun fichier de `js/` ni de `data/` modifié. Voir `DESIGN-SYSTEM.md`.
+- **9.0.0 (25/12/2026)** : identité « Relevé urbain », `/suivi/` compris. Aucun fichier de `js/` ni de `data/` modifié ; dans `/suivi/`, seuls les emojis et les teintes de secteur changent dans le script. Voir `DESIGN-SYSTEM.md`.

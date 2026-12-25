@@ -76,6 +76,7 @@
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 4.9 9.9 3.1a2 2 0 0 0-1.7 0L3.6 5.2A1 1 0 0 0 3 6.1v13.3a1 1 0 0 0 1.4.9l3.8-1.9a2 2 0 0 1 1.7 0l4.2 2.1a2 2 0 0 0 1.7 0l4.6-2.3a1 1 0 0 0 .6-.9V4.6a1 1 0 0 0-1.4-.9l-3.8 1.9a2 2 0 0 1-1.7 0Z"/><path d="M15 5.8v15"/><path d="M9 3.2v15"/></symbol>
+  <symbol id="i-send" viewBox="0 0 20 20"><path d="M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
   <symbol id="i-corner" viewBox="0 0 24 24"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -394,7 +395,7 @@
               </article>
 
               <div class="sendBar" role="group" aria-label="Envoyer le rapport">
-                <button class="btn btn--primary sendMain" id="openMail" type="button"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>Envoyer avec Outlook</span></button>
+                <button class="btn btn--primary sendMain" id="openMail" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg><span>Envoyer avec Outlook</span></button>
                 <button class="btn btn--line" id="openMailWeb" type="button" title="Outlook sur le web, sans application"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><span>Outlook Web</span></button>
                 <button class="btn btn--line" id="copyMail" type="button" aria-label="Copier le message"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>Copier</span></button>
               </div>
@@ -422,7 +423,8 @@
                   <h2 id="closeTourTitle">Fin de tournée</h2>
                   <p>Le message est parti&nbsp;? Clôturez pour repartir de zéro. Les bons seront effacés de cet appareil.</p>
                 </div>
-                <button class="btn btn--line closeTour__btn" id="clearAllBps" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg>Clôturer la tournée</button>
+                <button class="btn btn--line closeTour__btn" id="clearAllBps" type="button"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg><span>Clôturer la tournée</span></button>
+                <p class="closeTour__hint">Restez appuyé pour clôturer sans autre question.</p>
               </section>
             </div>
           </div>

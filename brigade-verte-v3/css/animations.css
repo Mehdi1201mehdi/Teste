@@ -81,6 +81,16 @@
   opacity: 0;
 }
 
+/* Coche tracée sur le déchet qu'on vient de toucher */
+@keyframes checkDraw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.pick.is-just .icon {
+  stroke-dasharray: 24;
+  animation: checkDraw 320ms var(--ease-out) 60ms both;
+}
+
 @keyframes pinDrop {
   0% {
     transform: translateY(-40px) scale(0.6);

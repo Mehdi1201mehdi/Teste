@@ -183,9 +183,6 @@
   letter-spacing: 0;
   box-shadow: none;
 }
-.btn:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: scale(0.98);
-}
 .btn .icon {
   width: 20px;
   height: 20px;
@@ -194,9 +191,9 @@
   min-height: var(--tap-lg);
 }
 .btn--primary {
+  --edge-c: var(--green-900);
   background: var(--green-700);
   color: #fff;
-  box-shadow: var(--sh-1);
 }
 @media (hover: hover) {
   .btn--primary:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -205,6 +202,7 @@
 }
 .btn--secondary,
 .btn--line {
+  --edge-c: var(--edge-light);
   background: var(--surface);
   border-color: var(--border-strong);
   color: var(--text);
@@ -232,6 +230,7 @@
   }
 }
 .btn--danger {
+  --edge-c: #7d160f;
   background: var(--danger);
   color: #fff;
 }
@@ -262,6 +261,7 @@
   color: #fff;
 }
 .btn.is-done {
+  --edge-c: var(--green-900);
   background: var(--ok);
   color: #fff;
 }
@@ -284,6 +284,72 @@
 }
 .btn {
   position: relative;
+}
+
+/* ─────────────────── Blocs : tranche visible, enfoncés au toucher ───────────
+   Même langage que la maquette. Un choix retenu reste enfoncé. */
+.btn--primary,
+.btn--secondary,
+.btn--line,
+.btn--danger,
+.heroBtn,
+.goRow,
+.pick,
+.precBtn,
+.wasteFam {
+  box-shadow: 0 var(--edge) 0 var(--edge-c, var(--edge-light));
+  transition: transform var(--t) var(--ease-spring), box-shadow var(--t) var(--ease-spring), background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.btn--primary,
+.btn--secondary,
+.btn--line,
+.btn--danger,
+.heroBtn,
+.goRow {
+  margin-bottom: var(--edge);
+}
+.btn--primary:active,
+.btn--secondary:active,
+.btn--line:active,
+.btn--danger:active,
+.heroBtn:active,
+.goRow:active,
+.pick:active,
+.precBtn:active,
+.wasteFam:active,
+.pick[aria-pressed="true"],
+.precBtn[aria-pressed="true"],
+.wasteFam[aria-expanded="true"] {
+  transform: translateY(calc(var(--edge) - 1px));
+  box-shadow: 0 1px 0 var(--edge-c, var(--edge-light));
+}
+.btn--primary:active,
+.btn--secondary:active,
+.btn--line:active,
+.btn--danger:active,
+.heroBtn:active,
+.goRow:active,
+.pick:active,
+.precBtn:active,
+.wasteFam:active {
+  transition-duration: var(--press);
+}
+.btn:is(:disabled, [aria-disabled="true"]) {
+  transform: none;
+}
+
+/* Icône qui s'envole, appui maintenu (js/motion.js) */
+.flyIcon {
+  position: absolute;
+  pointer-events: none;
+}
+.holdFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--danger-tint);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
 .linkBtn {

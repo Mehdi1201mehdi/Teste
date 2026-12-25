@@ -3,6 +3,7 @@
 // La liste des bons a sa barre d'outils (recherche, filtre secteur, tri) : son
 // état vit ici, hors du DOM, et survit donc aux re-rendus de renderReport().
 
+import { bindHold, flyIcon } from "./motion.js";
 import { $, esc, norm, plural, dateFr, scrollBehavior } from "./utils.js";
 import { state, save, newBpId } from "./storage.js";
 import { SECTEURS, TITRE, secStyle } from "./sectors.js";
@@ -337,11 +338,12 @@ function delBp(i) {
 /**
  * Clôture : confirmée, puis annulable quelques secondes. `sent` : l'agent vient
  * de répondre que le message est parti, on ne lui fait pas cocher la case.
+ * `held` : appui maintenu, l'intention est claire, pas de fenêtre en plus.
  */
-async function clearTour({ sent = false } = {}) {
+async function clearTour({ sent = false, held = false } = {}) {
   const n = state.bps.length;
   if (!n) return toast("Aucun bon à effacer : la tournée est déjà vide.");
-  const ok = await confirmDialog({
+  const ok = held || await confirmDialog({
     title: "Clôturer la tournée ?",
     text: `${plural(n, "bon de passage", "bons de passage")} ${n > 1 ? "seront effacés" : "sera effacé"} de cet appareil.`,
     check: sent ? "" : "J'ai envoyé ou sauvegardé le message.",
@@ -509,6 +511,7 @@ async function sendVia(channel, { fromFallback = false, btn = null } = {}) {
     },
   });
   const o = OPENED[channel] || OPENED.app;
+  flyIcon(btn);
   flashButton(btn, o.btn);
   askSent(o.text);
   if (plan.truncated) {
@@ -595,6 +598,7 @@ function bindSend() {
   };
 
   $("clearAllBps").onclick = () => clearTour();
+  bindHold($("clearAllBps"), () => clearTour({ held: true }));
   $("sentYes").onclick = () => clearTour({ sent: true });
   $("sentNo").onclick = () => askSent("");
 }

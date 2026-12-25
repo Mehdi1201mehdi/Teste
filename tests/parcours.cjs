@@ -60,7 +60,9 @@ run("Parcours d'une tournée", async ({ t, site, browser }) => {
   t.ok((await p.textContent("[data-r=count]")) === "2", "accueil : compte du jour");
   t.ok((await p.locator("#homeMap .is-on").count()) >= 1, "secteur allumé");
   t.ok((await p.locator("#homeRecent li").count()) === 2, "derniers dépôts");
-  await p.tap("#homeMap .is-on circle");
+  t.ok((await p.locator("#homeMap .cube").count()) === 2, "maquette : un cube par dépôt");
+  t.ok((await p.locator("#homeMap .cube.is-new").count()) >= 1, "maquette : les nouveaux dépôts viennent de tomber");
+  await p.tap("#homeMap .sign circle");
   t.ok((await vis("#bpList .ticket")) && (await p.getAttribute(".rpTabs [data-rp-tab=bons]", "aria-pressed")) === "true", "toucher un secteur ouvre ses bons");
 
   // Bons : détails, dupliquer, supprimer, annuler, modifier
@@ -127,6 +129,25 @@ run("Parcours d'une tournée", async ({ t, site, browser }) => {
   await p.waitForTimeout(250);
   s = await state();
   t.ok(s.bps.length === 0 && /Gresset/.test(s.current.rue?.rue || ""), "clôturé, la saisie en cours est gardée");
+
+  // Appui maintenu : un appui bref ne clôture pas, un appui long oui
+  const h = await device(browser, site);
+  await h.page.tap("#homeReport");
+  const box = async () => { await h.page.locator("#clearAllBps").scrollIntoViewIfNeeded(); const r = await h.page.locator("#clearAllBps").boundingBox(); await h.page.mouse.move(r.x + r.width / 2, r.y + r.height / 2); };
+  await box();
+  await h.page.mouse.down();
+  await h.page.waitForTimeout(500);
+  await h.page.mouse.up();
+  t.ok((await h.state()).bps.length === 4 && (await h.page.isVisible("#confirmOk")), "appui bref : la confirmation habituelle");
+  await h.page.keyboard.press("Escape");
+  await box();
+  await h.page.mouse.down();
+  await h.page.waitForTimeout(1400);
+  await h.page.mouse.up();
+  t.ok((await h.state()).bps.length === 0 && !(await h.page.isVisible("#confirmOk")), "appui maintenu : clôturé sans autre question");
+  await h.page.click(".toastAction");
+  t.ok((await h.state()).bps.length === 4, "appui maintenu : annulable");
+  t.ok(!h.errors.length, "appui maintenu : aucune erreur JavaScript", h.errors);
 
   // Bon ouvert en modification puis clôture : pas de modification fantôme
   const e = await device(browser, site, { seed: saved() });

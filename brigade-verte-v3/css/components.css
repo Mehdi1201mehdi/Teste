@@ -1665,8 +1665,9 @@ dialog::backdrop {
   padding: 0 6px;
   display: grid;
   place-items: center;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-xs);
   background: var(--sec);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--sec) 68%, #000);
   color: #fff;
   font-size: var(--fs-14);
   font-weight: var(--fw-b);

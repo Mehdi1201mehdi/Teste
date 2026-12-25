@@ -35,9 +35,24 @@
   margin-top: var(--s4);
 }
 .rpTabs {
+  position: relative;
   width: 100%;
 }
+/* Repère blanc qui glisse d'un onglet à l'autre */
+.rpTabs::before {
+  content: "";
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: calc(var(--r-md) - 3px);
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--edge-light);
+  transition: transform var(--t-slow) var(--ease-spring);
+}
+#reportBody[data-tab="bons"] .rpTabs::before {
+  transform: translateX(100%);
+}
 .rpTabs button {
+  position: relative; /* au-dessus du repère */
   flex: 1;
   min-height: 44px;
   border-radius: calc(var(--r-md) - 3px);
@@ -45,9 +60,9 @@
   color: var(--text-2);
 }
 .rpTabs button[aria-pressed="true"] {
-  background: var(--surface);
+  background: none;
   color: var(--text);
-  box-shadow: var(--sh-1);
+  box-shadow: none;
 }
 .rpTabs button:focus-visible {
   box-shadow: inset 0 0 0 3px var(--focus-c);
@@ -262,6 +277,19 @@
 }
 .closeTour__btn {
   color: var(--danger);
+  overflow: hidden;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.closeTour__btn > :not(.holdFill) {
+  position: relative;
+}
+.closeTour .closeTour__hint {
+  margin-top: 0;
+  font-size: var(--fs-14);
+  text-align: center;
+  color: var(--muted);
 }
 
 /* ─── Les bons ─── */

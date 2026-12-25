@@ -490,9 +490,9 @@ function renderWastes() {
     "Touchez ce que vous voyez, plusieurs choix possibles.",
     freshWaste,
   );
-  freshWaste = null;
-  $("frequentWaste").innerHTML = pickButtons(frequent(state.wasteFreq), list);
+  $("frequentWaste").innerHTML = pickButtons(frequent(state.wasteFreq), list, freshWaste);
   renderFamilies(list);
+  freshWaste = null;
 }
 
 /* ─── Familles : grandes cartes illustrées ───
@@ -566,7 +566,7 @@ function renderFamilies(list) {
       <p class="famPanel__title"><b id="catWasteTitle">${esc(activeCat)}</b><span>${items.length} déchets${n ? " · " + choisis(n) : ""} · plusieurs choix possibles</span></p>
       <button type="button" class="iconBtn famPanel__close" data-close aria-label="Refermer « ${esc(shortCat(activeCat))} »"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
     </div>
-    <div class="pickers famPanel__picks">${pickButtons(items, list)}</div>`;
+    <div class="pickers famPanel__picks">${pickButtons(items, list, freshWaste)}</div>`;
   panel.setAttribute("aria-labelledby", "catWasteTitle");
   panel.hidden = false;
   grid.querySelector(".famSlot").replaceWith(panel);

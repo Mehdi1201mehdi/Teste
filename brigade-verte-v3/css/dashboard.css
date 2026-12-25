@@ -1,43 +1,40 @@
-/* css/dashboard.css — Accueil. Un bloc vert qui prolonge l'en-tête (date, compte
-   du jour, carte des secteurs, action principale), puis ce qui vient d'être fait
+/* css/dashboard.css — Accueil. La maquette d'Amiens (date, compte du jour,
+   secteurs, action principale), puis ce qui vient d'être fait
    et ce qu'il reste à faire. Tout est rangé sous .view--accueil. */
 
-/* ─── Bloc principal ─── */
+/* ─── Bloc principal : la maquette sur sa table ─── */
 .hero {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(128px, 40vw, 176px);
-  grid-template-areas: "text map" "cta cta";
-  align-items: center;
-  gap: var(--s4) var(--s3);
-  /* bord à bord sur téléphone : le vert de l'en-tête continue */
+  grid-template-areas: "text" "map" "cta";
+  /* bord à bord sur téléphone, sous l'en-tête */
   margin: calc(var(--s5) * -1) calc(var(--s4) * -1) 0;
-  padding: var(--s3) var(--s4) var(--s5);
+  padding: var(--s4) var(--s4) var(--s5);
   border-radius: 0 0 var(--r-2xl) var(--r-2xl);
-  background: var(--green-900);
-  color: #fff;
+  background: var(--table);
 }
 .hero__text {
   grid-area: text;
   min-width: 0;
 }
 .hero__date {
-  font-size: var(--fs-14);
-  font-weight: var(--fw-m);
-  color: var(--on-dark-2);
+  font-weight: var(--fw-sb);
+  color: var(--green-800);
 }
 .hero__title {
-  margin-top: var(--s2);
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  margin-top: var(--s1);
   font-size: var(--fs-24);
   font-weight: var(--fw-b);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 .hero__title b {
-  display: block;
-  font-size: 4rem;
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+  font-size: 4.5rem;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
 }
 .hero__title b[hidden] {
@@ -45,80 +42,141 @@
 }
 .hero__facts {
   margin-top: var(--s2);
-  font-size: var(--fs-14);
-  line-height: 1.4;
-  color: var(--on-dark-2);
+  color: var(--text-2);
   text-wrap: pretty;
 }
-
-/* Carte des secteurs : éteinte au départ, un secteur s'allume avec ses dépôts */
 .hero__map {
   grid-area: map;
-  min-height: 120px;
+  aspect-ratio: 328 / 264; /* place réservée : rien ne saute au chargement */
+  margin: var(--s1) 0;
 }
 .hero__map svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   overflow: visible;
 }
-.sec path {
-  fill: rgba(255, 255, 255, 0.07);
-  stroke: rgba(255, 255, 255, 0.34);
+
+/* Socle : une ombre, deux couches de terre, l'herbe */
+.mq-shadow {
+  fill: var(--green-900);
+  opacity: 0.13;
+  transform: translate(7px, 7px);
+}
+.mq-soil0 { fill: #b58a5f; }
+.mq-soil0.mq-dark { fill: #93693f; }
+.mq-soil1 { fill: #94683f; }
+.mq-soil1.mq-dark { fill: #75502d; }
+.sec {
+  --top: #f4faf3;
+  --left: #c2d6c4;
+  --right: #9db8a2;
+}
+.sec[data-sector="CENTRE"].is-on { --top: #a893f2; --left: #7d62d6; --right: #5c44ad; }
+.sec[data-sector="OUEST"].is-on { --top: #74b0ec; --left: #3d7ec2; --right: #265e98; }
+.sec[data-sector="NORD"].is-on { --top: #6cc78f; --left: #3a9560; --right: #266f45; }
+.sec[data-sector="EST"].is-on { --top: #f08d7b; --left: #c9523f; --right: #9c3727; }
+.sec[data-sector="SUD"].is-on { --top: #eebb5c; --left: #bd8325; --right: #8d5d12; }
+.mq-top {
+  fill: var(--top);
+  stroke: rgba(255, 255, 255, 0.75);
   stroke-width: 1;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  transition: fill var(--t-slow) var(--ease-out);
 }
-.sec text {
+.mq-left { fill: var(--left); stroke: var(--left); }
+.mq-right { fill: var(--right); stroke: var(--right); }
+.mq-left,
+.mq-right {
+  stroke-width: 0.6; /* referme les joints entre facettes */
+}
+.sec text,
+.sign text {
   text-anchor: middle;
   font-family: var(--font-ui);
-  font-size: 15px;
   font-weight: var(--fw-b);
-  fill: var(--green-900);
+  fill: var(--text);
   pointer-events: none;
 }
 .sec .sec__name {
-  font-size: 12px;
-  font-weight: var(--fw-m);
-  fill: var(--on-dark-2);
+  font-size: 12.5px;
+  font-weight: var(--fw-sb);
+  fill: var(--text-2);
 }
-.sec circle {
-  fill: #fff;
-}
-.sec.is-on {
+.sec.is-on,
+.sign {
   cursor: pointer;
   outline: none;
 }
-.sec.is-on path {
-  fill: var(--lit);
-  stroke: #fff;
-}
-
-.sec[data-sector="CENTRE"] { --lit: #9b83ec; }
-.sec[data-sector="OUEST"] { --lit: #5f9fe0; }
-.sec[data-sector="NORD"] { --lit: #58b67e; }
-.sec[data-sector="EST"] { --lit: #e57b69; }
-.sec[data-sector="SUD"] { --lit: #d8a044; }
-.sec.is-on:focus-visible path {
+.sec.is-on:focus-visible .mq-top {
+  stroke: var(--focus-c);
   stroke-width: 4;
 }
 @media (hover: hover) {
-  .sec.is-on:hover path {
-    filter: brightness(1.1);
+  .sec.is-on:hover .mq-top {
+    filter: brightness(1.06);
+  }
+}
+/* Un cube = un dépôt */
+.cube { pointer-events: none; }
+.cube__top { fill: #ff8b3d; }
+.cube__front { fill: #d65f12; }
+.cube__side { fill: #a9450a; }
+.cube path {
+  stroke: #fff;
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+.sign path {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.sign circle {
+  fill: #fff;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.sign text { font-size: 15px; }
+
+/* Un nouveau dépôt tombe sur la maquette, son secteur encaisse le choc */
+@keyframes cubeDrop {
+  0% { transform: translateY(-120px); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.6); }
+  25% { opacity: 1; }
+  60% { transform: none; }
+  68% { transform: scale(1.16, 0.8); }
+  84% { transform: scale(0.96, 1.05); }
+  100% { transform: none; }
+}
+@keyframes sectorHit {
+  0%, 58% { transform: none; }
+  70% { transform: translateY(3px); }
+  86% { transform: translateY(-1px); }
+  100% { transform: none; }
+}
+.cube.is-new {
+  animation: cubeDrop 760ms 180ms both;
+}
+.sec.is-hit {
+  animation: sectorHit 760ms 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube.is-new,
+  .sec.is-hit {
+    animation: none;
   }
 }
 
 .hero__cta {
   grid-area: cta;
   display: flex;
-  gap: var(--s2);
+  gap: var(--s3);
 }
 .heroBtn {
+  --edge-c: var(--green-900);
   min-height: 60px;
+  padding: 0 var(--s4);
   border-radius: var(--r-lg);
-  background: #fff;
-  color: var(--green-900);
+  background: var(--green-700);
+  color: #fff;
   font-size: var(--fs-18);
   font-weight: var(--fw-b);
 }
@@ -130,19 +188,26 @@
   height: 24px;
 }
 .heroBtn--alt {
+  --edge-c: var(--edge-light);
   flex: 0 0 auto;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-.heroBtn:focus-visible {
-  box-shadow: 0 0 0 2px var(--green-900), 0 0 0 4px #fff;
+  background: #fff;
+  border-color: var(--border-strong);
+  color: var(--green-800);
 }
 @media (hover: hover) {
   .heroBtn:hover {
-    background: var(--green-50);
+    background: var(--green-800);
   }
   .heroBtn--alt:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--green-50);
+  }
+}
+
+@media (max-width: 359px) {
+  .heroBtn {
+    padding: 0 var(--s3);
+    font-size: var(--fs-16);
+    white-space: nowrap;
   }
 }
 
@@ -270,10 +335,9 @@
   min-height: 68px;
   padding: var(--s3) var(--s4);
   border-radius: var(--r-lg);
+  border: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: var(--sh-1);
   text-align: left;
-  transition: box-shadow var(--t-fast), transform var(--t-fast);
 }
 .goRow > .icon {
   flex: 0 0 auto;
@@ -294,22 +358,9 @@
   font-size: var(--fs-14);
   color: var(--muted);
 }
-.goRow--main {
-  background: var(--green-700);
-  color: #fff;
-}
-.goRow--main > .icon {
-  color: #fff;
-}
-.goRow--main .goRow__text small {
-  color: var(--green-50);
-}
-.goRow:active {
-  transform: scale(0.99);
-}
 @media (hover: hover) {
   .goRow:hover {
-    box-shadow: var(--sh-2);
+    background: var(--green-50);
   }
 }
 .homeSaved {
@@ -352,45 +403,64 @@
   color: var(--warn-ink);
 }
 
-/* ─── Tablette et plus : le bloc devient une carte ─── */
+/* ─── Tablette et plus : le texte à gauche, la maquette à droite ─── */
 @media (min-width: 768px), (orientation: landscape) and (max-height: 500px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(200px, 32%, 340px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     grid-template-areas: "text map" "cta map";
+    column-gap: var(--s5);
     margin: 0;
     padding: var(--s6);
     border-radius: var(--r-2xl);
-    row-gap: var(--s5);
+  }
+  .hero__title {
+    display: block;
+  }
+  .hero__title b {
+    display: block;
+    margin-bottom: var(--s2);
+    font-size: 5.5rem;
+  }
+  .hero__title b[hidden] {
+    display: none;
+  }
+  .hero__map {
+    align-self: center;
+    margin: 0;
   }
   .hero__text {
     align-self: end;
   }
   .hero__cta {
     align-self: start;
-    max-width: 440px;
+    margin-top: var(--s5);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .heroBtn {
+    padding: 0 var(--s3);
+    font-size: var(--fs-16);
+    white-space: nowrap;
   }
 }
 @media (min-width: 1024px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) 260px;
-    padding: var(--s6) var(--s8);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    padding: var(--s5) var(--s8);
   }
   .hero__title {
     font-size: 2rem;
   }
   .hero__title b {
-    display: inline;
-    margin-right: var(--s1);
-    font-size: 5rem;
+    font-size: 7rem;
   }
-  .hero__date,
-  .hero__facts {
-    font-size: var(--fs-16);
+  .hero__cta {
+    max-width: 440px;
   }
   .homeGrid {
     grid-template-columns: minmax(0, 1fr) 340px;
     grid-template-rows: auto auto 1fr;
-    gap: var(--s2) var(--s6);
+    gap: var(--s3) var(--s6);
     align-items: start;
   }
   .notice {

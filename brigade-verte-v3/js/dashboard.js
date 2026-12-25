@@ -10,6 +10,7 @@ import { adresseText } from "./bp.js";
 import { bpWhen, esc, plural, dateFr, todayISO } from "./utils.js";
 import { dateLongue, dechet, upperFirst } from "./phrase.js";
 import { sectorMapSvg } from "./sectorMap.js";
+import { rollNumber } from "./motion.js";
 import { sectorName } from "./components.js";
 
 const hooks = { edit: () => {}, reveal: () => {}, locate: () => {}, sector: () => {} };
@@ -19,6 +20,7 @@ let root = null;
 let refs = {};
 let recentSig = "";
 let mapSig = "";
+let seen = null; // bons déjà montrés sur la maquette (les nouveaux y tombent)
 let saveFailed = false;
 
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"></use></svg>`;
@@ -66,7 +68,7 @@ function build() {
     </section>
 
     <button type="button" class="goRow goRow--main" id="homeReport" data-view-target="rapport" data-rp-tab="message" data-r="report">
-      ${icon("mail")}
+      ${icon("send")}
       <span class="goRow__text"><b>Envoyer le rapport</b><small data-r="reportText"></small></span>
       ${icon("arrow-right")}
     </button>
@@ -91,7 +93,7 @@ function build() {
     <div class="homeSide">
       <button type="button" class="goRow" id="homeCollecte" data-view-target="collecte">
         ${icon("calendar")}
-        <span class="goRow__text"><b>Quand passe la benne&nbsp;?</b><small>Vérifier avant de relever des sacs</small></span>
+        <span class="goRow__text"><b>Quand passe la benne&nbsp;?</b><small>Avant de relever des sacs</small></span>
         ${icon("arrow-right")}
       </button>
       <p class="homeSaved" id="homeSaved" data-r="save"></p>
@@ -109,7 +111,7 @@ function build() {
     hooks[b.dataset.act](i);
   });
   const openSector = (e) => {
-    const g = e.target.closest("[data-sector][role=button]");
+    const g = e.target.closest(".sec.is-on, .sign");
     if (!g || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
     e.preventDefault();
     hooks.sector(g.dataset.sector);
@@ -125,13 +127,13 @@ function build() {
 function renderHero(n, counts, today) {
   setText(refs.date, upperFirst(dateLongue(today)));
   refs.count.hidden = !n;
-  setText(refs.count, String(n));
+  rollNumber(refs.count, n);
   setText(refs.countLabel, n ? (n > 1 ? "dépôts relevés" : "dépôt relevé") : "Prêt pour la tournée");
 
   const touched = counts.filter((c) => c.n).length;
   const streets = new Set(state.bps.map((b) => b.rue)).size;
   const wastes = state.bps.reduce((sum, b) => sum + (b.wastes || []).length, 0);
-  setText(refs.facts, n ? `${touched} ${touched > 1 ? "secteurs" : "secteur"} sur 5 · ${plural(streets, "rue")} · ${plural(wastes, "déchet")}` : "Les 5 secteurs d'Amiens s'allument au fil des relevés.");
+  setText(refs.facts, n ? `${touched} ${touched > 1 ? "secteurs" : "secteur"} sur 5 · ${plural(streets, "rue")} · ${plural(wastes, "déchet")}` : "Chaque dépôt relevé se posera sur la maquette d'Amiens.");
 
   // Saisie commencée : le bouton principal la reprend là où elle en était.
   const c = state.current || {};
@@ -142,13 +144,17 @@ function renderHero(n, counts, today) {
   setText(refs.newLabel, editing ? `Reprendre le bon n°${state.editing + 1}` : draft ? "Reprendre la saisie" : "Relever un dépôt");
   refs.locate.hidden = !state.gps || draft;
 
-  const sig = counts.map((x) => x.n).join();
-  if (sig !== mapSig) {
-    mapSig = sig;
-    sectorMapSvg(counts).then((svg) => {
-      if (sig === mapSig) refs.map.innerHTML = svg;
-    });
-  }
+  // Redessinée seulement à l'écran : un dépôt relevé dans Terrain tombe sur la
+  // maquette au retour à l'Accueil, sous les yeux de l'agent.
+  if (state.view !== "accueil") return;
+  const sig = JSON.stringify(state.bps.map((b) => [b.id, b.rue, b.secteur]));
+  if (sig === mapSig) return;
+  mapSig = sig;
+  const fresh = new Set(seen ? state.bps.map((b) => b.id).filter((id) => !seen.has(id)) : []);
+  seen = new Set(state.bps.map((b) => b.id));
+  sectorMapSvg(counts, state.bps, fresh).then((svg) => {
+    if (sig === mapSig) refs.map.innerHTML = svg;
+  });
 }
 
 /** Bons d'un jour antérieur encore enregistrés : la tournée d'avant n'est pas clôturée. */

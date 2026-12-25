@@ -44,6 +44,8 @@
   --on-dark: #e7f1eb;
   --on-dark-2: #a9c7b5;
   --focus-c: #1f5fa8;
+  --table: #d9ebde;           /* table de la maquette (Accueil) */
+  --edge-light: #b7c5bc;      /* tranche des blocs clairs */
   --plate: #173f8f;           /* bleu émaillé des plaques de rue */
   --nav-active: #86d3a3;      /* filet de la page active (barre latérale), action du toast */
 
@@ -101,6 +103,10 @@
   --sh-3: 0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 16px 32px -8px rgba(16, 24, 40, 0.18);
   --sh-nav: 0 -1px 0 var(--border), 0 -6px 16px rgba(16, 24, 40, 0.06);
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-c);
+
+  /* — Blocs : tout ce qui se touche a une tranche et s'enfonce — */
+  --edge: 4px;
+  --press: 45ms;
 
   /* — Gabarits — */
   --tap: 48px;

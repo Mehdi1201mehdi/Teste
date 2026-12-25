@@ -189,8 +189,26 @@
   background: none;
   color: var(--green-700);
 }
-.sidebar .vsBtn[aria-current="page"] .vsIcon {
-  background: var(--green-50);
+/* Barre basse : une seule pastille, qui glisse vers l'écran ouvert */
+@media (max-width: 767px) and (orientation: portrait), (max-width: 767px) and (min-height: 501px) {
+  .sidebar .viewSwitch {
+    position: relative;
+  }
+  .sidebar .viewSwitch::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: calc(12.5% - 28px);
+    width: 56px;
+    height: 32px;
+    border-radius: var(--r-pill);
+    background: var(--green-50);
+    translate: calc(var(--tab, 0) * 25vw) 0;
+    transition: translate var(--t-slow) var(--ease-spring);
+  }
+  .app[data-view="terrain"] .viewSwitch { --tab: 1; }
+  .app[data-view="rapport"] .viewSwitch { --tab: 2; }
+  .app[data-view="collecte"] .viewSwitch { --tab: 3; }
 }
 .sidebar .vsBtn:active .vsIcon {
   transform: scale(0.96);

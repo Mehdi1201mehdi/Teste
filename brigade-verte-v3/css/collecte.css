@@ -176,7 +176,6 @@
   background: var(--green-700);
   color: #fff;
   border-color: var(--green-700);
-  box-shadow: var(--sh-1);
 }
 #viewCollecte .btn--secondary {
   background: var(--surface);
@@ -200,9 +199,6 @@
   #viewCollecte .btn--ghost:hover {
     background: var(--green-50);
   }
-}
-#viewCollecte .btn:active {
-  transform: scale(0.98);
 }
 #viewCollecte .colSubmit {
   min-height: 52px;

@@ -169,11 +169,11 @@ export function resolveTypedWaste(query) {
 }
 
 /** Boutons « déchet » : aria-pressed si déjà relevé dans la saisie en cours. */
-export function pickButtons(items, selected) {
+export function pickButtons(items, selected, fresh = null) {
   return items
     .map((w) => {
       const on = selected.includes(w);
-      return `<button type="button" class="pick" data-w="${esc(w)}" aria-pressed="${on}">${icon(on ? "check" : "plus")}${esc(w)}</button>`;
+      return `<button type="button" class="pick${on && w === fresh ? " is-just" : ""}" data-w="${esc(w)}" aria-pressed="${on}">${icon(on ? "check" : "plus")}${esc(w)}</button>`;
     })
     .join("");
 }

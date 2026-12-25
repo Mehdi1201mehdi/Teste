@@ -1,7 +1,7 @@
-# Brigade Verte – Amiens : repères de design (v7)
+# Brigade Verte – Amiens : repères de design (v7.1)
 
 **Idée directrice** : la ville, pas un tableau de bord. Trois signes propres à l'application :
-la **silhouette des 5 secteurs** qui s'allument (Accueil), la **plaque de rue bleue** une fois
+la **maquette d'Amiens** en relief où chaque dépôt est un cube posé sur sa rue (Accueil), la **plaque de rue bleue** une fois
 l'adresse trouvée (Terrain), le **numéro de bon** dans la couleur de son secteur (partout).
 
 ## Règles
@@ -14,6 +14,18 @@ l'adresse trouvée (Terrain), le **numéro de bon** dans la couleur de son secte
 5. **Ne rien inventer** : pas d'heure supposée, pas d'envoi présumé, pas de jour de collecte sans source.
 6. **Au doigt, avec des gants** : 44 px minimum, 48 et plus pour l'essentiel.
 7. Une animation dit d'où vient un élément ; elle ne se rejoue jamais à chaque appui. `prefers-reduced-motion` respecté.
+
+## La maquette et les blocs
+- `js/sectorMap.js` : SVG calculé à partir des contours officiels, sans bibliothèque 3D. Un secteur relevé se soulève
+  et prend sa couleur ; un nouveau dépôt tombe à sa place au retour sur l'Accueil. Toucher un secteur ouvre ses bons.
+- Tout ce qui se touche est un bloc : une tranche (`--edge`, couleur `--edge-c`), et il s'enfonce sous le doigt.
+  Un choix retenu **reste enfoncé**. Styles communs dans `theme.css`, section « Blocs ».
+- `js/motion.js` : nombre qui roule, avion qui part, appui maintenu pour clôturer.
+
+## Inspirations
+- [UI Moments](https://github.com/guanmo-ai/ui-moments) (MIT) : Odometer, Paper Plane, Hold to Confirm, Stroke Checklist, adaptés ici.
+- [Design Style](https://github.com/guanmo-ai/design-style) : idées seulement (Diorama : la maquette est la commande ; Swiss : une police, forts contrastes de taille).
+- [Three Atlas](https://github.com/guanmo-ai/three-atlas) : idées seulement (une animation doit avoir un sens). Pas de licence globale : aucun code repris.
 
 ## Jetons (`css/tokens.css`)
 - Verts `#0b3d2b` (en-têtes), `#0d5236`, `#11663f` (action) ; plaque `#173f8f`.

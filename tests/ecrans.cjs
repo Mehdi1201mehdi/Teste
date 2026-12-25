@@ -12,7 +12,7 @@ run("Écrans et accessibilité", async ({ t, site, browser }) => {
       const r = await p.evaluate(() => {
         const shown = (e) => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().width > 1;
         const small = [...document.querySelectorAll("button, a[href], input, select, summary")].filter((e) => shown(e) && !e.closest(".leaflet-container, .toast") && !e.matches(".skip-link")).filter((e) => { const b = e.getBoundingClientRect(); return b.height < 43.5 && !(["confirmCheck", "gpsToggle"].includes(e.id)) && !e.closest("p"); }).map((e) => (e.id || e.className) + " " + Math.round(e.getBoundingClientRect().height));
-        const cut = [...document.querySelectorAll(".btn, .precBtn, .wasteFam__name, .segBtn, .plate b, .goRow b, .vsLabel, .stampDate, .heroBtn span")].filter(shown).filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent.trim().slice(0, 30));
+        const cut = [...document.querySelectorAll(".btn, .precBtn, .wasteFam__name, .segBtn, .plate b, .rpTabs button, .goRow b, .vsLabel, .stampDate, .heroBtn span")].filter(shown).filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent.trim().slice(0, 30));
         return { over: document.documentElement.scrollWidth - innerWidth, small: [...new Set(small)], cut };
       });
       t.ok(r.over <= 0, `${w}×${h} ${name} : débordement`, r.over);

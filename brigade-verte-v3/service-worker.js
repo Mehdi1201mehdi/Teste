@@ -3,7 +3,7 @@
 // elles passent directement au réseau et l'application retombe déjà, côté JS,
 // sur le secteur embarqué dans data/streets.json si le réseau est indisponible.
 
-const VERSION = "v7.1.0";
+const VERSION = "v8.0.0";
 const SHELL_CACHE = `brigade-verte-shell-${VERSION}`;
 const DATA_CACHE = `brigade-verte-data-${VERSION}`;
 // Tuiles du Plan IGN : cache persistant entre versions, borné (~700 tuiles ≈ 20 Mo).
@@ -28,6 +28,7 @@ const SHELL_ASSETS = [
   "./css/rapport.css",
   "./css/collecte.css",
   "./css/splash.css",
+  "./css/identite.css",
   "./js/vendor/leaflet.js",
   "./js/app.js",
   "./js/api.js",
@@ -64,7 +65,18 @@ const SHELL_ASSETS = [
   "./assets/icons/icon-180.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
-  "./assets/fonts/InstrumentSans-var.woff2",
+  "./assets/fonts/EncodeSans-var.woff2",
+  "./assets/dessins/bacs.svg",
+  "./assets/dessins/barque.svg",
+  "./assets/dessins/depot.svg",
+  "./assets/dessins/eau.svg",
+  "./assets/dessins/familles.svg",
+  "./assets/dessins/filet-blanc.svg",
+  "./assets/dessins/filet-encre.svg",
+  "./assets/dessins/filet-vert.svg",
+  "./assets/dessins/horizon.svg",
+  "./assets/dessins/mur.svg",
+  "./assets/dessins/rue.svg",
   "./suivi/",
   "./suivi/index.html",
 ];

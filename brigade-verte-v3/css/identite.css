@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   Identité « Amiens, affiche et émail » — chargée en dernier.
+   --------------------------------------------------------------------------
+   La grammaire, valable sur tous les écrans :
+   · La plaque  : ce qui se touche. Tôle épaisse (tranche), filet d'émail à
+                  coins rentrants, s'enfonce sous le doigt.
+   · La liasse  : ce qui s'écrit. Feuilles autocopiantes, souche perforée,
+                  numéro de maison à la couleur du secteur.
+   · La rue     : ce qui situe. Un décor dessiné par écran (horizon, façades,
+                  bacs, mur de brique), toujours lié à ce qu'on y fait.
+   Dessins : assets/dessins/, produits par tools/dessins.py.
+   ========================================================================== */
+
+/* ─────────────────────────── Écriture et pictogrammes ─────────────────────── */
+:root {
+  --ic2: var(--jaune); /* seconde encre des pictogrammes */
+}
+body {
+  font-stretch: 92%;
+  font-feature-settings: normal;
+}
+h1,
+h2,
+h3,
+.viewTitle,
+.appbarView,
+.docTitle,
+.sent h2,
+.closeTour h2,
+.sendFallbackTitle,
+.view--terrain .eyebrow,
+.homeGrid h3,
+.sheetHead h2,
+.modalInner h2 {
+  font-weight: 800;
+  font-stretch: var(--serre);
+  letter-spacing: 0;
+}
+.viewTitle,
+#viewCollecte .collecteHead .viewTitle {
+  font-size: clamp(1.875rem, 1.6rem + 1vw, 2.375rem);
+  line-height: 1.05;
+}
+.homeGrid h3,
+.docTitle,
+.sent h2,
+.closeTour h2,
+.sendFallbackTitle,
+#viewCollecte .colEmpty h3 {
+  font-size: 1.375rem;
+}
+.sectionHead h2,
+.sheetHead h2,
+.modalInner h2,
+.reportEmpty h2,
+.view--terrain .eyebrow {
+  font-size: 1.5rem;
+}
+.icon {
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+.btn,
+.linkBtn,
+.tAct,
+.segmented button {
+  font-stretch: 85%;
+}
+
+/* ─────────────────────────────── Les plaques ─────────────────────────────── */
+.btn--primary,
+.btn--danger,
+.btn--secondary,
+.btn--line,
+.view--terrain #stageBack,
+.goRow {
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+}
+.btn--primary,
+.btn--danger,
+.btn.is-done {
+  border-image: var(--filet-blanc);
+}
+.btn--secondary,
+.btn--line,
+.view--terrain #stageBack,
+.goRow {
+  border-image: var(--filet-vert);
+}
+.btn--primary,
+.btn--danger {
+  font-weight: var(--fw-b);
+}
+.btn--danger,
+.closeTour__btn {
+  --ic2: #ffb9a3;
+}
+.btn--line,
+.btn--secondary {
+  color: var(--green-800);
+}
+.closeTour__btn {
+  color: var(--danger);
+}
+.view--terrain #stageBack {
+  --edge-c: var(--edge-light);
+  margin-bottom: var(--edge);
+  color: var(--green-800);
+  box-shadow: 0 var(--edge) 0 var(--edge-c);
+}
+.view--terrain #stageBack:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--edge-c);
+}
+.view--terrain #stageNext {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+}
+.sendMain {
+  font-size: 1.125rem;
+  line-height: 1.15;
+  font-weight: 800;
+  font-stretch: 75%;
+}
+@media (max-width: 379px) {
+  .sendMain {
+    font-size: 1.0625rem;
+  }
+}
+.btn:is(:disabled, [aria-disabled="true"]) {
+  border-image: none;
+}
+.btn:focus-visible,
+.heroBtn:focus-visible,
+.goRow:focus-visible,
+.view--terrain #stageNext:focus-visible,
+.view--terrain #stageBack:focus-visible,
+#viewCollecte .btn:focus-visible {
+  box-shadow: var(--focus);
+}
+.linkBtn,
+.tAct {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.linkBtn:hover,
+.tAct:hover {
+  background: none;
+  text-decoration-color: currentColor;
+}
+.docTools .linkBtn[aria-pressed="true"] {
+  text-decoration: none;
+}
+
+/* Lignes d'action : une plaque, son pictogramme sur émail */
+.goRow {
+  min-height: 72px;
+  padding: var(--s3) var(--s4) var(--s3) 14px;
+}
+.goRow > .icon:first-child {
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: var(--r-sm);
+  background: var(--green-700);
+  color: #fff;
+}
+#homeCollecte > .icon:first-child {
+  --ic3: var(--plate);
+  background: var(--plate);
+}
+.goRow__text b {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+  line-height: 1.2;
+}
+.goRow > .icon:last-child {
+  transition: transform var(--t) var(--ease-out);
+}
+@media (hover: hover) {
+  .goRow:hover {
+    background: #fff;
+  }
+  .goRow:hover > .icon:last-child {
+    transform: translateX(4px);
+  }
+}
+
+/* ─────────────────────────────── En-tête ─────────────────────────────── */
+.brandMark {
+  width: 36px;
+  height: 36px;
+}
+.wordmark b {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+  letter-spacing: 0;
+}
+.stamp {
+  border: 1px solid transparent;
+  border-image: var(--filet-blanc);
+  background: var(--green-800);
+}
+.stamp:hover {
+  background: var(--green-700);
+}
+.appbar .stamp:active {
+  transform: translateY(1px);
+}
+@media (min-width: 768px), (orientation: landscape) and (max-height: 500px) {
+  .appbar {
+    border-bottom: 2px solid var(--text);
+  }
+  .appbarView {
+    font-size: 1.625rem;
+  }
+  .stamp {
+    border-image: var(--filet-vert);
+    background: var(--surface);
+  }
+  .stamp:hover {
+    background: var(--green-50);
+  }
+}
+
+/* ─────────────────────────────── Navigation ─────────────────────────────── */
+.sidebar {
+  background: var(--green-900);
+}
+.sidebar .vsBtn {
+  --ic2: transparent;
+  color: var(--on-dark-2);
+  font-stretch: 85%;
+}
+.sidebar .vsBtn:hover {
+  color: #fff;
+}
+.sidebar .vsBtn[aria-current="page"] {
+  --ic2: #fff;
+  color: var(--text);
+  font-weight: 800;
+}
+.sidebar .vsBtn .count {
+  border-radius: 3px;
+  background: var(--warn);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--green-900);
+}
+.sidebar .vsBtn[aria-current="page"] .count {
+  box-shadow: 0 0 0 2px var(--jaune);
+}
+.sidebar .vsBtn:focus-visible {
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.sidebar .vsBtn[aria-current="page"]:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--text);
+}
+.sidebar .vsBtn[aria-current="page"] .vsIcon {
+  background: none;
+}
+/* Barre basse : le couvercle jaune glisse vers l'écran ouvert */
+@media (max-width: 767px) and (orientation: portrait), (max-width: 767px) and (min-height: 501px) {
+  .sidebar .vsBtn {
+    z-index: 1;
+  }
+  .sidebar .viewSwitch::before {
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc(25vw - 10px);
+    height: auto;
+    border-radius: var(--r-md);
+    background: var(--jaune);
+    box-shadow: inset 0 -3px 0 #d79a08;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px), (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
+  .sidebar .vsBtn[aria-current="page"] {
+    background: var(--jaune);
+    box-shadow: inset 0 -3px 0 #d79a08;
+    color: var(--text);
+  }
+  .sideSettings {
+    --ic2: transparent;
+  }
+}
+@media (min-width: 1024px) {
+  /* La rue borde le bas de la barre latérale */
+  .sidebar {
+    padding-bottom: 136px;
+    background: url("../assets/dessins/rue.svg") -262px 100% / auto 124px repeat-x, var(--green-900);
+  }
+  .sidebar .vsBtn,
+  .sideSettings {
+    --ic2: transparent;
+    min-height: 48px;
+    font-size: 1.0625rem;
+  }
+  .sidebar .vsBtn[aria-current="page"] {
+    background: var(--jaune);
+    box-shadow: inset 0 -3px 0 #d79a08;
+    color: var(--text);
+    font-weight: 800;
+  }
+  .sidebar .vsBtn[aria-current="page"]::before {
+    content: none;
+  }
+  .sidebar .vsBtn .count {
+    background: var(--warn);
+    color: #fff;
+  }
+  .sidebar .vsBtn[aria-current="page"] .count {
+    box-shadow: none;
+  }
+  .sideBrand .brandMark {
+    width: 44px;
+    height: 44px;
+  }
+  .sideBrand .wordmark b {
+    font-size: 1.5rem;
+  }
+  .sideFoot {
+    border-top-color: rgba(255, 255, 255, 0.24);
+  }
+}
+
+/* ─────────────────────────── Accueil, suite de la page ─────────────────────── */
+/* Derniers dépôts : une bande de bons détachables */
+.recentList {
+  border-radius: var(--r-sm);
+}
+.recentRow {
+  background:
+    radial-gradient(circle at 58px 0, var(--bg) 4.5px, transparent 5px),
+    radial-gradient(circle at 58px 100%, var(--bg) 4.5px, transparent 5px),
+    repeating-linear-gradient(var(--border-strong) 0 3px, transparent 3px 7px) 57.5px 0 / 1px 100% no-repeat;
+}
+.recentRow + .recentRow {
+  border-top: 1.5px dashed var(--border-strong);
+}
+.recentRow__main {
+  gap: 22px;
+  padding-left: 10px;
+}
+@media (hover: hover) {
+  .recentRow__main:hover {
+    background: none;
+  }
+  .recentRow__main:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+}
+.recentRow__body b,
+.ticketAddr {
+  font-size: 1.125rem;
+  font-weight: 750;
+  font-stretch: 82%;
+}
+/* Numéro de maison, à la couleur du secteur */
+.bpNum {
+  width: 36px;
+  min-width: 36px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--r-xs);
+  background: var(--sec);
+  box-shadow: inset 0 0 0 2px var(--sec), inset 0 0 0 3.2px #fff, 0 3px 0 color-mix(in srgb, var(--sec) 62%, #000);
+  font-size: 1rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+}
+.steps li {
+  padding-left: 48px;
+}
+.steps li + li {
+  padding-top: 2px;
+}
+.steps li::before {
+  top: 1px;
+  width: 34px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-xs);
+  background: var(--plate);
+  box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 3.2px #fff;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+}
+.notice {
+  --ic2: #ffcf3d;
+  border-left: 8px solid var(--warn);
+  border-radius: var(--r-sm);
+}
+
+/* ─────────────────────── Rapports, Collecte : le décor de rue ─────────────── */
+.reportHead,
+#viewCollecte .collecteHead {
+  --rue: 92px;
+  position: relative;
+  display: block;
+  margin: calc(var(--s5) * -1) calc(var(--s4) * -1) 0;
+  padding: var(--s2) var(--s4) calc(var(--rue) + 10px);
+  background:
+    var(--objets, linear-gradient(transparent, transparent)) right 18px bottom calc(var(--rue) * 0.1) / auto calc(var(--rue) * 0.31) no-repeat,
+    url("../assets/dessins/rue.svg") right 0 bottom 0 / auto var(--rue) repeat-x,
+    var(--green-900);
+  color: var(--on-dark);
+}
+.reportHead {
+  --objets: url("../assets/dessins/depot.svg");
+}
+.reportHead:has(+ .reportEmpty:not([hidden])) {
+  --objets: linear-gradient(transparent, transparent);
+}
+#viewCollecte .collecteHead {
+  --objets: url("../assets/dessins/bacs.svg");
+}
+#viewCollecte .collecteHead .viewTitle {
+  margin: 0;
+  color: #fff;
+}
+.reportStats p,
+#viewCollecte .colWeekNow {
+  margin-top: 2px;
+  color: var(--on-dark-2);
+}
+/* La chaussée se partage entre les secteurs relevés */
+.reportStats .sectorBar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 9px;
+  margin: 0;
+  border-radius: 0;
+}
+html.kb-open .reportHead,
+html.kb-open #viewCollecte .collecteHead {
+  background: var(--green-900);
+  padding-bottom: var(--s3);
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  .reportHead,
+  #viewCollecte .collecteHead {
+    --rue: 70px;
+  }
+}
+/* Large : le titre devient une plaque vissée devant les façades */
+@media (min-width: 768px), (orientation: landscape) and (max-height: 500px) {
+  .reportHead,
+  #viewCollecte .collecteHead {
+    --rue: 128px;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: 164px;
+    margin: 0;
+    padding: var(--s4);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .reportHead,
+  #viewCollecte .collecteHead {
+    grid-template-columns: max-content;
+    gap: 0;
+  }
+  .reportHead::before,
+  #viewCollecte .collecteHead::before {
+    content: "";
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: stretch;
+    justify-self: stretch;
+    border: 1px solid transparent;
+    border-image: var(--filet-blanc);
+    border-radius: var(--r-xs);
+    background: var(--plate);
+    box-shadow: 0 4px 0 #122a66, 0 9px 0 rgba(12, 20, 16, 0.4);
+  }
+  .reportHead > .viewTitle,
+  #viewCollecte .collecteHead > div {
+    grid-area: 1 / 1;
+    padding: 16px 28px 0;
+  }
+  .reportHead > .reportStats,
+  #viewCollecte .collecteHead > .colWeekNow {
+    grid-area: 2 / 1;
+    margin: 0;
+    padding: 2px 28px 16px;
+    color: #fff;
+  }
+  .reportHead > .viewTitle,
+  #viewCollecte .collecteHead > * {
+    position: relative;
+  }
+  .reportStats p {
+    margin: 0;
+    color: #fff;
+  }
+}
+
+/* Onglets et filtres : le repère jaune dit où l'on est */
+.segmented {
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
+  box-shadow: inset 0 2px 0 rgba(12, 42, 34, 0.12);
+}
+.rpTabs::before {
+  border-radius: var(--r-sm);
+  background: var(--jaune);
+  box-shadow: inset 0 -3px 0 #d79a08;
+}
+.rpTabs button {
+  font-size: 1.0625rem;
+}
+.rpTabs button[aria-pressed="true"],
+.segBtn[aria-pressed="true"] {
+  font-weight: 800;
+}
+.rpTabs button[aria-pressed="true"] .navCount {
+  color: var(--text);
+}
+.segBtn[aria-pressed="true"],
+.segmented > [role="tab"][aria-selected="true"] {
+  border-radius: var(--r-sm);
+  background: var(--jaune);
+  box-shadow: inset 0 -3px 0 #d79a08;
+}
+.segBtn[aria-pressed="true"] .segBtn__n {
+  color: var(--text);
+}
+
+/* Le message : premier feuillet d'une liasse autocopiante */
+.doc {
+  margin: 0 8px 10px 0;
+  border-radius: 1px;
+  box-shadow:
+    0 0 0 1px #9fb0a4,
+    4px 4px 0 0 #f7cfc0, 4px 4px 0 1px #cf9884,
+    8px 8px 0 0 #fbe08b, 8px 8px 0 1px #c9a53a;
+}
+.docCardHead {
+  margin: 0 var(--s4);
+  padding: var(--s4) 0 var(--s2);
+  border-bottom: 3px solid var(--text);
+}
+.docTo,
+.docHead {
+  border-bottom: 1px dotted var(--border-strong);
+}
+.docBody[contenteditable="true"] {
+  background: #fff8dd;
+}
+.sendBar {
+  padding-top: var(--s3);
+}
+.sent,
+.sendFallback {
+  border-left: 8px solid var(--green-700);
+  border-radius: var(--r-sm);
+}
+.sendFallback {
+  border-left-color: var(--warn);
+}
+.closeTour {
+  border-top: 3px solid var(--text);
+}
+
+/* Les bons : souche, perforation, corps */
+.ticket {
+  border-radius: var(--r-sm);
+  background:
+    radial-gradient(circle at 58px 0, var(--bg) 5.5px, var(--border) 5.8px 6.6px, transparent 7px),
+    radial-gradient(circle at 58px 100%, var(--bg) 5.5px, var(--border) 5.8px 6.6px, transparent 7px),
+    repeating-linear-gradient(var(--border-strong) 0 3px, transparent 3px 7px) 57.5px 8px / 1px calc(100% - 16px) no-repeat,
+    var(--surface);
+}
+.ticket {
+  padding-left: 10px;
+}
+.ticketBody {
+  padding-left: 22px;
+}
+.ticketDetails {
+  margin-left: 58px;
+  border-top: 1px dotted var(--border-strong);
+}
+.ticket:has(.ticketDetails:not([hidden])) {
+  align-items: start;
+}
+@media (hover: hover) {
+  .ticket:hover {
+    box-shadow: 0 0 0 1.5px var(--text);
+  }
+}
+.ticketGroupHead,
+.ticketGroupHead .sectorChip {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+}
+.sectorSwatch {
+  border-radius: 1px;
+}
+/* Aucun bon : la rue est propre, le décor du haut suffit */
+.emptyArt {
+  display: none;
+}
+
+/* ─────────────────────────────── Terrain ─────────────────────────────── */
+.territory {
+  background: #cfe0d6;
+}
+.map .ignTiles {
+  filter: saturate(0.7) contrast(0.98) brightness(1.03);
+}
+.mapHud {
+  border: 1px solid transparent;
+  border-image: var(--filet-blanc);
+  border-radius: var(--r-md);
+  background: var(--green-900);
+  box-shadow: 0 3px 0 rgba(6, 28, 20, 0.55);
+  color: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.hudCount b {
+  font-weight: 850;
+  font-stretch: var(--serre);
+  color: var(--jaune);
+}
+.hudCount span {
+  color: #fff;
+}
+.mapHud .sectorBar {
+  height: 7px;
+  margin-top: 0;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+.mapBtn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid transparent;
+  border-image: var(--filet-vert);
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(6, 28, 20, 0.5);
+  color: var(--green-800);
+}
+.mapBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(6, 28, 20, 0.5);
+}
+.mapBtn:focus-visible {
+  box-shadow: var(--focus);
+}
+.mapHint,
+.gpsStatus {
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+.marker.target .targetName {
+  border-radius: var(--r-xs);
+  background: var(--plate);
+  box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 3px #fff;
+  padding: 6px 11px;
+  color: #fff;
+  font-weight: 700;
+  font-stretch: 85%;
+}
+.marker.pin {
+  filter: drop-shadow(0 2px 0 rgba(12, 42, 34, 0.55));
+}
+.marker.pin .body {
+  fill: #c04a14;
+}
+.mapPick {
+  border: 0;
+  border-radius: var(--r-md);
+}
+.app[data-view="terrain"] .panel {
+  box-shadow: 0 -4px 0 var(--jaune);
+}
+@media (min-width: 1024px) {
+  .app[data-view="terrain"] .panel,
+  .app[data-view="terrain"].is-typing .panel {
+    border: 0;
+    border-top: 6px solid var(--jaune);
+    box-shadow: 0 0 0 1.5px var(--text), 6px 7px 0 rgba(12, 42, 34, 0.3);
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
+  .app[data-view="terrain"] .panel {
+    box-shadow: -4px 0 0 var(--jaune);
+  }
+}
+
+/* Le panneau ne défile jamais lui-même (seul son contenu défile) : la barre
+   d'action reste au bord bas, même quand un champ est amené à l'écran. */
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 500px) {
+  .app[data-view="terrain"] .panel {
+    overflow: clip;
+  }
+}
+
+/* Étapes : pointillé de chaussée à parcourir, ligne pleine parcourue */
+.view--terrain .stageBtn::before {
+  height: 5px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--edge-light) 0 12px, transparent 12px 20px);
+}
+.view--terrain .stageBtn::after {
+  height: 5px;
+  border-radius: 0;
+}
+.view--terrain .stageBtn {
+  font-size: 1.125rem;
+  font-weight: 750;
+  font-stretch: 82%;
+}
+.view--terrain .stageDot,
+.view--terrain .stageBtn[data-done] .stageDot {
+  border-radius: var(--r-xs);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+.view--terrain .label {
+  font-size: 1.0625rem;
+  font-weight: 750;
+  font-stretch: 82%;
+  color: var(--text);
+}
+
+/* Champs : une ligne à remplir */
+.input,
+.view--terrain .input,
+#viewCollecte .colForm .input,
+.ledgerSearch__input,
+.ledgerSort__select {
+  border: 1.5px solid var(--border-strong);
+  border-bottom: 4px solid var(--text);
+  border-radius: var(--r-sm);
+  background: #fff;
+}
+.input:focus,
+.view--terrain .input:focus,
+.view--terrain .input:focus-visible,
+#viewCollecte .colForm .input:focus {
+  border-color: var(--focus-c);
+  border-radius: var(--r-sm);
+}
+.view--terrain .comboAdd {
+  border-radius: var(--r-xs);
+}
+.suggest {
+  border: 0;
+}
+.sug[aria-selected="true"] {
+  background: #fff1c4;
+}
+.sugName mark {
+  background: linear-gradient(transparent 62%, var(--jaune) 62%);
+  color: inherit;
+}
+
+/* Choix : fiches blanches, émaillées une fois retenues */
+.chipBtn,
+.toggle,
+.view--terrain .pick,
+.view--terrain .precBtn,
+.view--terrain .quickRow .chipBtn {
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  font-stretch: 85%;
+  font-weight: 650;
+}
+.view--terrain .pick[aria-pressed="true"],
+.view--terrain .precBtn[aria-pressed="true"] {
+  --edge-c: var(--green-900);
+  border-color: var(--green-900);
+  border-image: var(--filet-blanc);
+  background: var(--green-700);
+  color: #fff;
+  font-weight: 700;
+}
+.view--terrain .pick[aria-pressed="true"] .icon {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--jaune);
+  stroke-width: 4;
+}
+.view--terrain .precBtn .precIcon {
+  width: 22px;
+  height: 22px;
+}
+@media (hover: hover) {
+  .view--terrain .pick:not([aria-pressed="true"]):hover,
+  .view--terrain .precBtn:not([aria-pressed="true"]):hover {
+    border-color: var(--green-700);
+    background: #fff;
+  }
+}
+
+/* La plaque de rue, vissée sur un mur de brique */
+.plates {
+  padding: 16px 14px 18px;
+  border-radius: var(--r-sm);
+  background: url("../assets/dessins/mur.svg") 0 0 / 80px auto;
+}
+.plate,
+.plateNum {
+  border: 1px solid transparent;
+  border-image: var(--filet-blanc);
+  border-radius: var(--r-xs);
+  background:
+    radial-gradient(circle at 6px 6px, #dfe6f5 1.7px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #dfe6f5 1.7px, transparent 2.2px),
+    radial-gradient(circle at 6px calc(100% - 6px), #dfe6f5 1.7px, transparent 2.2px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #dfe6f5 1.7px, transparent 2.2px),
+    var(--plate);
+  box-shadow: 0 3px 0 #122a66, 0 7px 0 rgba(60, 16, 8, 0.38);
+}
+.plate b {
+  font-size: 1.625rem;
+  font-weight: 750;
+  font-stretch: var(--serre);
+  letter-spacing: 0.005em;
+}
+.plate__quartier {
+  font-stretch: 85%;
+}
+.plateNum input {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+}
+.plateNum:focus-within {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--focus-c);
+}
+.view--terrain .sectorOpt[aria-checked="true"] {
+  box-shadow: inset 0 0 0 2px var(--sec), inset 0 0 0 3.2px #fff;
+}
+
+/* Déchets constatés : la liasse en cours */
+.view--terrain .found {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--r-sm);
+}
+.view--terrain .found.has-items {
+  border: 1.5px solid var(--green-900);
+  background: #fff4cf;
+  box-shadow: 0 -8px 0 var(--surface), 0 8px 0 var(--surface);
+}
+.view--terrain .found.has-items .label {
+  color: var(--text);
+}
+.foundCount,
+.wasteFam__count {
+  border-radius: 3px;
+  background: var(--warn);
+}
+.view--terrain .found .chip {
+  border: 1.5px solid var(--green-900);
+  border-radius: var(--r-xs);
+  color: var(--text);
+  font-stretch: 85%;
+}
+.view--terrain .found .chip .x {
+  color: var(--text);
+}
+
+/* Familles : vignettes imprimées (assets/dessins/familles.svg) */
+.wasteFam {
+  min-height: 104px;
+  gap: 4px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-sm);
+}
+.wasteFam__icon,
+.famPanel__icon {
+  --t-fam: 48px;
+  width: var(--t-fam);
+  height: var(--t-fam);
+  background: url("../assets/dessins/familles.svg") calc(var(--fam, 15) * var(--t-fam) * -1) 0 / auto var(--t-fam) no-repeat;
+}
+.wasteFam__icon > svg,
+.famPanel__icon > svg {
+  visibility: hidden;
+}
+.famPanel__icon {
+  border-radius: 0;
+}
+.wasteFam[data-cat="Encombrants"],
+.famGrid:has(> [data-cat="Encombrants"][aria-expanded="true"]) .famPanel { --fam: 0; }
+.wasteFam[data-cat="Déchets ménagers"],
+.famGrid:has(> [data-cat="Déchets ménagers"][aria-expanded="true"]) .famPanel { --fam: 1; }
+.wasteFam[data-cat="Déchets du bâtiment"],
+.famGrid:has(> [data-cat="Déchets du bâtiment"][aria-expanded="true"]) .famPanel { --fam: 2; }
+.wasteFam[data-cat^="Électrique"],
+.famGrid:has(> [data-cat^="Électrique"][aria-expanded="true"]) .famPanel { --fam: 3; }
+.wasteFam[data-cat="Électroménager"],
+.famGrid:has(> [data-cat="Électroménager"][aria-expanded="true"]) .famPanel { --fam: 4; }
+.wasteFam[data-cat="Déchets verts"],
+.famGrid:has(> [data-cat="Déchets verts"][aria-expanded="true"]) .famPanel { --fam: 5; }
+.wasteFam[data-cat="Déchets automobiles"],
+.famGrid:has(> [data-cat="Déchets automobiles"][aria-expanded="true"]) .famPanel { --fam: 6; }
+.wasteFam[data-cat="Déchets professionnels"],
+.famGrid:has(> [data-cat="Déchets professionnels"][aria-expanded="true"]) .famPanel { --fam: 7; }
+.wasteFam[data-cat="Déchets dangereux"],
+.famGrid:has(> [data-cat="Déchets dangereux"][aria-expanded="true"]) .famPanel { --fam: 8; }
+.wasteFam[data-cat="Déchets agricoles"],
+.famGrid:has(> [data-cat="Déchets agricoles"][aria-expanded="true"]) .famPanel { --fam: 9; }
+.wasteFam[data-cat="Déchets sanitaires"],
+.famGrid:has(> [data-cat="Déchets sanitaires"][aria-expanded="true"]) .famPanel { --fam: 10; }
+.wasteFam[data-cat="Véhicules et épaves"],
+.famGrid:has(> [data-cat="Véhicules et épaves"][aria-expanded="true"]) .famPanel { --fam: 11; }
+.wasteFam[data-cat="Déchets divers"],
+.famGrid:has(> [data-cat="Déchets divers"][aria-expanded="true"]) .famPanel { --fam: 12; }
+.wasteFam[data-cat^="Textiles"],
+.famGrid:has(> [data-cat^="Textiles"][aria-expanded="true"]) .famPanel { --fam: 13; }
+.wasteFam[data-cat="Métaux et ferraille"],
+.famGrid:has(> [data-cat="Métaux et ferraille"][aria-expanded="true"]) .famPanel { --fam: 14; }
+.wasteFam--more { --fam: 16; }
+.wasteFam__name {
+  font-size: 0.875rem;
+  font-stretch: 82%;
+  font-weight: 700;
+}
+.wasteFam__count {
+  left: calc(50% + 14px);
+}
+.wasteFam[aria-expanded="true"] {
+  --edge-c: #a87406;
+  border-color: var(--text);
+  background: #ffe9a3;
+}
+.wasteFam[data-cat][aria-expanded="true"]::after {
+  background: var(--text);
+}
+.wasteFam--more,
+.wasteFam--more[aria-expanded="true"] {
+  --edge-c: var(--edge-light);
+  border-style: solid;
+  background: var(--bg);
+}
+.famPanel {
+  border: 1.5px solid var(--text);
+  border-top-width: 5px;
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+.famPanel__title b {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+}
+.view--terrain .lineOutText {
+  border-left: 5px solid var(--jaune);
+  border-radius: 0;
+  background: #fff4cf;
+}
+.view--terrain .actionBar {
+  border-top: 2px solid var(--text);
+  box-shadow: none;
+}
+.savedFlash {
+  border-radius: var(--r-sm);
+}
+.gpsPanel {
+  border: 1.5px solid var(--text);
+  border-left: 8px solid var(--gp);
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+.gpsListLabel {
+  text-transform: none;
+}
+.gpsIcon {
+  border-radius: var(--r-sm);
+}
+.dupNote {
+  border: 0;
+  border-left: 8px solid var(--warn);
+}
+
+/* ─────────────────────────────── Collecte ─────────────────────────────── */
+#viewCollecte .colForm {
+  position: relative;
+  border: 0;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1.5px var(--text), 0 6px 0 rgba(12, 42, 34, 0.2);
+}
+#viewCollecte .colForm .label {
+  font-size: 1.0625rem;
+  font-weight: 750;
+  font-stretch: 82%;
+}
+#viewCollecte .btn--primary {
+  border-color: transparent;
+}
+#viewCollecte .btn {
+  border-radius: var(--r-md);
+}
+#viewCollecte .colDoubt,
+#viewCollecte .colNote,
+#viewCollecte .colEmptyNote {
+  border-left: 8px solid var(--warn);
+  border-radius: var(--r-sm);
+}
+#viewCollecte .colChip {
+  border-width: 1.5px;
+  border-radius: var(--r-sm);
+}
+/* Un flux = un bac : le couvercle à sa couleur, la cuve dessous */
+#viewCollecte .colStream {
+  padding-top: 34px;
+  border: 1.5px solid var(--text);
+  border-radius: var(--r-sm) var(--r-sm) 14px 14px;
+  box-shadow: none;
+}
+#viewCollecte .colStream::before {
+  height: 18px;
+  border-bottom: 1.5px solid var(--text);
+  background: linear-gradient(rgba(255, 255, 255, 0.28) 5px, transparent 5px), var(--stream);
+}
+#viewCollecte .colStream.is-today {
+  border-color: var(--text);
+  background: #e6f5ea;
+  box-shadow: 0 0 0 2.5px var(--ok);
+}
+#viewCollecte .colDays {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+  line-height: 1.15;
+}
+#viewCollecte .colDays--none {
+  font-size: var(--fs-18);
+  font-weight: 650;
+}
+#viewCollecte .colBadge,
+#viewCollecte .colTag {
+  border-radius: 3px;
+}
+#viewCollecte .bin {
+  border-radius: 0 0 3px 3px;
+}
+#viewCollecte .bin::before {
+  border-radius: 1px;
+}
+#viewCollecte .bin--tri::before {
+  background: #a87406;
+}
+#viewCollecte .colState__icon {
+  border-radius: var(--r-sm);
+}
+#viewCollecte .colRules {
+  border: 0;
+  border-top: 3px solid var(--text);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#viewCollecte .colRules summary {
+  padding-inline: 0;
+  border-radius: 0;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  font-stretch: var(--serre);
+}
+#viewCollecte .colRules__body {
+  padding-inline: 0;
+  border-top: 1px dotted var(--border-strong);
+}
+
+/* ─────────────── Messages, dialogues, réglages ─────────────── */
+.toast {
+  border: 1px solid transparent;
+  border-image: var(--filet-blanc);
+  border-radius: var(--r-md);
+  padding: 7px 8px 7px 16px;
+  box-shadow: 0 4px 0 rgba(6, 28, 20, 0.45);
+}
+.toastAction {
+  background: var(--jaune);
+  color: var(--text);
+  font-weight: 750;
+  font-stretch: 85%;
+}
+.toastAction:hover {
+  background: #ffcf3d;
+}
+dialog::backdrop {
+  background: rgba(11, 61, 43, 0.72);
+  backdrop-filter: none;
+}
+dialog.sheet {
+  border-top: 8px solid var(--jaune);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.sheetInner::before {
+  background: var(--edge-light);
+  border-radius: 1px;
+}
+.settingRow {
+  border-top: 1px dotted var(--border-strong);
+  border-bottom: 1px dotted var(--border-strong);
+}
+.rowBtn .icon {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: var(--r-sm);
+  background: var(--green-50);
+  color: var(--green-800);
+}
+.rowBtn--danger .icon {
+  --ic2: #f3a48f;
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+.rowBtn b {
+  font-stretch: 85%;
+  font-weight: 700;
+}
+@media (min-width: 1024px) {
+  dialog.sheet {
+    border-top: 0;
+    border-left: 8px solid var(--jaune);
+    border-radius: 0;
+  }
+}
+dialog.modal {
+  border-top: 8px solid var(--brique);
+  border-radius: var(--r-md);
+}
+/* Interrupteur : un verrou qui coulisse */
+.switch,
+.switch:focus-visible {
+  border-radius: var(--r-md);
+}
+.switch span {
+  border-radius: var(--r-xs);
+  background: linear-gradient(90deg, transparent 9px, #9fb0a4 9px 10.5px, transparent 10.5px 15px, #9fb0a4 15px 16.5px, transparent 16.5px), #fff;
+  box-shadow: none;
+}
+.banner {
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+.banner--update {
+  border: 0;
+  background: var(--jaune);
+  color: var(--text);
+  font-weight: 650;
+}
+.banner--update .linkBtn {
+  color: var(--text);
+}
+
+/* ─────────────────────────── Accessibilité ─────────────────────────── */
+@media (forced-colors: active) {
+  .btn,
+  .heroBtn,
+  .goRow,
+  .stamp,
+  .mapBtn,
+  .view--terrain .pick,
+  .view--terrain .precBtn {
+    border-image: none;
+    border-color: ButtonText;
+  }
+  .rpTabs button[aria-pressed="true"],
+  .segBtn[aria-pressed="true"],
+  .sidebar .vsBtn[aria-current="page"] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}

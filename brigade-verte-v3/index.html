@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
-<link rel="preload" href="assets/fonts/InstrumentSans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/EncodeSans-var.woff2" as="font" type="font/woff2" crossorigin>
 
 <title>Brigade Verte · Amiens</title>
 
@@ -36,13 +36,14 @@
 <link rel="stylesheet" href="css/rapport.css">
 <link rel="stylesheet" href="css/collecte.css">
 <link rel="stylesheet" href="css/splash.css">
+<link rel="stylesheet" href="css/identite.css">
 </head>
 <body>
 <!-- ═════════ Écran de démarrage (css/splash.css · js/splash.js) ═════════
      Sobre : emblème, identité, vraie progression du chargement. -->
 <div class="splash" id="splash">
   <div class="splashCore" aria-hidden="true">
-    <svg class="splashLogo" id="splashLogo" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#11663f"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
+    <svg class="splashLogo" id="splashLogo" viewBox="0 0 32 32"><path d="M1 3.500Q3.5 3.5 3.5 1h25q0 2.5 2.5 2.500v25q-2.5 0-2.5 2.500h-25q0-2.5-2.5-2.500z" fill="#fbfdf9"/><path d="M3.2 5.800Q5.8 5.3 5.8 3.200h20.400q0 2.1 2.6 2.600v20.400q-2.6.5-2.6 2.600H5.800q0-2.1-2.6-2.600z" fill="none" stroke="#0f6b4a" stroke-width="1"/><path d="M16 6.500c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.800Z" fill="#0f6b4a"/><path d="M16 6.500c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.400z" fill="#2b8a61"/><path d="M16 9v17" stroke="#fbfdf9" stroke-width="1.5" fill="none"/><path d="M21.5 6h5v5h-5z" fill="#e8701c" stroke="#fbfdf9" stroke-width="1.2"/></svg>
     <p class="splashTitle"><span>Police municipale d'Amiens</span><b>Brigade Verte</b></p>
     <div class="splashBar"><i id="splashBar"></i></div>
     <p class="splashNote" id="splashNote">Chargement de la tournée…</p>
@@ -52,56 +53,40 @@
 </div>
 <a class="skip-link" href="#panel">Aller à la saisie</a>
 
-<!-- Icônes : jeu unique Lucide (ISC), trait 2 px — référencées via <use href="#i-…"> -->
+<!-- Pictogrammes maison, à deux encres : le trait (currentColor) et l'aplat (--ic2) — référencés via <use href="#i-…"> -->
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-locate" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M8.6 7h6.8v5.6H8.6z"/></g><path d="M12 22 4.5 12.5V3h15v9.5z"/><path d="M8.6 7h6.8v5.6H8.6z"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/><g style="fill:var(--ic2);stroke:none"><path d="M8 8h8v8H8z"/></g><path d="M8 8h8v8H8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><circle cx="10.5" cy="10.5" r="4"/></g><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5" stroke-width="3.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
-  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
-  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></symbol>
-  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 4.9 9.9 3.1a2 2 0 0 0-1.7 0L3.6 5.2A1 1 0 0 0 3 6.1v13.3a1 1 0 0 0 1.4.9l3.8-1.9a2 2 0 0 1 1.7 0l4.2 2.1a2 2 0 0 0 1.7 0l4.6-2.3a1 1 0 0 0 .6-.9V4.6a1 1 0 0 0-1.4-.9l-3.8 1.9a2 2 0 0 1-1.7 0Z"/><path d="M15 5.8v15"/><path d="M9 3.2v15"/></symbol>
-  <symbol id="i-send" viewBox="0 0 20 20"><path d="M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
-  <symbol id="i-corner" viewBox="0 0 24 24"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
-  <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 18.5 4.5 12 11 5.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M13 7.5 16.5 11 8 19.5 4 20l.5-4z"/></g><path d="m3.5 20.5 1-5L16 4l4 4L8.5 19.500z"/><path d="m13 7 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M4 3h11v4H8v9H4z"/></g><path d="M8.5 7.500h11v13h-11zM5.5 16H4V3h11v1.5"/><path d="M12 12h4M12 16h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M6 7h12l-.4 4H6.400z"/></g><path d="M3 6.500h18M5.5 6.5 7 21h10l1.5-14.500M9 6V3h6v3M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M2.5 5h19L12 13z"/></g><path d="M2.5 5h19v14h-19z"/><path d="m2.5 5.5 9.5 8 9.5-8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M8 12h8c0 4-1.5 7.5-4 9-2.5-1.5-4-5-4-9z"/></g><circle cx="12" cy="12" r="9.5"/><path d="M12 2.500c-5.3 5.5-5.3 13.5 0 19 5.3-5.5 5.3-13.5 0-19zM2.5 12h19"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M3 17h18v4H3z"/></g><path d="M3 14.500V21h18v-6.500M12 3v11M7 9.500l5 5 5-5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M3 17h18v4H3z"/></g><path d="M3 14.500V21h18v-6.500M12 14.500V3.500M7 8l5-5 5 5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M2.5 7H7M13 7h8.500M2.5 17H11M17 17h4.5"/><g style="fill:var(--ic2);stroke:none"><path d="M7 4h6v6H7zM11 14h6v6h-6z"/></g><path d="M7 4h6v6H7zM11 14h6v6h-6z"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 4v5.500h5.5"/><path d="M4.5 9.500a8.5 8.5 0 1 1-1 4"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M9 9h6v6H9z"/></g><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M8 7h8v4H8z"/></g><path d="M4.5 2.500h15v19L17 19.500l-2.5 2-2.5-2-2.5 2-2.5-2-2.5 2z"/><path d="M8 7h8v4H8zM8 15h8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M2 5h11.500v10.500H2z"/></g><path d="M2 5h11.500v12H2zM13.5 9h4.500l4 4v4h-8.500M6 5v12M9.8 5v12"/><g style="fill:var(--ic3, #fff)"><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10.5 13.5 21 3M18 13.500V21H3V6h7.5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="m9 3.5 6 3v14l-6-3z"/></g><path d="m3 6 6-2.5 6 3L21 4v14l-6 2.5-6-3L3 20zM9 3.500v14M15 6.500v14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M9.5 13.5 21.5 2.5 13 21.500z"/></g><path d="M21.5 2.5 2.5 9.500l7 4 3.5 8zM21.5 2.500l-12 11"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M5 4h14l-3.5 5 3.5 5H5z"/></g><path d="M5 22V4h14l-3.5 5 3.5 5H5"/></symbol>
+  <symbol id="i-corner" viewBox="0 0 24 24"><path d="m9 9.5-5.5 5.500L9 20.500M4 15h16V3.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.500L18.5 9"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 12h1M11.5 12h1M19 12h1" stroke-width="3" stroke-linecap="square"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M9.5 14h5v7.500h-5z"/></g><path d="M4 21.500V9.500L12 2.500l8 7v12z"/><path d="M9.5 21.500V14h5v7.500M16.5 6V2.500h3V9"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M12 4 21 20H3z"/></g><path d="M12 3 22 20.500H2z"/><path d="M12 9.500V14M12 16.700v.6"/></symbol>
   <!-- Familles de déchets (design.md §4) : i-fam-<icône Lucide> -->
-  <symbol id="i-fam-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
-  <symbol id="i-fam-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></symbol>
-  <symbol id="i-fam-monitor-smartphone" viewBox="0 0 24 24"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></symbol>
-  <symbol id="i-fam-brick-wall" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 9v6"/><path d="M16 15v6"/><path d="M16 3v6"/><path d="M3 15h18"/><path d="M3 9h18"/><path d="M8 15v6"/><path d="M8 3v6"/></symbol>
-  <symbol id="i-fam-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
-  <symbol id="i-fam-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-  <symbol id="i-fam-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
-  <symbol id="i-fam-tractor" viewBox="0 0 24 24"><path d="m10 11 11 .9a1 1 0 0 1 .8 1.1l-.665 4.158a1 1 0 0 1-.988.842H20"/><path d="M16 18h-5"/><path d="M18 5a1 1 0 0 0-1 1v5.573"/><path d="M3 4h8.129a1 1 0 0 1 .99.863L13 11.246"/><path d="M4 11V4"/><path d="M7 15h.01"/><path d="M8 10.1V4"/><circle cx="18" cy="18" r="2"/><circle cx="7" cy="15" r="5"/></symbol>
-  <symbol id="i-fam-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
-  <symbol id="i-fam-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol>
-  <symbol id="i-fam-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol>
-  <symbol id="i-fam-package-open" viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"/></symbol>
-  <symbol id="i-fam-washing-machine" viewBox="0 0 24 24"><path d="M3 6h3"/><path d="M17 6h.01"/><rect width="18" height="20" x="3" y="2" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5"/></symbol>
-  <symbol id="i-fam-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
-  <symbol id="i-fam-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
-  <symbol id="i-fam-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
-  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="2" x2="22" y1="2" y2="22"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 19.500v.5M8 16a6 6 0 0 1 8 0M2 9a15 15 0 0 1 4.5-2.700M10.5 5.300A15 15 0 0 1 22 9M16.5 11.600A10 10 0 0 1 19 13M5 12.700a10 10 0 0 1 5-2.500M3 3l18 18"/></symbol>
 </svg>
 
 <div class="app" id="app" data-view="accueil" data-stage="1">
@@ -111,7 +96,7 @@
        barre basse (mobile) · rail (tablette, téléphone en paysage) · barre latérale (≥ 1024 px). -->
   <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
     <a class="brand sideBrand" href="#accueil">
-      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#11663f"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
+      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 3.500Q3.5 3.5 3.5 1h25q0 2.5 2.5 2.500v25q-2.5 0-2.5 2.500h-25q0-2.5-2.5-2.500z" fill="#fbfdf9"/><path d="M3.2 5.800Q5.8 5.3 5.8 3.200h20.400q0 2.1 2.6 2.600v20.400q-2.6.5-2.6 2.600H5.800q0-2.1-2.6-2.600z" fill="none" stroke="#0f6b4a" stroke-width="1"/><path d="M16 6.500c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.800Z" fill="#0f6b4a"/><path d="M16 6.500c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.400z" fill="#2b8a61"/><path d="M16 9v17" stroke="#fbfdf9" stroke-width="1.5" fill="none"/><path d="M21.5 6h5v5h-5z" fill="#e8701c" stroke="#fbfdf9" stroke-width="1.2"/></svg>
       <span class="wordmark"><b>Brigade Verte</b> <span>Police municipale · Amiens</span></span>
     </a>
 
@@ -131,7 +116,7 @@
   <header class="appbar">
     <h1 class="visually-hidden">Brigade Verte Amiens — relevé des dépôts sauvages</h1>
     <a class="brand" href="#accueil" aria-label="Brigade Verte — accueil">
-      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcfbf8"/><path d="M16 6.5c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.8Z" fill="#11663f"/><path d="M16 8.2c-1 4.9-1 11.7 0 16.4" stroke="#fcfbf8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="24.6" cy="7.4" r="3.4" fill="#c4420c" stroke="#fcfbf8" stroke-width="1.6"/></svg>
+      <svg class="brandMark" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 3.500Q3.5 3.5 3.5 1h25q0 2.5 2.5 2.500v25q-2.5 0-2.5 2.500h-25q0-2.5-2.5-2.500z" fill="#fbfdf9"/><path d="M3.2 5.800Q5.8 5.3 5.8 3.200h20.400q0 2.1 2.6 2.600v20.400q-2.6.5-2.6 2.600H5.800q0-2.1-2.6-2.600z" fill="none" stroke="#0f6b4a" stroke-width="1"/><path d="M16 6.500c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.4-3.9-.9-8.4-4.9-8.4-10.4 0-4.5 3.2-8.3 8.4-8.800Z" fill="#0f6b4a"/><path d="M16 6.500c5.2.5 8.4 4.3 8.4 8.8 0 5.5-4.5 9.5-8.4 10.400z" fill="#2b8a61"/><path d="M16 9v17" stroke="#fbfdf9" stroke-width="1.5" fill="none"/><path d="M21.5 6h5v5h-5z" fill="#e8701c" stroke="#fbfdf9" stroke-width="1.2"/></svg>
       <span class="wordmark" aria-hidden="true"><b>Brigade Verte</b><span>Amiens</span></span>
     </a>
 
@@ -244,13 +229,13 @@
             <div class="field" id="precField">
               <span class="label" id="precLabel">À quel endroit&nbsp;? <span class="opt">facultatif</span></span>
               <div class="toggles precGrid" role="group" aria-labelledby="precLabel">
-                <button class="toggle precBtn" type="button" data-key="angle" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8a4 4 0 0 1 4-4h12"/><path d="M9 20v-7a4 4 0 0 1 4-4h7"/></svg><span>À l'angle</span></button>
-                <button class="toggle precBtn" type="button" data-key="face" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg><span>En face du n°</span></button>
-                <button class="toggle precBtn" type="button" data-key="devant" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg><span>Devant le n°</span></button>
-                <button class="toggle precBtn" type="button" data-key="entre" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V10l4-3 4 3v11"/><path d="M14 21V10l4-3 4 3v11"/><path d="M12 13v8"/></svg><span>Entre deux maisons</span></button>
-                <button class="toggle precBtn" type="button" data-key="trottoir" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg><span>Trottoir</span></button>
-                <button class="toggle precBtn" type="button" data-key="chaussee" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span>Chaussée</span></button>
-                <button class="toggle precBtn" type="button" data-key="pav" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M4 11h16"/><path d="M9 7V4h6v3"/><path d="M10 15h4"/></svg><span>Pied du PAV</span></button>
+                <button class="toggle precBtn" type="button" data-key="angle" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:var(--ic2);stroke:none"><path d="M4 4h7v7H4z"/></g><path d="M4 4h7v7H4zM15 4v11H4M20 4v16H4"/></svg><span>À l'angle</span></button>
+                <button class="toggle precBtn" type="button" data-key="face" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:var(--ic2);stroke:none"><path d="M3 3h7v6H3zM14 15h7v6h-7z"/></g><path d="M3 3h7v6H3zM14 15h7v6h-7zM3 12h4M10 12h4M17 12h4"/></svg><span>En face du n°</span></button>
+                <button class="toggle precBtn" type="button" data-key="devant" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:var(--ic2);stroke:none"><path d="M8 9h8v11H8z"/></g><path d="M5 20.500V3.500h14v17M8 20.500V9h8v11.500M2 20.500h20M13 14.500v1"/></svg><span>Devant le n°</span></button>
+                <button class="toggle precBtn" type="button" data-key="entre" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:var(--ic2);stroke:none"><path d="M10 14h4v7h-4z"/></g><path d="M2 21V9l4-4.500L10 9v12M14 21V9l4-4.500L22 9v12M2 21h20"/></svg><span>Entre deux maisons</span></button>
+                <button class="toggle precBtn" type="button" data-key="trottoir" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:var(--ic2);stroke:none"><path d="M2.5 10h19v4.500h-19z"/></g><path d="M2.5 10h19v4.500h-19zM9 10v4.500M15 10v4.500M2.5 19.500H6M10 19.500h4M18 19.500h3.5"/></svg><span>Trottoir</span></button>
+                <button class="toggle precBtn" type="button" data-key="chaussee" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:var(--ic2);stroke:none"><path d="M10.5 3h3l1 18h-5z"/></g><path d="M7 3 2.5 21M17 3l4.5 18M12 3v3.500M12 10v4M12 17.500V21"/></svg><span>Chaussée</span></button>
+                <button class="toggle precBtn" type="button" data-key="pav" aria-pressed="false"><svg class="icon precIcon" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:var(--ic2);stroke:none"><path d="M4 9h16v5H4z"/></g><path d="M4 9h16v12H4zM4 14h16M9 9V4h6v5M9.5 11.500h5"/></svg><span>Pied du PAV</span></button>
               </div>
               <label class="visually-hidden" for="precCustom">Autre précision</label>
               <input id="precCustom" class="input input--quiet" autocomplete="off" enterkeyhint="done" maxlength="120" placeholder="Autre précision, ex. près du portail bleu">

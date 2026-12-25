@@ -1,53 +1,56 @@
 /* ==========================================================================
-   Brigade Verte — Design tokens (refonte 11/2026, style « SaaS sobre »)
+   Brigade Verte — jetons de l'identité « Amiens, affiche et émail »
    --------------------------------------------------------------------------
-   Fond gris clair, cartes blanches à coins arrondis, ombres courtes et
-   neutres. Vert profond = action et page active ; orange = alerte
-   uniquement ; rouge = erreur / suppression.
-   Contrastes vérifiés (WCAG 2.x) : voir design.md §1.
-   Les anciens noms de variables (--paper, --ink, --brand, --signal…) restent
-   définis plus bas comme ALIAS : components.css et map.css continuent de
-   fonctionner sans modification.
+   Des encres plates, comme une affiche imprimée : vert wagon, bleu émail,
+   brique, jaune bac, eau de Somme, blanc de plaque. Chaque encre a un rôle :
+     vert wagon  → fond de ville, action        bleu émail → une adresse
+     jaune bac   → là où je suis, action reine  brique     → le bâti, le compteur
+   Angles presque vifs : la rondeur est réservée à ce qui est rond.
+   Les anciens noms (--paper, --ink, --brand…) restent des alias, plus bas.
    ========================================================================== */
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("../assets/fonts/InstrumentSans-var.woff2") format("woff2-variations"),
-    url("../assets/fonts/InstrumentSans-var.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Encode Sans";
+  src: url("../assets/fonts/EncodeSans-var.woff2") format("woff2-variations"),
+    url("../assets/fonts/EncodeSans-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
   font-style: normal;
   font-display: swap;
 }
 :root {
   /* — Couleurs — */
   --green-900: #0b3d2b;   /* barre latérale, en-tête mobile */
-  --green-800: #0d5236;   /* survol du bouton primaire */
-  --green-700: #11663f;   /* PRINCIPAL : boutons, page active, liens */
-  --green-50: #e4f2ea;    /* fond de la page active, teintes */
-  --ok: #1e7b47;
-  --ok-ink: #166a3b;
-  --ok-tint: #ddf3e5;     /* vert clair : validations */
-  --warn: #b84a0e;
-  --warn-ink: #8a3a0b;
-  --warn-tint: #fff1e5;   /* orange : alertes */
-  --danger: #b42318;
-  --danger-ink: #912018;
-  --danger-tint: #fdecea; /* rouge : erreurs, suppressions */
+  --green-800: #0c5239;   /* survol du bouton primaire */
+  --green-700: #0f6b4a;   /* PRINCIPAL : boutons, page active, liens */
+  --green-50: #dcece2;    /* fond de la page active, teintes */
+  --ok: #1a7a4c;
+  --ok-ink: #12603a;
+  --ok-tint: #d5eddd;     /* vert clair : validations */
+  --warn: #b8431c;
+  --warn-ink: #83300f;
+  --warn-tint: #fbe3d3;   /* orange : alertes */
+  --danger: #a92a1c;
+  --danger-ink: #872014;
+  --danger-tint: #f9dcd5; /* rouge : erreurs, suppressions */
   --surface: #ffffff;
-  --bg: #f1f4f1;
-  --bg-sunken: #e5eae6;
-  --border: #dfe5e0;          /* séparateur décoratif */
-  --border-strong: #8a9590;   /* bord de champ, 3,1:1 */
-  --text: #17221c;
-  --text-2: #435048;
-  --muted: #56635b;
-  --on-dark: #e7f1eb;
-  --on-dark-2: #a9c7b5;
-  --focus-c: #1f5fa8;
-  --table: #d9ebde;           /* table de la maquette (Accueil) */
-  --edge-light: #b7c5bc;      /* tranche des blocs clairs */
-  --plate: #173f8f;           /* bleu émaillé des plaques de rue */
-  --nav-active: #86d3a3;      /* filet de la page active (barre latérale), action du toast */
+  --bg: #e7eee7;
+  --bg-sunken: #d6e0d7;
+  --border: #cad6cc;          /* séparateur décoratif */
+  --border-strong: #76877d;   /* bord de champ, 3,1:1 */
+  --text: #0c2a22;
+  --text-2: #38514a;
+  --muted: #4d625a;
+  --on-dark: #f1f7ee;
+  --on-dark-2: #bcd6c7;
+  --focus-c: #1f449c;
+  --jaune: #f7bd16;           /* couvercle du bac jaune : où je suis, action reine */
+  --brique: #b8503a;
+  --eau: #7cbab1;             /* la Somme */
+  --pierre: #dfe5d8;          /* quai, trottoir */
+  --edge-light: #a9bbae;      /* tranche des blocs clairs */
+  --plate: #1f449c;           /* bleu émaillé des plaques de rue */
+  --nav-active: #f7bd16;      /* filet de la page active (barre latérale), action du toast */
 
   /* Secteurs (≥ 4,8:1 sur blanc) */
   --sec-centre: #6b4fc8;
@@ -58,8 +61,9 @@
   --sec-none: #6b7280;
 
   /* — Typographie — */
-  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-ui);
+  --font-ui: "Encode Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-ui); /* même famille, resserrée : --serre */
+  --serre: 78%;
   --font-mono: var(--font-ui); /* chiffres : font-variant-numeric: tabular-nums */
   --fs-12: 0.75rem;
   --fs-14: 0.875rem;
@@ -89,19 +93,19 @@
   --s10: 64px;
 
   /* — Rayons — */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 20px;
-  --r-2xl: 28px;
-  --r-pill: 999px;
+  --r-xs: 2px;
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 5px;
+  --r-xl: 6px;
+  --r-2xl: 6px;
+  --r-pill: 4px;
 
   /* — Ombres (neutres, courtes) — */
-  --sh-1: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --sh-2: 0 1px 3px rgba(16, 24, 40, 0.08), 0 4px 12px -2px rgba(16, 24, 40, 0.08);
-  --sh-3: 0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 16px 32px -8px rgba(16, 24, 40, 0.18);
-  --sh-nav: 0 -1px 0 var(--border), 0 -6px 16px rgba(16, 24, 40, 0.06);
+  --sh-1: 0 0 0 1px var(--border);
+  --sh-2: 0 0 0 1px var(--text), 0 3px 0 rgba(12, 42, 34, 0.35);
+  --sh-3: 0 0 0 1.5px var(--text), 5px 6px 0 rgba(12, 42, 34, 0.28);
+  --sh-nav: none;
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-c);
 
   /* — Blocs : tout ce qui se touche a une tranche et s'enfonce — */
@@ -124,6 +128,11 @@
      (0 quand elle n'est pas en bas : rail, barre latérale, clavier ouvert).
      Sert aux barres collantes (#actionBar, .sendBar) et au toast. */
   --nav-offset: calc(var(--nav-h) + env(safe-area-inset-bottom));
+
+  /* — Filets d'émail à coins rentrants (assets/dessins) — */
+  --filet-blanc: url("../assets/dessins/filet-blanc.svg") 14 / 14px stretch;
+  --filet-vert: url("../assets/dessins/filet-vert.svg") 14 / 14px stretch;
+  --filet-encre: url("../assets/dessins/filet-encre.svg") 14 / 14px stretch;
 
   /* — Mouvement — */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

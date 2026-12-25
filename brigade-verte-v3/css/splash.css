@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Écran de démarrage — sobre, institutionnel.
-   Fond vert brigade, emblème, identité, vraie progression du chargement.
-   Aucun décor « technologique » : l'écran dit seulement ce qui se passe.
+   Écran de démarrage : le jour se lève sur Amiens, au-dessus de la Somme.
+   Emblème, identité, vraie progression du chargement.
    ========================================================================== */
 .splash {
   position: fixed;
@@ -25,8 +24,8 @@
   animation: splashIn 420ms var(--ease-out) both;
 }
 .splashLogo {
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
 }
 .splashTitle {
   display: grid;
@@ -40,15 +39,15 @@
   color: rgba(255, 255, 255, 0.78);
 }
 .splashTitle b {
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 2.5rem;
+  font-weight: 850;
+  font-stretch: var(--serre);
 }
 .splashBar {
   width: 100%;
-  height: 3px;
+  height: 6px;
   margin-top: var(--s3);
-  border-radius: 2px;
+  border-radius: 1px;
   background: rgba(255, 255, 255, 0.18);
   overflow: hidden;
 }
@@ -56,7 +55,7 @@
   display: block;
   height: 100%;
   width: 100%;
-  background: #fff;
+  background: var(--jaune);
   transform-origin: left;
   transform: scaleX(var(--p, 0.04));
   transition: transform 260ms var(--ease-out);
@@ -76,8 +75,57 @@
   margin: 0;
   text-align: center;
   font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.66);
+  z-index: 1;
+  font-weight: 600;
+  color: var(--text);
 }
+/* Le soleil, puis la ville et l'eau par-dessus */
+.splash::before,
+.splash::after {
+  content: "";
+  position: absolute;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}
+.splash::before {
+  left: calc(50% + 50px);
+  bottom: calc(108px + env(safe-area-inset-bottom));
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--jaune);
+  animation: sunUp 900ms var(--ease-out) both;
+}
+.splash::after {
+  inset: auto 0 0;
+  height: calc(210px + env(safe-area-inset-bottom));
+  background:
+    url("../assets/dessins/horizon.svg") 50% 0 / auto 134px repeat-x,
+    linear-gradient(transparent 134px, var(--pierre) 134px 138px, transparent 138px),
+    linear-gradient(transparent 134px, transparent 138px),
+    url("../assets/dessins/eau.svg") 0 142px / 120px auto repeat-x,
+    linear-gradient(transparent 134px, var(--eau) 134px);
+}
+.splashCore {
+  margin-bottom: 150px;
+}
+@keyframes sunUp {
+  from {
+    transform: translateY(96px);
+  }
+}
+@media (max-height: 560px) {
+  .splash::before,
+  .splash::after {
+    display: none;
+  }
+  .splashCore {
+    margin-bottom: 0;
+  }
+  .splashSkip {
+    color: #fff;
+  }
+}
+
 .splash.is-quick .splashCore {
   animation-duration: 160ms;
 }
@@ -95,6 +143,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .splash::before,
   .splashCore {
     animation: none;
   }

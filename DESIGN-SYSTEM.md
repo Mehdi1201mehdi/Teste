@@ -1,12 +1,21 @@
-# Brigade Verte – Amiens : repères de design (v7.1)
+# Brigade Verte – Amiens : repères de design (v8.0)
 
-**Idée directrice** : la ville, pas un tableau de bord. Trois signes propres à l'application :
-la **maquette d'Amiens** en relief où chaque dépôt est un cube posé sur sa rue (Accueil), la **plaque de rue bleue** une fois
-l'adresse trouvée (Terrain), le **numéro de bon** dans la couleur de son secteur (partout).
+**Direction : « Amiens, affiche et émail ».** Une affiche imprimée en encres plates, et les plaques émaillées des rues françaises.
+
+| Encre | Valeur | Rôle |
+|---|---|---|
+| Vert wagon | `#0b3d2b` (action `#0f6b4a`) | fond de ville, action, choix retenu |
+| Bleu émail | `#1f449c` | une adresse, un titre posé sur la rue |
+| Jaune bac | `#f7bd16` | là où je suis (onglet, filtre), action reine de l'Accueil |
+| Brique | `#b8503a`, compteur `#b8431c` | le bâti, les compteurs |
+| Eau, pierre | `#7cbab1`, `#dfe5d8` | la Somme, le quai |
+
+Trois matières : **la plaque** (ce qui se touche : filet d'émail à coins rentrants, tranche, s'enfonce),
+**la liasse** (ce qui s'écrit : feuillets, souche perforée, numéro de maison), **la rue** (un décor par écran, toujours lié à sa fonction).
 
 ## Règles
-1. **Un écran, une action principale** : un seul bouton vert plein, en bas de l'écran sur téléphone.
-2. **La couleur a un sens** : vert = action, couleurs de secteur = lieu, orange = attention, rouge = effacer.
+1. **Un écran, une action principale** : un seul bouton plein, en bas de l'écran sur téléphone (jaune sur l'Accueil, vert ailleurs).
+2. **La couleur a un sens** : vert = action, couleurs de secteur = lieu, jaune = position, orange = attention, rouge = effacer.
    Jamais la couleur seule : le nom ou un pictogramme l'accompagne.
 3. **On montre ce qui sert maintenant** : la recherche de rue disparaît quand la rue est choisie, les outils
    de tri n'apparaissent qu'au-delà de 5 bons, les actions rares sont dans le détail du bon.
@@ -24,17 +33,21 @@ l'adresse trouvée (Terrain), le **numéro de bon** dans la couleur de son secte
 
 ## Inspirations
 - [UI Moments](https://github.com/guanmo-ai/ui-moments) (MIT) : Odometer, Paper Plane, Hold to Confirm, Stroke Checklist, adaptés ici.
-- [Design Style](https://github.com/guanmo-ai/design-style) : idées seulement (Diorama : la maquette est la commande ; Swiss : une police, forts contrastes de taille).
+- [Design Style](https://github.com/guanmo-ai/design-style) : idées seulement (Risographie : encres plates ; Diorama : la maquette est la commande ; Swiss : une police, forts contrastes de taille).
 - [Three Atlas](https://github.com/guanmo-ai/three-atlas) : idées seulement (une animation doit avoir un sens). Pas de licence globale : aucun code repris.
 
 ## Jetons (`css/tokens.css`)
-- Verts `#0b3d2b` (en-têtes), `#0d5236`, `#11663f` (action) ; plaque `#173f8f`.
-- Police unique : Instrument Sans, chiffres tabulaires pour les numéros.
+- Police unique : [Encode Sans](https://github.com/thundernixon/Encode-Sans) variable (licence OFL) ; titres resserrés par `--serre`.
+- Filets d'émail : `--filet-blanc`, `--filet-vert`, `--filet-encre` (`border-image`). Seconde encre des pictogrammes : `--ic2`.
 - Seuils : barre du bas jusqu'à 767 px, rail à partir de 768, menu complet et vues côte à côte à partir de 1024.
+
+## Dessins (`assets/dessins/`)
+Horizon d'Amiens, rue de maisons amiénoises, dépôt, bacs, mur de brique, eau, barque, 17 vignettes de déchets et filets :
+tous produits par `python3 tools/dessins.py`, à relancer après une retouche. Aucune image extérieure.
 
 ## Feuilles de style
 `tokens → base → theme → layout → components → animations`, puis une par vue :
-`dashboard`, `terrain`, `rapport`, `collecte`, `map`. Une vue ne corrige pas une autre vue.
+`dashboard`, `terrain`, `rapport`, `collecte`, `map`. `identite.css`, chargée en dernier, porte l'habillage commun.
 
 ## Construire et vérifier
 - Le site marche tel quel en local (`python3 -m http.server` dans `brigade-verte-v3`).

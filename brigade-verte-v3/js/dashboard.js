@@ -20,7 +20,7 @@ let root = null;
 let refs = {};
 let recentSig = "";
 let mapSig = "";
-let seen = null; // bons déjà montrés sur la maquette (les nouveaux y tombent)
+let seen = null; // bons déjà montrés sur la carte (les nouveaux y apparaissent)
 let saveFailed = false;
 
 const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"></use></svg>`;
@@ -111,7 +111,7 @@ function build() {
     hooks[b.dataset.act](i);
   });
   const openSector = (e) => {
-    const g = e.target.closest(".sec.is-on, .sign");
+    const g = e.target.closest(".sec.is-on");
     if (!g || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
     e.preventDefault();
     hooks.sector(g.dataset.sector);
@@ -133,7 +133,7 @@ function renderHero(n, counts, today) {
   const touched = counts.filter((c) => c.n).length;
   const streets = new Set(state.bps.map((b) => b.rue)).size;
   const wastes = state.bps.reduce((sum, b) => sum + (b.wastes || []).length, 0);
-  setText(refs.facts, n ? `${touched} ${touched > 1 ? "secteurs" : "secteur"} sur 5 · ${plural(streets, "rue")} · ${plural(wastes, "déchet")}` : "Chaque dépôt relevé se posera sur la maquette d'Amiens.");
+  setText(refs.facts, n ? `${plural(streets, "rue")}, ${plural(wastes, "déchet")}, ${touched} ${touched > 1 ? "secteurs" : "secteur"} sur 5` : "Chaque dépôt relevé s'affichera dans son secteur.");
 
   // Saisie commencée : le bouton principal la reprend là où elle en était.
   const c = state.current || {};
@@ -144,17 +144,15 @@ function renderHero(n, counts, today) {
   setText(refs.newLabel, editing ? `Reprendre le bon n°${state.editing + 1}` : draft ? "Reprendre la saisie" : "Relever un dépôt");
   refs.locate.hidden = !state.gps || draft;
 
-  // Redessinée seulement à l'écran : un dépôt relevé dans Terrain tombe sur la
-  // maquette au retour à l'Accueil, sous les yeux de l'agent.
+  // Redessinée seulement à l'écran : un dépôt relevé dans Terrain apparaît sur
+  // la carte au retour à l'Accueil, sous les yeux de l'agent.
   if (state.view !== "accueil") return;
   const sig = JSON.stringify(state.bps.map((b) => [b.id, b.rue, b.secteur]));
   if (sig === mapSig) return;
   mapSig = sig;
   const fresh = new Set(seen ? state.bps.map((b) => b.id).filter((id) => !seen.has(id)) : []);
   seen = new Set(state.bps.map((b) => b.id));
-  sectorMapSvg(counts, state.bps, fresh).then((svg) => {
-    if (sig === mapSig) refs.map.innerHTML = svg;
-  });
+  refs.map.innerHTML = sectorMapSvg(counts, state.bps, fresh);
 }
 
 /** Bons d'un jour antérieur encore enregistrés : la tournée d'avant n'est pas clôturée. */
@@ -180,7 +178,7 @@ function rowHtml(bp, i) {
   return `<li class="recentRow${state.editing === i ? " is-editing" : ""}" style="${secStyle(bp.secteur)}">
     <button type="button" class="recentRow__main" data-act="reveal" data-i="${i}">
       <span class="bpNum"><span class="visually-hidden">Bon n°</span>${i + 1}</span>
-      <span class="recentRow__body"><b>${address}</b><span>${esc(wastes)}</span><small>${esc(sectorName(bp.secteur))} · ${esc(when)}</small></span>
+      <span class="recentRow__body"><b>${address}</b><span>${esc(wastes)}</span><small>${esc(sectorName(bp.secteur))}, ${esc(when)}</small></span>
     </button>
     <button type="button" class="iconBtn recentRow__edit" data-act="edit" data-i="${i}" aria-label="Modifier le bon n°${i + 1}, ${address}">${icon("pencil")}</button>
   </li>`;

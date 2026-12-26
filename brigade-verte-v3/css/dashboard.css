@@ -1,75 +1,66 @@
-/* css/dashboard.css — Accueil. La maquette d'Amiens sur sa table (date, compte
-   du jour, secteurs, action principale), puis ce qui vient d'être fait
-   et ce qu'il reste à faire. Tout est rangé sous .view--accueil. */
+/* css/dashboard.css — Accueil. La carte des cinq secteurs, l'action
+   principale, puis ce qui vient d'être fait et ce qu'il reste à faire.
+   Tout est rangé sous .view--accueil. */
 
-/* ─── La table : le compte à gauche, la maquette et ses lignes d'écho ─── */
+/* ─── La carte : le titre se loge dans l'angle libre, en haut à gauche ─── */
 .hero {
-  --l: min(100vw, calc((100dvh - 396px) * 1.242)); /* largeur de la maquette (328 × 264) */
-  position: relative;
-  isolation: isolate;
+  --l: min(100vw - 16px, (100dvh - 268px) * 0.8016, 460px); /* dessin de 1148 × 1432 */
   display: grid;
-  grid-template-areas: "text" "map" "cta";
+  grid-template-columns: minmax(0, 1fr);
   margin: calc(var(--s5) * -1) calc(var(--s4) * -1) 0; /* bord à bord sur téléphone */
-  background: var(--pierre);
-  overflow: hidden;
+  padding-bottom: var(--s4);
+  background: var(--eau);
+}
+.hero__text,
+.hero__map {
+  grid-area: 1 / 1;
 }
 .hero__text {
-  grid-area: text;
   z-index: 1;
-  min-width: 0;
-  padding: var(--s4) var(--s4) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2px var(--s4) var(--s3);
+  pointer-events: none; /* les secteurs restent touchables dessous */
 }
 .hero__date {
-  font-size: var(--fs-14);
-  font-weight: var(--fw-sb);
-  color: var(--text-2);
+  display: none; /* déjà dans l'en-tête */
 }
 .hero__title {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 2px;
-  font-size: 1.625rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  display: grid;
+  max-width: 5em;
+  font-size: min(2.125rem, 8.8vw);
+  font-weight: 800;
+  font-stretch: 84%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.hero__title:has(b:not([hidden])) {
+  display: block;
+}
+/* Rien encore : trois mots de plus, donc un titre plus petit, hors des parcelles */
+.hero__title:has(b[hidden]) {
+  font-size: min(1.875rem, 7.8vw);
 }
 .hero__title b {
-  font-size: 4rem;
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  font-weight: inherit;
 }
 .hero__title b[hidden] {
   display: none;
 }
 .hero__facts {
-  margin-top: 4px;
-  font-size: 0.9375rem;
+  max-width: min(8.5rem, 33vw);
+  font-size: min(0.9375rem, 4vw);
+  font-weight: 500;
+  line-height: 1.35;
   color: var(--text-2);
-  text-wrap: pretty;
 }
 .hero__map {
-  grid-area: map;
-  position: relative;
-  z-index: 0;
   justify-self: center;
   width: var(--l);
-  aspect-ratio: 328 / 264; /* place réservée : rien ne saute au chargement */
-}
-/* Lignes d'écho : calées sur la maquette (dessin de 580 × 488, origine à 130) */
-.hero__map::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -38.42%;
-  top: -43.94%;
-  width: 176.83%;
-  height: 184.85%;
-  background: url("../assets/dessins/echo.svg") 0 0 / 100% 100% no-repeat;
-  opacity: 0.3;
-  pointer-events: none;
+  aspect-ratio: 1148 / 1432; /* place réservée : rien ne saute au chargement */
+  margin-top: 22px;
 }
 .hero__map svg {
   display: block;
@@ -77,165 +68,91 @@
   height: 100%;
   overflow: visible;
 }
-
-/* La maquette : plâtre blanc, rues gravées, socle d'ardoise */
-:root {
-  --mq-blanc: #fbfcfa;
-  --mq-centre: #a996ee;
-  --mq-ouest: #79b2ea;
-  --mq-nord: #74c799;
-  --mq-est: #ee907f;
-  --mq-sud: #e6bc6c;
+.sec__land {
+  fill: var(--sec);
 }
-.mqGravure use {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 0.5;
-  stroke-opacity: 0.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.mqGravure use + use {
-  stroke-width: 1.2;
-  stroke-opacity: 0.95;
-}
-.mqGravure #mqBlanc use {
-  stroke: #8b9b9c;
-}
-.mqGravure #mqBlanc use + use {
-  stroke: #6f8083;
-}
-.mq-shadow {
-  fill: #a3b1b0;
-  transform: translate(5px, 7px);
-}
-.mq-soil0 { fill: #7b8b8e; }
-.mq-soil0.mq-dark { fill: #617277; }
-.mq-soil1 { fill: #4c5c61; }
-.mq-soil1.mq-dark { fill: #38464b; }
-.sec {
-  --top: url("#mqBlanc") #fbfcfa;
-  --left: #dbe2df;
-  --right: #b7c3c1;
-}
-.sec[data-sector="CENTRE"].is-on { --top: url("#mqCentre") #a996ee; --left: #7d62d6; --right: #5c44ad; }
-.sec[data-sector="OUEST"].is-on { --top: url("#mqOuest") #79b2ea; --left: #3d7ec2; --right: #265e98; }
-.sec[data-sector="NORD"].is-on { --top: url("#mqNord") #74c799; --left: #3a9560; --right: #266f45; }
-.sec[data-sector="EST"].is-on { --top: url("#mqEst") #ee907f; --left: #c9523f; --right: #9c3727; }
-.sec[data-sector="SUD"].is-on { --top: url("#mqSud") #e6bc6c; --left: #bd8325; --right: #8d5d12; }
-.mq-top {
-  fill: var(--top);
-  stroke: rgba(255, 255, 255, 0.9);
-  stroke-width: 1;
-  stroke-linejoin: round;
-}
-.mq-left { fill: var(--left); stroke: var(--left); }
-.mq-right { fill: var(--right); stroke: var(--right); }
-.mq-left,
-.mq-right {
-  stroke-width: 0.6; /* referme les joints entre facettes */
-}
-.sec text,
-.sign text {
+.sec text {
   text-anchor: middle;
   font-family: var(--font-ui);
-  font-weight: var(--fw-b);
-  fill: var(--text);
+  fill: var(--sec-on);
   pointer-events: none;
 }
-.sec .sec__name {
-  font-size: 12.5px;
-  font-weight: var(--fw-sb);
-  fill: var(--text);
-  stroke: #fbfcfa;
-  stroke-width: 4;
-  paint-order: stroke;
-  stroke-linejoin: round;
+.sec__name {
+  font-size: 58px;
+  font-weight: 700;
 }
-.sec.is-on,
-.sign {
+.sec__n {
+  font-size: 124px;
+  font-weight: 800;
+  font-stretch: 88%;
+  letter-spacing: -0.03em;
+}
+.sec.is-small .sec__name {
+  font-size: 50px;
+}
+.sec.is-small .sec__n {
+  font-size: 72px;
+}
+.sec .dot {
+  fill: var(--sec-on);
+}
+.sec.is-on {
   cursor: pointer;
   outline: none;
 }
-.sec.is-on:focus-visible .mq-top {
-  stroke: var(--focus-c);
-  stroke-width: 4;
+.sec.is-on .sec__land {
+  transition: filter var(--t-fast);
+}
+.sec.is-on:active .sec__land {
+  filter: brightness(0.86);
+}
+.sec.is-on:focus-visible .sec__land {
+  stroke: var(--text);
+  stroke-width: 14;
 }
 @media (hover: hover) {
-  .sec.is-on:hover .mq-top {
-    filter: brightness(1.06);
+  .sec.is-on:hover .sec__land {
+    filter: brightness(0.92);
   }
 }
-/* Un cube = un dépôt */
-.cube { pointer-events: none; }
-.cube__top { fill: #ffc04a; }
-.cube__front { fill: #ec9a12; }
-.cube__side { fill: #b06c04; }
-.cube path {
-  stroke: var(--text);
-  stroke-width: 0.8;
-  stroke-linejoin: round;
+/* Un nouveau dépôt se marque sur son secteur */
+.dot.is-new {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotIn 520ms 160ms var(--ease-out) both;
 }
-.sign path {
-  stroke: var(--text);
-  stroke-width: 2;
-}
-.sign circle {
-  fill: var(--text);
-}
-.sign text { font-size: 15px; fill: #fff; }
-
-/* Un nouveau dépôt tombe sur la maquette, son secteur encaisse le choc */
-@keyframes cubeDrop {
-  0% { transform: translateY(-120px); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.6); }
-  25% { opacity: 1; }
-  60% { transform: none; }
-  68% { transform: scale(1.16, 0.8); }
-  84% { transform: scale(0.96, 1.05); }
-  100% { transform: none; }
-}
-@keyframes sectorHit {
-  0%, 58% { transform: none; }
-  70% { transform: translateY(3px); }
-  86% { transform: translateY(-1px); }
-  100% { transform: none; }
-}
-.cube.is-new {
-  animation: cubeDrop 760ms 180ms both;
-}
-.sec.is-hit {
-  animation: sectorHit 760ms 180ms;
+@keyframes dotIn {
+  from {
+    transform: scale(5);
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cube.is-new,
-  .sec.is-hit {
+  .dot.is-new {
     animation: none;
   }
 }
 
-/* L'action : un panneau directionnel, et son raccourci GPS */
+/* L'action, et son raccourci GPS */
 .hero__cta {
-  grid-area: cta;
-  z-index: 1;
   display: flex;
   gap: var(--s2);
-  padding: var(--s2) var(--s4) var(--s4);
+  padding: var(--s2) var(--s4) 0;
 }
 .heroBtn {
   min-height: 64px;
-  padding: 0 var(--s4);
-  border: 0;
-  font-size: 1.25rem;
+  padding: 0 var(--s5);
+  font-size: 1.1875rem;
   font-weight: 700;
 }
 .heroBtn:first-child {
   flex: 1;
-  justify-content: flex-start;
+  background: var(--green-700);
   color: #fff;
 }
 .heroBtn .icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   stroke-width: 2.6;
 }
 .heroBtn--alt {
@@ -244,25 +161,18 @@
   color: var(--text);
 }
 @media (hover: hover) {
+  .heroBtn:first-child:hover {
+    background: var(--green-800);
+  }
   .heroBtn--alt:hover {
     background: var(--green-50);
   }
 }
 @media (max-width: 359px) {
-  .hero__title b {
-    font-size: 3rem;
-  }
   .hero__cta .heroBtn {
     gap: 6px;
-    padding-left: 10px;
+    padding-inline: var(--s3);
     font-size: 1.0625rem;
-    white-space: nowrap;
-  }
-  .hero__cta .heroBtn--alt {
-    padding-right: 10px;
-  }
-  .homeGrid .goRow__text b {
-    font-size: var(--fs-16);
   }
 }
 
@@ -334,7 +244,6 @@
 .recentRow__body small {
   font-size: var(--fs-14);
   color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 .recentRow__edit {
   flex: 0 0 auto;
@@ -458,99 +367,84 @@
   color: var(--warn-ink);
 }
 
-/* ─── Tablette et plus : le compte à gauche, la maquette à droite ─── */
+/* ─── Tablette et plus : le titre et l'action à gauche, la carte à droite ─── */
 @media (min-width: 768px), (orientation: landscape) and (max-height: 500px) {
   .hero {
-    --l: 400px;
-    grid-template-columns: minmax(300px, 1fr) var(--l);
-    grid-template-rows: 1fr auto;
-    grid-template-areas: "text map" "cta map";
+    --l: min(400px, 46vw);
+    grid-template: 1fr auto / minmax(0, 1fr) auto;
+    column-gap: var(--s6);
+    margin: calc(var(--s6) * -1) calc(var(--s6) * -1) 0;
+    padding: var(--s4) var(--s6) var(--s6);
+  }
+  .hero__text {
+    grid-area: 1 / 1;
+    justify-content: flex-start;
+    gap: var(--s4);
+    padding: var(--s5) 0 0;
+  }
+  .hero__map {
+    grid-area: 1 / 2 / span 2;
     margin: 0;
-    padding: var(--s6);
   }
-  .hero__text,
-  .hero__cta {
-    padding: 0;
-  }
-  .hero__cta {
-    padding-top: var(--s5);
-  }
-  .hero__title {
-    display: block;
-    margin-top: var(--s2);
-    font-size: 2rem;
-  }
-  .hero__title b {
-    display: block;
-    font-size: 7rem;
-    line-height: 0.88;
-    letter-spacing: -0.045em;
-  }
-  .hero__title b[hidden] {
-    display: none;
+  .hero__title,
+  .hero__title:has(b[hidden]) {
+    max-width: 5.2em;
+    font-size: 4rem;
+    line-height: 0.94;
   }
   .hero__facts {
-    margin-top: var(--s2);
-    font-size: var(--fs-16);
+    max-width: 20ch;
+    text-wrap: balance;
+    font-size: 1.125rem;
   }
-  .hero__map {
-    align-self: center;
-    margin: 0;
-  }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hero {
-    --l: 318px;
-    grid-template-columns: 312px minmax(0, 1fr);
-  }
-  .hero__map {
-    grid-column: 1 / -1; /* la maquette passe sous le texte, côté vide */
-    justify-self: end;
+  .hero__cta {
+    max-width: 420px;
+    padding: 0;
   }
   .heroBtn {
-    font-size: var(--fs-18);
+    padding-inline: var(--s4);
+    font-size: 1.0625rem;
     white-space: nowrap;
   }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
   .hero {
-    --l: calc((100dvh - 108px) * 1.242);
-    grid-template-columns: minmax(0, 1fr) var(--l);
-    padding: var(--s4);
+    --l: min(calc((100dvh - 90px) * 0.8016), 40vw);
   }
-  .hero__title {
-    display: flex;
-    font-size: 1.375rem;
+  .hero__text {
+    padding-top: 0;
+    gap: var(--s2);
   }
-  .hero__title b {
-    font-size: 3.5rem;
+  .hero__title,
+  .hero__title:has(b[hidden]) {
+    font-size: 2.25rem;
   }
   .heroBtn {
-    min-height: 56px;
-    font-size: var(--fs-16);
+    min-height: 52px;
     padding-inline: var(--s3);
+    font-size: var(--fs-16);
     white-space: nowrap;
   }
 }
 @media (min-width: 1024px) {
   .hero {
-    --l: clamp(420px, 40vw, 560px);
-    padding: var(--s7) var(--s8);
+    --l: min(calc((100dvh - 150px) * 0.8016), 42vw, 620px);
+    margin: calc(var(--s7) * -1) calc(var(--s7) * -1) 0;
+    padding: 0 var(--s7) var(--s7);
   }
-  .hero__title {
-    font-size: 2.5rem;
+  .hero__title,
+  .hero__title:has(b[hidden]) {
+    font-size: clamp(3.5rem, 5.6vw, 6.5rem);
   }
-  .hero__title b {
-    font-size: 10rem;
-  }
-  .hero__cta {
-    max-width: 460px;
+  .heroBtn {
+    font-size: 1.1875rem;
   }
   .homeGrid {
     grid-template-columns: minmax(0, 1fr) 340px;
     grid-template-rows: auto auto 1fr;
-    gap: var(--s3) var(--s6);
+    gap: var(--s3) var(--s8);
     align-items: start;
+    margin-top: var(--s7);
   }
   .notice {
     grid-column: 1 / -1;
@@ -562,7 +456,6 @@
   }
   .goRow--main {
     grid-area: 2 / 2;
-    margin-top: 48px; /* aligné sous le titre « Derniers dépôts » */
   }
   .homeSide {
     grid-area: 3 / 2;

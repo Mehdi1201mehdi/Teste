@@ -69,7 +69,6 @@
 }
 .rpTabs .navCount {
   color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 .rpMain,
 .rpSide {
@@ -363,7 +362,6 @@
 }
 .segBtn__n {
   margin-left: 5px;
-  font-variant-numeric: tabular-nums;
   color: var(--sec, var(--text));
 }
 .segBtn[aria-pressed="true"] {
@@ -474,7 +472,6 @@
   margin-top: 2px;
   font-size: var(--fs-14);
   color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 .ticket > .iconBtn {
   color: var(--green-700);

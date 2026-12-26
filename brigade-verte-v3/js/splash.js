@@ -1,7 +1,8 @@
 // Séquence de démarrage — pilotage.
 //
-// · La barre suit le VRAI chargement : app.js déclare chaque étape terminée
-//   (polices, rues, déchets, carte, interface) via splash.step().
+// · La carte suit le VRAI chargement : app.js déclare chaque étape terminée
+//   (polices, rues, déchets, carte, interface) via splash.step(), et les cinq
+//   secteurs prennent leur couleur l'un après l'autre (css/splash.css).
 // · Une seule ligne d'état, toujours vraie (voies chargées, hors connexion).
 // · Durée : ≈ 1,4 s au premier lancement du jour, ≈ 0,2 s ensuite — un agent
 //   ouvre l'appli des dizaines de fois par jour.
@@ -10,6 +11,9 @@
 //   affiché ; pour le logo officiel, déposez le fichier fourni par la
 //   collectivité dans assets/logo/ et renseignez OFFICIAL_LOGO ci-dessous
 //   (ajoutez-le aussi à SHELL_ASSETS dans service-worker.js).
+
+import { PARCELLES, TAILLE } from "./parcelles.js";
+import { COLOR } from "./sectors.js";
 
 const OFFICIAL_LOGO = null; // ex. "assets/logo/police-municipale-amiens.svg"
 
@@ -83,8 +87,10 @@ function createSplash() {
   // Progression réelle
   let progress = 0.04;
   const doneSteps = new Set();
-  const bar = $("splashBar");
-  const render = () => bar.style.setProperty("--p", progress.toFixed(3));
+  $("splashMap").innerHTML = `<svg viewBox="0 0 ${TAILLE.join(" ")}">${["NORD", "OUEST", "CENTRE", "EST", "SUD"]
+    .map((s, i) => `<path style="--i:${i}" fill="${COLOR[s]}" d="M${PARCELLES[s].pts.map((p) => p.join(" ")).join("L")}Z"/>`)
+    .join("")}</svg>`;
+  const render = () => root.style.setProperty("--p", progress.toFixed(3));
   render();
 
   let coreReady = false;

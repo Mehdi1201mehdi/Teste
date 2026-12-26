@@ -123,6 +123,28 @@ export function initToast() {
   const resume = () => {
     if (el.classList.contains("show")) armToast(Math.max(1200, toastRemaining));
   };
+  // Écarter du doigt, vers le bas (geste de Sonner, emilkowalski, licence MIT).
+  let y0 = null;
+  let t0 = 0;
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || e.target.closest("button")) return;
+    [y0, t0] = [e.clientY, e.timeStamp];
+    el.setPointerCapture(e.pointerId);
+    el.classList.add("is-held");
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (y0 !== null) el.style.setProperty("--pull", `${Math.max(0, e.clientY - y0)}px`);
+  });
+  const drop = (e) => {
+    if (y0 === null) return;
+    const d = e.clientY - y0;
+    y0 = null;
+    el.classList.remove("is-held");
+    el.style.removeProperty("--pull");
+    if (e.type === "pointerup" && (d > 36 || (d > 10 && d / (e.timeStamp - t0) > 0.4))) hideToast();
+  };
+  el.addEventListener("pointerup", drop);
+  el.addEventListener("pointercancel", drop);
   el.addEventListener("pointerenter", pause);
   el.addEventListener("pointerleave", resume);
   el.addEventListener("focusin", pause);

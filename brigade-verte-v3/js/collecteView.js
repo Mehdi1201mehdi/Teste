@@ -9,7 +9,7 @@ import { $, esc, highlight } from "./utils.js";
 import { fuzzySearch } from "./search.js";
 import { showSuggestions, hideSuggestions, bindComboKeys } from "./components.js";
 import { getStreets } from "./streets.js";
-import { secStyle } from "./sectors.js";
+import { nomSecteur, secStyle } from "./sectors.js";
 import { go, onRoute } from "./router.js";
 import * as map from "./map.js";
 import {
@@ -107,7 +107,7 @@ function suggest(q) {
   if (q.trim().length >= 2) setHelp("");
   if (q.trim().length < 2) return hideSuggestions(box, input);
   const rues = fuzzySearch(getStreets(), q, (r) => r.rue, 8).map((r) => ({
-    html: `<span class="sugName">${highlight(r.rue, q)}</span><span class="sectorChip" style="${secStyle(r.secteur)}">${esc(r.secteur || "?")}</span>`,
+    html: `<span class="sugName">${highlight(r.rue, q)}</span><span class="sectorChip" style="${secStyle(r.secteur)}">${esc(nomSecteur(r.secteur) || "?")}</span>`,
     onClick: () => chooseStreet(r),
   }));
   const entries = [...rues];
@@ -259,7 +259,7 @@ function cardFoot(rue, num) {
 }
 
 const streetTag = (rue) =>
-  rue.secteur ? `<span class="sectorChip" style="${secStyle(rue.secteur)}">${esc(rue.secteur)}</span>` : "";
+  rue.secteur ? `<span class="sectorChip" style="${secStyle(rue.secteur)}">${esc(nomSecteur(rue.secteur))}</span>` : "";
 
 function renderStreet(res, rue, numRaw) {
   const box = $("colResult");

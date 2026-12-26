@@ -94,7 +94,7 @@ export function scrollBehavior() {
 
 /**
  * Date et heure d'un bon, à partir de son horodatage réel (createdAt).
- * « 14:32 » le jour même, « Hier · 09:05 », « 12/11 · 16:40 ».
+ * « 14:32 » le jour même, « Hier à 09:05 », « 12/11 à 16:40 ».
  * Renvoie "" pour un bon sans horodatage (anciens bons) : rien n'est inventé.
  */
 export function bpWhen(bp, now = new Date()) {
@@ -106,5 +106,5 @@ export function bpWhen(bp, now = new Date()) {
   const diff = Math.round((day(now) - day(d)) / 86400000);
   if (diff === 0) return hm; // relevé du jour : l'heure suffit
   const label = diff === 1 ? "Hier" : `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
-  return `${label} · ${hm}`;
+  return `${label} à ${hm}`;
 }

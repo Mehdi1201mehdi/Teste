@@ -5,20 +5,23 @@ import { geocodeAddress } from "./api.js";
 
 export const SECTEURS = ["CENTRE", "OUEST", "NORD", "EST", "SUD"];
 
-// Teintes minérales (identiques à tokens.css) : pastilles sur papier.
+// Une couleur pleine par secteur (identiques à tokens.css).
 export const COLOR = {
-  CENTRE: "#6b4fc8",
-  OUEST: "#2563a8",
-  NORD: "#2e7d4f",
-  EST: "#b8412f",
-  SUD: "#9a6210",
+  CENTRE: "#7443c4",
+  OUEST: "#1f5fd0",
+  NORD: "#1b8453",
+  EST: "#cf3a28",
+  SUD: "#f4b324",
 };
 export const COLOR_NONE = "#6b7280";
 
-/** Variable CSS `--sec` prête à poser dans un attribut style. */
+/** Couleur, encre lisible dessus et silhouette du secteur, à poser dans un attribut style. */
 export function secStyle(s) {
-  return `--sec:${COLOR[s] || COLOR_NONE}`;
+  return COLOR[s] ? `--sec:${COLOR[s]};--sec-on:${s === "SUD" ? "#0b2a23" : "#fff"};--forme:var(--forme-${s.toLowerCase()})` : `--sec:${COLOR_NONE};--sec-on:#fff`;
 }
+
+/** « OUEST » → « Ouest ». */
+export const nomSecteur = (s) => (s ? s.charAt(0) + s.slice(1).toLowerCase() : "");
 
 export const TITRE = {
   CENTRE: "Secteur Centre",

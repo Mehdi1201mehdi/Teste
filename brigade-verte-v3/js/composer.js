@@ -8,7 +8,7 @@
 
 import { $, esc, scrollBehavior } from "./utils.js";
 import { state, save, emptyCurrent, newBpId } from "./storage.js";
-import { SECTEURS, TITRE, secStyle, resolveSector } from "./sectors.js";
+import { SECTEURS, TITRE, nomSecteur, secStyle, resolveSector } from "./sectors.js";
 import { buildBp, adresseText, mailLine, splitPrecisions, addressOk, wastesOk, findDuplicate } from "./bp.js";
 import { showStreetSuggest, streetEntry, getStreets } from "./streets.js";
 import { showWasteSuggest, resolveTypedWaste, frequent, categories, categoryItems, shortCat, pickButtons, familyIcon, familyGroups } from "./waste.js";
@@ -135,6 +135,7 @@ function renderPlace() {
   $("placeQuartier").textContent = quartier || "";
   renderPlaceCollecte();
   const tag = $("sectorTag");
+  card.setAttribute("style", secStyle(c.secteur)); // la plaque prend la couleur du secteur
   tag.setAttribute("style", secStyle(c.secteur));
   $("sectorTagText").innerHTML = c.secteur
     ? `${esc(TITRE[c.secteur])}${c.secteurAuto ? "" : ' <span class="auto">choisi à la main</span>'}`
@@ -896,7 +897,7 @@ export function initComposer(opts = {}) {
 
   // Secteur
   $("sectorPicker").innerHTML = SECTEURS.map(
-    (s) => `<button type="button" class="sectorOpt" role="radio" data-s="${s}" style="${secStyle(s)}" aria-checked="false">${s}</button>`,
+    (s) => `<button type="button" class="sectorOpt" role="radio" data-s="${s}" style="${secStyle(s)}" aria-checked="false">${nomSecteur(s)}</button>`,
   ).join("");
   $("sectorPicker").querySelectorAll(".sectorOpt").forEach((b) => {
     b.onclick = () => setSector(b.dataset.s, false);

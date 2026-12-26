@@ -137,7 +137,7 @@ export function ticketHtml(bp, o) {
   const wastes = (bp.wastes || []).map(dechet).join(", ");
   const precs = (bp.precisions || []).join(", ").replace(/ de$/, ""); // « À l'angle de » → « À l'angle »
   const updated = fullStamp(bp.updatedAt);
-  const sub = [o.quartier, bpWhen(bp) || "Heure non enregistrée"].filter(Boolean).join(" · ");
+  const sub = [o.quartier, bpWhen(bp) || "Heure non enregistrée"].filter(Boolean).join(", ");
   const act = (action, ico, label, cls = "") =>
     `<button class="tAct${cls}" type="button" data-action="${action}" data-i="${o.index}">${icon(ico)}<span>${label}</span><span class="visually-hidden"> le bon n°${o.num}</span></button>`;
   return `<article class="ticket${o.editing ? " is-editing" : ""}${o.open ? " is-open" : ""}" id="${id}" tabindex="-1" data-i="${o.index}" data-id="${esc(bp.id || "")}" aria-labelledby="${id}-title" style="${secStyle(bp.secteur)}">

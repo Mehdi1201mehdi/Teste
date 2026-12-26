@@ -4,7 +4,7 @@
 import { $, esc, highlight } from "./utils.js";
 import { fuzzySearch } from "./search.js";
 import { showSuggestions, hideSuggestions } from "./components.js";
-import { secStyle } from "./sectors.js";
+import { nomSecteur, secStyle } from "./sectors.js";
 
 let RUES = [];
 let loadFailed = false;
@@ -30,7 +30,7 @@ export function streetEntry(rue, query, onChoose, meta) {
   return {
     html: `<span class="sugName">${highlight(rue.rue, query || "")}</span>${
       meta ? `<span class="sugMeta">${esc(meta)}</span>` : ""
-    }<span class="sectorChip" style="${secStyle(rue.secteur)}">${esc(rue.secteur || "?")}</span>`,
+    }<span class="sectorChip" style="${secStyle(rue.secteur)}">${esc(nomSecteur(rue.secteur) || "?")}</span>`,
     onClick: () => onChoose(rue),
   };
 }

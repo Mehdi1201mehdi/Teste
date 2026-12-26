@@ -60,9 +60,9 @@ run("Parcours d'une tournée", async ({ t, site, browser }) => {
   t.ok((await p.textContent("[data-r=count]")) === "2", "accueil : compte du jour");
   t.ok((await p.locator("#homeMap .is-on").count()) >= 1, "secteur allumé");
   t.ok((await p.locator("#homeRecent li").count()) === 2, "derniers dépôts");
-  t.ok((await p.locator("#homeMap .cube").count()) === 2, "maquette : un cube par dépôt");
-  t.ok((await p.locator("#homeMap .cube.is-new").count()) >= 1, "maquette : les nouveaux dépôts viennent de tomber");
-  await p.tap("#homeMap .sign circle");
+  t.ok((await p.locator("#homeMap .dot").count()) === 2, "carte : un repère par dépôt");
+  t.ok((await p.locator("#homeMap .dot.is-new").count()) >= 1, "carte : les nouveaux dépôts se marquent");
+  await p.tap("#homeMap .sec.is-on .sec__land");
   t.ok((await vis("#bpList .ticket")) && (await p.getAttribute(".rpTabs [data-rp-tab=bons]", "aria-pressed")) === "true", "toucher un secteur ouvre ses bons");
 
   // Bons : détails, dupliquer, supprimer, annuler, modifier

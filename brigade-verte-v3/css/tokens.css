@@ -1,69 +1,78 @@
 /* ==========================================================================
-   Brigade Verte — jetons de l'identité « Relevé urbain »
+   Brigade Verte — jetons de l'identité « Les parcelles »
    --------------------------------------------------------------------------
-   La ville comme on la relève : plan, pierre, ardoise, signalétique.
-     pierre (gris clair)  → les fonds              ardoise   → ce qui est secondaire
-     anthracite           → le texte, la structure  vert     → l'action, l'identité
-     vert signal          → là où je suis           ambre    → un dépôt, une alerte
-   Angles vifs, aucune ombre molle : la hiérarchie vient des filets, des
-   tailles et des blancs. Signature : la règle graduée des plans (identite.css).
-   Les anciens noms (--paper, --ink, --brand…) restent des alias, plus bas.
+   Amiens est la ville des hortillonnages : des parcelles séparées par l'eau.
+     eau (bleu-vert pâle)   → le cadre de l'application, la carte
+     blanc                  → là où l'on lit et où l'on saisit
+     vert profond           → l'action, ce qui est choisi
+     cinq couleurs pleines  → les cinq secteurs, et rien d'autre
+   Ni ombre, ni filet décoratif : les blocs sont séparés par du vide, comme
+   les parcelles par les canaux.
    ========================================================================== */
 
 @font-face {
-  font-family: "National Park";
-  src: url("../assets/fonts/NationalPark-var.woff2") format("woff2-variations"),
-    url("../assets/fonts/NationalPark-var.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Mona Sans";
+  src: url("../assets/fonts/MonaSans-var.woff2") format("woff2-variations"),
+    url("../assets/fonts/MonaSans-var.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-style: normal;
   font-display: swap;
 }
 :root {
   /* — Couleurs — */
-  --green-900: #123833;   /* barre latérale, en-tête mobile */
-  --green-800: #075f3d;   /* survol du bouton primaire */
-  --green-700: #0a7a50;   /* PRINCIPAL : boutons, page active, liens */
-  --green-50: #e0ede6;    /* fond de la page active, teintes */
-  --ok: #0a7a50;
-  --ok-ink: #075f3d;
-  --ok-tint: #d9ecdf;     /* vert clair : validations */
-  --warn: #b45309;
-  --warn-ink: #7a3606;
-  --warn-tint: #fdf0d5;   /* orange : alertes */
+  --green-900: #0b3b30;
+  --green-800: #08402f;
+  --green-700: #0d5c45;
+  --green-50: #e3f0ec;
+  --ok: #0d5c45;
+  --ok-ink: #08402f;
+  --ok-tint: #dcefe6;
+  --warn: #a14a00;
+  --warn-ink: #6b3400;
+  --warn-tint: #fff0c9;
   --danger: #b3261e;
   --danger-ink: #8a1a14;
   --danger-tint: #fae3df; /* rouge : erreurs, suppressions */
   --surface: #ffffff;
-  --bg: #f0f2ef;
-  --bg-sunken: #dfe5e2;
-  --border: #cdd5d2;          /* séparateur décoratif */
-  --border-strong: #728187;   /* bord de champ, 3,1:1 */
-  --text: #1a2427;
-  --text-2: #3d4c51;
-  --muted: #546367;
-  --on-dark: #f3f6f3;
-  --on-dark-2: #b9ccc6;
-  --focus-c: #1a2427;
-  --signal-v: #35b880;        /* vert signalétique : repères, jamais du texte sur clair */
-  --ambre: #f2a51e;           /* un dépôt à traiter */
-  --pierre: #cfd8d5;          /* table de la maquette, bandeaux */
-  --ardoise: #5b6c72;
+  --eau: #cde5e6;          /* le cadre : en-tête, menu, carte */
+  --bg: #ffffff;
+  --bg-sunken: #eaf3f3;
+  --border: #d3e0e0;
+  --border-strong: #6a8286;
+  --text: #0b2a23;
+  --text-2: #35514c;
+  --muted: #4c6661;
+  --on-dark: #ffffff;
+  --on-dark-2: #c4ddd6;
+  --focus-c: #0b2a23;
+  --signal-v: #8fd3c1;
+  --ambre: #f4b324;
+  --pierre: #cde5e6;
+  --ardoise: #4c6661;
   --edge-light: transparent;
-  --plate: #123833;           /* bleu émaillé des plaques de rue */
-  --nav-active: #4fcf97;      /* filet de la page active (barre latérale), action du toast */
+  --plate: #0d5c45;
+  --nav-active: #9be0cb;
 
   /* Secteurs (≥ 4,8:1 sur blanc) */
-  --sec-centre: #6b4fc8;
-  --sec-ouest: #2563a8;
-  --sec-nord: #2e7d4f;
-  --sec-est: #b8412f;
-  --sec-sud: #9a6210;
-  --sec-none: #6b7280;
+  --sec-centre: #7443c4;
+  --sec-ouest: #1f5fd0;
+  --sec-nord: #1b8453;
+  --sec-est: #cf3a28;
+  --sec-sud: #f4b324;
+  --sec-none: #5f7378;
+  /* silhouettes */
+  --forme-centre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 23L2 26L8 32L42 48L55 47L62 37L50 16L38 21L22 19z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-ouest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M2 38L10 50L23 55L32 62L44 54L39 47L40 43L52 40L62 40L55 23L57 19L56 15L29 2L20 9L18 17L15 19L12 26L6 30z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-nord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 20L3 23L18 30L22 34L22 41L26 51L29 54L34 54L40 62L45 60L51 50L57 45L59 38L58 33L61 27L54 18L51 18L45 21L37 22L34 20L28 11L25 8L21 8L16 2L8 8L6 16z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-est: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 19L9 30L16 33L20 38L32 62L36 62L55 53L53 43L54 29L47 16L42 10L19 2L14 14z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-sud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 15L3 23L6 28L19 29L20 38L34 41L35 45L46 49L47 57L50 61L53 62L56 60L61 49L61 42L54 26L51 22L45 19L41 9L20 2L15 4L8 8z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* fin silhouettes */
 
   /* — Typographie — */
-  --font-ui: "National Park", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-ui);
-  --font-mono: var(--font-ui); /* chiffres : font-variant-numeric: tabular-nums */
+  --font-mono: var(--font-ui);
   --fs-12: 0.75rem;
   --fs-14: 0.875rem;
   --fs-16: 1rem;
@@ -91,19 +100,19 @@
   --s9: 48px;
   --s10: 64px;
 
-  /* — Rayons — */
-  --r-xs: 0;
-  --r-sm: 0;
-  --r-md: 0;
-  --r-lg: 0;
-  --r-xl: 0;
-  --r-2xl: 0;
-  --r-pill: 0;
+  /* — Rayons : petits pour ce qui est petit — */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-2xl: 24px;
+  --r-pill: 999px;
 
   /* — Ombres (neutres, courtes) — */
   --sh-1: 0 0 0 1px var(--border);
-  --sh-2: 0 0 0 1px var(--text);
-  --sh-3: 0 0 0 1px var(--text), 0 10px 24px -12px rgba(18, 36, 39, 0.45);
+  --sh-2: 0 6px 20px -8px rgba(11, 42, 35, 0.3);
+  --sh-3: 0 14px 40px -12px rgba(11, 42, 35, 0.4);
   --sh-nav: none;
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-c);
 
@@ -128,10 +137,6 @@
      Sert aux barres collantes (#actionBar, .sendBar) et au toast. */
   --nav-offset: calc(var(--nav-h) + env(safe-area-inset-bottom));
 
-  /* — Signature : la règle graduée d'un plan, deux rangs décalés —
-     repeating-conic-gradient(…) 0 0 / 28px 100%, voir identite.css ; couleur : --regle-c */
-  --regle-c: var(--text);
-  --plan: url("../assets/dessins/plan.svg");
 
   /* — Niveaux — carte 0-510 · barres 10 · en-tête 30 · navigation 40 · messages 1000 · démarrage 2000 */
 

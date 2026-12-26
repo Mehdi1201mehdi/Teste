@@ -194,7 +194,6 @@
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: #fff;
 }
@@ -245,8 +244,6 @@
   background: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--line);
   box-shadow: var(--e2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   color: var(--ink);
   pointer-events: none;
 }
@@ -261,7 +258,6 @@
   font-size: 1.75rem;
   line-height: 0.9;
   color: var(--text);
-  font-variant-numeric: tabular-nums;
 }
 .hudCount span {
   font-family: var(--font-ui);

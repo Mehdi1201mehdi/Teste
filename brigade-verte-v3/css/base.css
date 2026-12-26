@@ -112,7 +112,6 @@ svg {
 .mono {
   font-family: var(--font-mono);
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
 
@@ -151,7 +150,6 @@ svg {
   color: var(--surface);
   font-weight: var(--fw-sb);
   text-decoration: none;
-  box-shadow: var(--sh-3);
 }
 .skip-link:focus {
   top: calc(var(--s3) + env(safe-area-inset-top));

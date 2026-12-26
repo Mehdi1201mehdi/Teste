@@ -1,66 +1,18 @@
-/* css/dashboard.css — Accueil. La carte des cinq secteurs, l'action
-   principale, puis ce qui vient d'être fait et ce qu'il reste à faire.
+/* css/dashboard.css — Accueil. La carte de la ville, et le panneau blanc qui
+   glisse par-dessus : où en est la tournée, l'action, puis la suite.
    Tout est rangé sous .view--accueil. */
 
-/* ─── La carte : le titre se loge dans l'angle libre, en haut à gauche ─── */
-.hero {
-  --l: min(100vw - 16px, (100dvh - 268px) * 0.8016, 460px); /* dessin de 1148 × 1432 */
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: calc(var(--s5) * -1) calc(var(--s4) * -1) 0; /* bord à bord sur téléphone */
-  padding-bottom: var(--s4);
-  background: var(--eau);
+.view--accueil {
+  padding: 0;
+  max-width: none;
 }
-.hero__text,
+
+/* ─── La carte : elle reste en place, le panneau passe dessus ─── */
 .hero__map {
-  grid-area: 1 / 1;
-}
-.hero__text {
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 2px var(--s4) var(--s3);
-  pointer-events: none; /* les secteurs restent touchables dessous */
-}
-.hero__date {
-  display: none; /* déjà dans l'en-tête */
-}
-.hero__title {
-  display: grid;
-  max-width: 5em;
-  font-size: min(2.125rem, 8.8vw);
-  font-weight: 800;
-  font-stretch: 84%;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-}
-.hero__title:has(b:not([hidden])) {
-  display: block;
-}
-/* Rien encore : trois mots de plus, donc un titre plus petit, hors des parcelles */
-.hero__title:has(b[hidden]) {
-  font-size: min(1.875rem, 7.8vw);
-}
-.hero__title b {
-  font-weight: inherit;
-}
-.hero__title b[hidden] {
-  display: none;
-}
-.hero__facts {
-  max-width: min(8.5rem, 33vw);
-  font-size: min(0.9375rem, 4vw);
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--text-2);
-}
-.hero__map {
-  justify-self: center;
-  width: var(--l);
-  aspect-ratio: 1148 / 1432; /* place réservée : rien ne saute au chargement */
-  margin-top: 22px;
+  position: sticky;
+  top: var(--sticky-top);
+  height: max(230px, calc(100dvh - var(--sticky-top) - var(--nav-offset) - 14.9rem));
+  padding: 2px var(--s3) 32px;
 }
 .hero__map svg {
   display: block;
@@ -69,32 +21,38 @@
   overflow: visible;
 }
 .sec__land {
+  fill: color-mix(in srgb, var(--sec) 17%, #fff);
+}
+.sec.is-on .sec__land {
   fill: var(--sec);
 }
-.sec text {
-  text-anchor: middle;
-  font-family: var(--font-ui);
-  fill: var(--sec-on);
+.plan {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.secTop {
   pointer-events: none;
 }
 .sec__name {
-  font-size: 58px;
-  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--font-ui);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--sec) 17%, #fff);
+  stroke-width: 12px;
+  stroke-linejoin: round;
 }
-.sec__n {
-  font-size: 124px;
-  font-weight: 800;
-  font-stretch: 88%;
-  letter-spacing: -0.03em;
-}
-.sec.is-small .sec__name {
-  font-size: 50px;
-}
-.sec.is-small .sec__n {
-  font-size: 72px;
-}
-.sec .dot {
+.secTop.is-on .sec__name {
   fill: var(--sec-on);
+  stroke: var(--sec);
+}
+.dot {
+  fill: var(--text);
+  stroke: #fff;
+  stroke-width: 6px;
 }
 .sec.is-on {
   cursor: pointer;
@@ -108,18 +66,41 @@
 }
 .sec.is-on:focus-visible .sec__land {
   stroke: var(--text);
-  stroke-width: 14;
+  stroke-width: 12;
 }
 @media (hover: hover) {
   .sec.is-on:hover .sec__land {
     filter: brightness(0.92);
   }
 }
-/* Un nouveau dépôt se marque sur son secteur */
+/* Écran très bas : la carte devient petite, les noms sont dans le panneau */
+@media (max-height: 640px) and (orientation: portrait) and (max-width: 767px) {
+  .hero__map .sec__name {
+    display: none;
+  }
+}
+
+/* À l'ouverture, les secteurs se posent l'un après l'autre */
+.is-first .sec {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: secIn 520ms calc(var(--i) * 45ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.is-first .secTop,
+.is-first .plan {
+  animation: viewFade 320ms 320ms var(--ease-out) backwards;
+}
+@keyframes secIn {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+/* Un nouveau dépôt se marque sur son secteur, son nombre remonte */
 .dot.is-new {
   transform-box: fill-box;
   transform-origin: center;
-  animation: dotIn 520ms 160ms var(--ease-out) both;
+  animation: dotIn 520ms 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes dotIn {
   from {
@@ -127,23 +108,109 @@
     opacity: 0;
   }
 }
+.is-popping {
+  animation: popIn 420ms 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes popIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .dot.is-new {
+  .dot.is-new,
+  .is-popping,
+  .is-first .sec,
+  .is-first .secTop,
+  .is-first .plan {
     animation: none;
   }
+}
+
+/* ─── Le panneau ─── */
+.homeSheet {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin-top: -28px;
+  padding: var(--s5) var(--s4) var(--s8);
+  border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+  background: var(--surface);
+  box-shadow: 0 -10px 40px -14px rgba(0, 0, 0, 0.24);
+}
+.hero__date {
+  display: none; /* déjà dans l'en-tête */
+}
+.hero__title {
+  font-size: min(1.875rem, 8vw);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.hero__title b {
+  font-weight: inherit;
+}
+.hero__title b[hidden] {
+  display: none;
+}
+.hero__facts {
+  margin-top: 2px;
+  color: var(--muted);
+}
+.secRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: var(--s3);
+}
+.secChip {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 58px;
+  border-radius: 14px;
+  background: var(--bg-sunken);
+  font-size: min(0.8125rem, 3.6vw);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.secChip b {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.secChip.is-on {
+  background: color-mix(in srgb, var(--sec) 18%, #fff);
+  color: var(--text);
+}
+.secChip.is-on:active {
+  background: color-mix(in srgb, var(--sec) 32%, #fff);
+}
+@media (hover: hover) {
+  .secChip.is-on:hover {
+    background: color-mix(in srgb, var(--sec) 26%, #fff);
+  }
+}
+.secChip:focus-visible {
+  box-shadow: var(--focus);
 }
 
 /* L'action, et son raccourci GPS */
 .hero__cta {
   display: flex;
   gap: var(--s2);
-  padding: var(--s2) var(--s4) 0;
+  margin-top: var(--s3);
 }
 .heroBtn {
-  min-height: 64px;
-  padding: 0 var(--s5);
-  font-size: 1.1875rem;
-  font-weight: 700;
+  min-height: 60px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-xl);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 .heroBtn:first-child {
   flex: 1;
@@ -153,11 +220,11 @@
 .heroBtn .icon {
   width: 22px;
   height: 22px;
-  stroke-width: 2.6;
 }
 .heroBtn--alt {
-  flex: 0 0 auto;
-  background: #fff;
+  flex: 0 0 64px;
+  padding: 0;
+  background: var(--bg-sunken);
   color: var(--text);
 }
 @media (hover: hover) {
@@ -165,14 +232,7 @@
     background: var(--green-800);
   }
   .heroBtn--alt:hover {
-    background: var(--green-50);
-  }
-}
-@media (max-width: 359px) {
-  .hero__cta .heroBtn {
-    gap: 6px;
-    padding-inline: var(--s3);
-    font-size: 1.0625rem;
+    background: #e6e7e9;
   }
 }
 
@@ -367,97 +427,58 @@
   color: var(--warn-ink);
 }
 
-/* ─── Tablette et plus : le titre et l'action à gauche, la carte à droite ─── */
+/* ─── Tablette et plus : la carte à gauche, le panneau à droite ─── */
 @media (min-width: 768px), (orientation: landscape) and (max-height: 500px) {
-  .hero {
-    --l: min(400px, 46vw);
-    grid-template: 1fr auto / minmax(0, 1fr) auto;
-    column-gap: var(--s6);
-    margin: calc(var(--s6) * -1) calc(var(--s6) * -1) 0;
-    padding: var(--s4) var(--s6) var(--s6);
-  }
-  .hero__text {
-    grid-area: 1 / 1;
-    justify-content: flex-start;
-    gap: var(--s4);
-    padding: var(--s5) 0 0;
-  }
-  .hero__map {
-    grid-area: 1 / 2 / span 2;
-    margin: 0;
-  }
-  .hero__title,
-  .hero__title:has(b[hidden]) {
-    max-width: 5.2em;
-    font-size: 4rem;
-    line-height: 0.94;
-  }
-  .hero__facts {
-    max-width: 20ch;
-    text-wrap: balance;
-    font-size: 1.125rem;
-  }
-  .hero__cta {
-    max-width: 420px;
+  .view--accueil {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 51%);
     padding: 0;
   }
-  .heroBtn {
-    padding-inline: var(--s4);
-    font-size: 1.0625rem;
-    white-space: nowrap;
+  .hero__map {
+    top: var(--stage-top);
+    height: calc(100dvh - var(--stage-top) - 10px);
+    padding: var(--s5);
+    background: var(--carte);
+  }
+  .homeSheet {
+    margin: 0;
+    padding: var(--s6);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .hero__title {
+    font-size: 2rem;
   }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
-  .hero {
-    --l: min(calc((100dvh - 90px) * 0.8016), 40vw);
+  .homeSheet {
+    padding: var(--s4);
   }
-  .hero__text {
-    padding-top: 0;
-    gap: var(--s2);
+  .hero__title {
+    font-size: 1.625rem;
   }
-  .hero__title,
-  .hero__title:has(b[hidden]) {
-    font-size: 2.25rem;
+  .secChip {
+    min-height: 50px;
   }
   .heroBtn {
     min-height: 52px;
-    padding-inline: var(--s3);
-    font-size: var(--fs-16);
-    white-space: nowrap;
   }
 }
 @media (min-width: 1024px) {
-  .hero {
-    --l: min(calc((100dvh - 150px) * 0.8016), 42vw, 620px);
-    margin: calc(var(--s7) * -1) calc(var(--s7) * -1) 0;
-    padding: 0 var(--s7) var(--s7);
+  .view--accueil {
+    grid-template-columns: minmax(0, 1fr) clamp(400px, 36vw, 500px);
   }
-  .hero__title,
-  .hero__title:has(b[hidden]) {
-    font-size: clamp(3.5rem, 5.6vw, 6.5rem);
+  .homeSheet {
+    padding: var(--s7);
   }
-  .heroBtn {
-    font-size: 1.1875rem;
+  .hero__title {
+    font-size: min(2.5rem, 3.4vw);
   }
-  .homeGrid {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    grid-template-rows: auto auto 1fr;
-    gap: var(--s3) var(--s8);
-    align-items: start;
-    margin-top: var(--s7);
+  .hero__facts {
+    font-size: 1.125rem;
   }
-  .notice {
-    grid-column: 1 / -1;
-    margin-bottom: var(--s4);
-  }
-  .recent,
-  .steps {
-    grid-area: 2 / 1 / span 2;
-  }
-  .goRow--main {
-    grid-area: 2 / 2;
-  }
-  .homeSide {
-    grid-area: 3 / 2;
+  .secRow,
+  .hero__cta {
+    margin-top: var(--s5);
   }
 }

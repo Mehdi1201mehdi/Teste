@@ -1,76 +1,72 @@
 /* ==========================================================================
-   Brigade Verte — jetons de l'identité « Les parcelles »
+   Brigade Verte — jetons de l'identité « La carte »
    --------------------------------------------------------------------------
-   Amiens est la ville des hortillonnages : des parcelles séparées par l'eau.
-     eau (bleu-vert pâle)   → le cadre de l'application, la carte
-     blanc                  → là où l'on lit et où l'on saisit
-     vert profond           → l'action, ce qui est choisi
-     cinq couleurs pleines  → les cinq secteurs, et rien d'autre
-   Ni ombre, ni filet décoratif : les blocs sont séparés par du vide, comme
-   les parcelles par les canaux.
+   La carte d'Amiens est l'écran ; un panneau blanc glisse par-dessus.
+     gris très clair        → le fond, derrière la carte et les panneaux
+     blanc                  → le panneau : là où l'on lit et où l'on saisit
+     vert                   → l'action, ce qui est choisi
+     cinq couleurs          → les cinq secteurs, et rien d'autre
    ========================================================================== */
 
 @font-face {
-  font-family: "Mona Sans";
-  src: url("../assets/fonts/MonaSans-var.woff2") format("woff2-variations"),
-    url("../assets/fonts/MonaSans-var.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-var.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 :root {
   /* — Couleurs — */
-  --green-900: #0b3b30;
-  --green-800: #08402f;
-  --green-700: #0d5c45;
-  --green-50: #e3f0ec;
-  --ok: #0d5c45;
-  --ok-ink: #08402f;
-  --ok-tint: #dcefe6;
+  --green-900: #075c38;
+  --green-800: #096a41;
+  --green-700: #0b7a4b;
+  --green-50: #e6f4ec;
+  --ok: #0b7a4b;
+  --ok-ink: #075c38;
+  --ok-tint: #e1f3e9;
   --warn: #a14a00;
   --warn-ink: #6b3400;
-  --warn-tint: #fff0c9;
-  --danger: #b3261e;
-  --danger-ink: #8a1a14;
-  --danger-tint: #fae3df; /* rouge : erreurs, suppressions */
+  --warn-tint: #fff1d0;
+  --danger: #c5221f;
+  --danger-ink: #93201b;
+  --danger-tint: #fce8e6; /* rouge : erreurs, suppressions */
   --surface: #ffffff;
-  --eau: #cde5e6;          /* le cadre : en-tête, menu, carte */
+  --fond: #eceef0;         /* derrière la carte et les panneaux */
   --bg: #ffffff;
-  --bg-sunken: #eaf3f3;
-  --border: #d3e0e0;
-  --border-strong: #6a8286;
-  --text: #0b2a23;
-  --text-2: #35514c;
-  --muted: #4c6661;
+  --bg-sunken: #f2f2f3;
+  --border: #e4e5e7;
+  --border-strong: #7b8086;
+  --text: #111111;
+  --text-2: #3c4043;
+  --muted: #5f6368;
   --on-dark: #ffffff;
-  --on-dark-2: #c4ddd6;
-  --focus-c: #0b2a23;
-  --signal-v: #8fd3c1;
-  --ambre: #f4b324;
-  --pierre: #cde5e6;
-  --ardoise: #4c6661;
+  --on-dark-2: #c9ccd0;
+  --focus-c: #111111;
+  --signal-v: #8edcb4;
+  --ambre: #f5a300;
+  --pierre: #eceef0;
+  --ardoise: #5f6368;
   --edge-light: transparent;
-  --plate: #0d5c45;
-  --nav-active: #9be0cb;
+  --plate: #0b7a4b;
+  --nav-active: #8edcb4;
 
   /* Secteurs (≥ 4,8:1 sur blanc) */
-  --sec-centre: #7443c4;
-  --sec-ouest: #1f5fd0;
-  --sec-nord: #1b8453;
-  --sec-est: #cf3a28;
-  --sec-sud: #f4b324;
+  --sec-centre: #7445ee;
+  --sec-ouest: #2563eb;
+  --sec-nord: #0b8040;
+  --sec-est: #d93822;
+  --sec-sud: #f5a300;
   --sec-none: #5f7378;
   /* silhouettes */
-  --forme-centre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 23L2 26L8 32L42 48L55 47L62 37L50 16L38 21L22 19z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --forme-ouest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M2 38L10 50L23 55L32 62L44 54L39 47L40 43L52 40L62 40L55 23L57 19L56 15L29 2L20 9L18 17L15 19L12 26L6 30z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --forme-nord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 20L3 23L18 30L22 34L22 41L26 51L29 54L34 54L40 62L45 60L51 50L57 45L59 38L58 33L61 27L54 18L51 18L45 21L37 22L34 20L28 11L25 8L21 8L16 2L8 8L6 16z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --forme-est: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 19L9 30L16 33L20 38L32 62L36 62L55 53L53 43L54 29L47 16L42 10L19 2L14 14z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --forme-sud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 15L3 23L6 28L19 29L20 38L34 41L35 45L46 49L47 57L50 61L53 62L56 60L61 49L61 42L54 26L51 22L45 19L41 9L20 2L15 4L8 8z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-centre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M2 25L3 28L11 33L18 33L21 37L26 37L41 48L55 48L62 35L59 31L58 24L54 18L50 16L44 17L42 24L40 26L32 24L24 19L19 23L5 21z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-ouest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 30L2 40L6 45L6 48L10 51L19 52L21 53L23 52L31 62L46 52L46 50L41 47L42 43L50 43L53 40L58 44L60 44L61 43L62 40L59 36L57 34L57 31L51 21L52 19L57 16L57 15L52 12L39 8L29 2L28 3L25 8L21 8L19 12L20 13L27 16L28 18L19 20L15 19L14 21L16 24L14 26L11 28z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-nord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 20L3 22L11 26L22 30L27 33L28 35L23 38L23 39L28 48L28 50L31 54L37 56L40 62L45 60L47 58L47 55L49 49L57 45L57 42L58 37L57 36L58 34L57 31L61 26L58 23L56 23L57 20L56 19L53 18L50 23L37 26L34 25L33 25L33 22L31 20L30 15L28 13L26 11L24 9L20 11L19 11L16 6L16 3L15 2L9 6L9 9L7 12L9 14L9 15z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-est: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 15L11 28L13 28L18 28L21 35L25 38L28 44L31 46L31 49L35 62L36 62L41 60L54 53L54 50L52 48L50 44L54 32L52 29L49 27L49 24L44 16L43 11L39 10L28 4L21 4L18 2z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --forme-sud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 17L3 22L5 23L6 26L23 26L23 27L21 36L25 39L28 38L31 38L34 37L36 35L37 31L40 31L41 33L43 34L43 36L38 43L38 45L42 47L45 47L46 46L46 39L46 38L47 38L51 39L51 42L53 47L51 50L50 54L52 56L51 59L54 61L55 62L56 62L61 49L57 34L54 28L50 25L48 21L47 20L44 22L43 21L40 9L34 8L27 3L23 2L20 2L4 13L3 15z' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
   /* fin silhouettes */
 
   /* — Typographie — */
-  --font-ui: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-ui);
   --font-mono: var(--font-ui);
   --fs-12: 0.75rem;
@@ -100,19 +96,19 @@
   --s9: 48px;
   --s10: 64px;
 
-  /* — Rayons : petits pour ce qui est petit — */
-  --r-xs: 6px;
-  --r-sm: 8px;
-  --r-md: 10px;
-  --r-lg: 14px;
-  --r-xl: 18px;
-  --r-2xl: 24px;
+  /* — Rayons : plus le bloc est petit, plus il l'est aussi — */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
   --r-pill: 999px;
 
   /* — Ombres (neutres, courtes) — */
   --sh-1: 0 0 0 1px var(--border);
-  --sh-2: 0 6px 20px -8px rgba(11, 42, 35, 0.3);
-  --sh-3: 0 14px 40px -12px rgba(11, 42, 35, 0.4);
+  --sh-2: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px -8px rgba(0, 0, 0, 0.2);
+  --sh-3: 0 1px 2px rgba(0, 0, 0, 0.08), 0 16px 40px -12px rgba(0, 0, 0, 0.28);
   --sh-nav: none;
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-c);
 
@@ -124,7 +120,7 @@
   --tap: 48px;
   --tap-lg: 56px;
   --nav-h: 64px;
-  --topbar-h: 56px;
+  --topbar-h: 68px;
   --topbar-h-d: 72px;
   --rail-w: 84px;
   --sidebar-w: 248px;

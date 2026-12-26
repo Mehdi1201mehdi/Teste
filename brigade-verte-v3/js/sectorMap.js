@@ -1,7 +1,7 @@
-// La carte de l'accueil : Amiens en cinq parcelles séparées par des canaux,
-// comme les hortillonnages. Une parcelle = un secteur, à sa couleur, avec son
-// nom et le nombre de dépôts ; chaque dépôt est un point à la place de sa rue.
-// Toucher un secteur relevé ouvre ses bons.
+// La carte de l'accueil : les cinq secteurs d'Amiens, à leur vraie forme, avec
+// leurs rues. Un secteur sans dépôt est pâle ; dès le premier dépôt il prend sa
+// pleine couleur. Chaque dépôt est un point à la place de sa rue. Toucher un
+// secteur relevé ouvre ses bons.
 //
 // Les tracés viennent des contours officiels (tools/parcelles.py).
 
@@ -47,10 +47,10 @@ export function sectorMapSvg(counts, bps = [], fresh = new Set()) {
   const of = new Map(counts.map((c) => [c.s, c]));
   const streets = new Map(getStreets().map((r) => [r.rue, r]));
 
-  const parcels = ORDER.map((s) => {
+  const parcels = ORDER.map((s, rank) => {
     const p = PARCELLES[s];
     const { n = 0, title = s } = of.get(s) || {};
-    const small = p.r < 110;
+    const name = nomSecteur(s);
 
     // Une rue sans position connue n'a pas de point : le nombre, lui, reste juste.
     const taken = [];
@@ -73,22 +73,20 @@ export function sectorMapSvg(counts, bps = [], fresh = new Set()) {
       .filter(Boolean);
 
     // Le nom se pose au plus large ; s'il cache des points, il se décale.
-    // Le petit secteur s'écrit sur une ligne : « Centre 1 ».
-    const [w, h] = small ? [n ? 122 : 92, n ? 34 : 28] : [n ? 100 : 80, n ? 84 : 34];
-    const hides = ([x, y]) => dots.filter((d) => Math.abs(d.x - x) < w + DOT && Math.abs(d.y - y) < h + DOT).length;
-    const room = ([x, y]) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([a, b]) => inside(x + a * w, y + b * h * 0.85, p.pts));
+    const w = name.length * 13 + 2;
+    const hides = ([x, y]) => dots.filter((d) => Math.abs(d.x - x) < w + DOT && Math.abs(d.y - y) < 20 + DOT).length;
+    const room = ([x, y]) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([a, b]) => inside(x + a * w * 0.86, y + b * 17, p.pts));
     const spots = [[p.x, p.y]];
     for (let ring = 15; ring <= 165; ring += 15) for (let i = 0; i < 16; i++) spots.push([p.x + Math.cos((i * Math.PI) / 8) * ring, p.y + Math.sin((i * Math.PI) / 8) * ring]);
     const [x, y] = spots.filter((q, i) => !i || room(q)).reduce((best, q) => (hides(q) < hides(best) ? q : best));
 
-    const name = nomSecteur(s);
     const attrs = n ? ` role="button" tabindex="0" aria-label="${esc(title)} : ${plural(n, "dépôt")}, voir les bons"` : ` role="img" aria-label="${esc(title)} : aucun dépôt"`;
-    return `<g class="sec${n ? " is-on" : ""}${small ? " is-small" : ""}" data-sector="${s}" style="${secStyle(s)}"${attrs}>
-      <path class="sec__land" d="M${p.pts.map((q) => q.join(" ")).join("L")}Z"/>
-      ${dots.map((d) => `<circle class="dot${d.isNew ? " is-new" : ""}" cx="${d.x.toFixed(0)}" cy="${d.y.toFixed(0)}" r="${DOT}"/>`).join("")}
-      <text class="sec__name" x="${x.toFixed(0)}" y="${(n && !small ? y - 26 : y + 18).toFixed(0)}">${name}${n && small ? `<tspan class="sec__n" dx="14" dy="8">${n}</tspan>` : ""}</text>
-      ${n && !small ? `<text class="sec__n" x="${x.toFixed(0)}" y="${(y + 80).toFixed(0)}">${n}</text>` : ""}
-    </g>`;
+    return {
+      land: `<g class="sec${n ? " is-on" : ""}" data-sector="${s}" style="${secStyle(s)};--i:${rank}"${attrs}><path class="sec__land" d="M${p.pts.map((q) => q.join(" ")).join("L")}Z"/></g>`,
+      top: `<g class="secTop${n ? " is-on" : ""}" style="${secStyle(s)};--i:${rank}">
+        ${dots.map((d) => `<circle class="dot${d.isNew ? " is-new" : ""}" cx="${d.x.toFixed(0)}" cy="${d.y.toFixed(0)}" r="${DOT}"/>`).join("")}
+        <text class="sec__name" x="${x.toFixed(0)}" y="${(y + 15).toFixed(0)}">${name}</text></g>`,
+    };
   });
-  return `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="Dépôts par secteur">${parcels.join("")}</svg>`;
+  return `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="Dépôts par secteur">${parcels.map((p) => p.land).join("")}<image class="plan" href="assets/dessins/plan.svg" width="${WIDTH}" height="${HEIGHT}"/>${parcels.map((p) => p.top).join("")}</svg>`;
 }

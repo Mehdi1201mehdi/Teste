@@ -11,7 +11,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--s5);
   padding: calc(var(--s7) + env(safe-area-inset-top)) var(--s5) calc(var(--s6) + env(safe-area-inset-bottom));
-  background: var(--eau);
+  background: var(--fond);
   color: var(--text);
   cursor: pointer;
   overflow: hidden;
@@ -28,7 +28,7 @@
 }
 /* Un secteur par cinquième du chargement */
 .splashMap path {
-  opacity: clamp(0.14, (var(--p) - var(--i) * 0.19) * 6, 1);
+  opacity: clamp(0.16, (var(--p) - var(--i) * 0.19) * 6, 1);
   transition: opacity 260ms var(--ease-out);
 }
 .splashCore {
@@ -53,10 +53,9 @@
   color: var(--text-2);
 }
 .splashTitle b {
-  font-size: 2rem;
-  font-weight: 800;
-  font-stretch: 88%;
-  letter-spacing: -0.025em;
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 .splashNote {
   grid-column: 1 / -1;

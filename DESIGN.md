@@ -1,48 +1,48 @@
 ---
 version: alpha
 name: Brigade Verte Amiens
-description: Les parcelles. Cinq secteurs comme cinq parcelles des hortillonnages, séparées par l'eau.
+description: La carte. La ville est l'écran, un panneau blanc glisse par-dessus.
 colors:
-  primary: "#0d5c45"
-  primary-hover: "#08402f"
-  secondary: "#0b2a23"
-  tertiary: "#f4b324"
-  neutral: "#eaf3f3"
+  primary: "#0b7a4b"
+  primary-hover: "#096a41"
+  secondary: "#111111"
+  tertiary: "#dff3e8"
+  neutral: "#f2f2f3"
   surface: "#ffffff"
   on-dark: "#ffffff"
-  text: "#0b2a23"
-  text-secondary: "#4c6661"
-  border: "#6a8286"
-  water: "#cde5e6"
-  signal: "#8fd3c1"
-  danger: "#b3261e"
-  sector-centre: "#7443c4"
-  sector-ouest: "#1f5fd0"
-  sector-nord: "#1b8453"
-  sector-est: "#cf3a28"
-  sector-sud: "#f4b324"
+  text: "#111111"
+  text-secondary: "#5f6368"
+  border: "#7b8086"
+  canvas: "#eceef0"
+  signal: "#8edcb4"
+  danger: "#c5221f"
+  sector-centre: "#7445ee"
+  sector-ouest: "#2563eb"
+  sector-nord: "#0b8040"
+  sector-est: "#d93822"
+  sector-sud: "#f5a300"
 typography:
   title:
-    fontFamily: Mona Sans
-    fontSize: 32px
-    fontWeight: 800
-    lineHeight: 1
+    fontFamily: Geist
+    fontSize: 30px
+    fontWeight: 600
+    lineHeight: 1.1
   body:
-    fontFamily: Mona Sans
+    fontFamily: Geist
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: Mona Sans
+    fontFamily: Geist
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.3
 rounded:
-  small: 8px
-  control: 10px
-  field: 12px
-  block: 14px
-  sheet: 20px
+  small: 12px
+  control: 16px
+  field: 16px
+  block: 20px
+  sheet: 28px
 spacing:
   s1: 4px
   s2: 8px
@@ -56,8 +56,8 @@ motion:
     duration: 120ms
     timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
   slow:
-    duration: 220ms
-    timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
+    duration: 360ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
 components:
   action:
     backgroundColor: "{colors.primary}"
@@ -74,12 +74,12 @@ components:
     backgroundColor: "{colors.neutral}"
     textColor: "{colors.text}"
   band:
-    backgroundColor: "{colors.water}"
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.text}"
   row:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text-secondary}"
-  deposit:
+  chosen:
     backgroundColor: "{colors.tertiary}"
     textColor: "{colors.text}"
   position:
@@ -105,26 +105,28 @@ components:
     textColor: "{colors.text}"
 ---
 
-# Brigade Verte – Amiens : repères de design (v10)
+# Brigade Verte – Amiens : repères de design (v11)
 
-**Direction : « Les parcelles ».** Amiens a ses hortillonnages : des parcelles de terre, l'eau entre elles. Les cinq secteurs sont cinq parcelles.
+**Direction : « La carte ».** La ville est l'écran ; tout ce qu'on lit ou saisit est sur un panneau blanc qui passe par-dessus.
 
 | Teinte | Valeur | Rôle |
 |---|---|---|
-| Eau | `#cde5e6`, claire `#eaf3f3` | le cadre (en-tête, menu, bandeaux) ; les choix au repos |
-| Blanc | `#ffffff` | là où on lit et où on écrit |
-| Encre | `#0b2a23`, `#4c6661` | texte, texte secondaire, onglet ouvert, repères de carte |
-| Vert profond | `#0d5c45` | l'action qui fait avancer, le choix retenu |
-| Cinq secteurs | violet, bleu, vert, rouge, jaune | un lieu, et rien d'autre |
+| Fond | `#eceef0` | derrière la carte, l'en-tête et le panneau |
+| Blanc | `#ffffff` | le panneau, la barre d'en-tête, ce qui flotte |
+| Gris clair | `#f2f2f3` | les choix au repos |
+| Encre | `#111111`, `#5f6368` | texte, texte secondaire, dépôts sur la carte |
+| Vert | `#0b7a4b`, clair `#dff3e8` | l'action qui fait avancer ; le choix retenu |
+| Cinq secteurs | violet, bleu, vert, rouge, ambre | un lieu, et rien d'autre |
 
-## Quatre éléments, sur tous les écrans
-- **La parcelle** : un secteur, c'est une couleur **et** une silhouette (`--sec`, `--forme`, posées par `secStyle()`). La même sur la carte d'accueil, la plaque d'adresse, les bons, les suggestions et `/suivi/`. Sur le jaune du Sud, le texte est foncé (`--sec-on`).
-- **Le canal** : les blocs voisins sont séparés par 4 à 6 px de vide, pas par un trait. Un filet fin ne sert qu'entre deux lignes d'une liste.
-- **L'eau** : elle va bord à bord derrière l'en-tête et le titre, puis s'arrête net.
-- **Le titre** : Mona Sans resserrée (82 à 92 %), graisse 800. Un seul gros contraste par écran.
+## Cinq éléments, sur tous les écrans
+- **La carte** : les vrais contours des secteurs et les vraies rues. Pâle sans dépôt, pleine couleur dès le premier.
+- **Le panneau** : blanc, grands arrondis, il recouvre la carte de 28 px. Sur ordinateur, il est posé sur le fond.
+- **Le secteur** : une couleur **et** une silhouette (`--sec`, `--forme`, posées par `secStyle()`). Aplat plein sur la carte et les numéros de bon, teinte claire (14 à 18 %) partout ailleurs. Sur l'ambre du Sud, le texte est foncé (`--sec-on`).
+- **La pastille qui glisse** : Lieu / Déchets, Message / Bons.
+- **Le titre** : Geist, graisse 600, lettres resserrées (−0,04 em). Un seul gros contraste par écran.
 
 ## Ce qu'on ne fait pas
-Volumes isométriques, barres de couleur sur le côté, petites capitales espacées, icônes dans une tuile, flèches ajoutées aux boutons, pastilles partout, ombres sous les cartes, verre dépoli, dégradés, pointillés, rebonds. Une ombre ne sert qu'à ce qui flotte vraiment (carte, message, liste de choix).
+Volumes isométriques, barres de couleur sur le côté, petites capitales espacées, flèches ajoutées aux boutons, pastilles partout, ombres sous les cartes, verre dépoli, dégradés, pointillés, rebonds. Une ombre ne sert qu'à ce qui flotte vraiment (en-tête, panneau sur la carte, message, liste de choix).
 
 ## Règles
 1. **Un écran, une action principale** : un seul aplat vert, en bas de l'écran sur téléphone.
@@ -138,9 +140,9 @@ Volumes isométriques, barres de couleur sur le côté, petites capitales espac�
 7. Une animation dit d'où vient un élément ; elle ne se rejoue jamais à chaque appui. `prefers-reduced-motion` respecté.
 
 ## La carte des secteurs
-`tools/parcelles.py` part des contours officiels des quartiers, les lisse, creuse les canaux, agrandit le Centre (trop petit pour être touché) et écrit
-`js/parcelles.js` ainsi que les silhouettes de `css/tokens.css` : `pip install shapely && python3 tools/parcelles.py`.
-C'est un schéma : les positions sont justes, les surfaces ne le sont pas. La vraie carte est dans Terrain. `js/sectorMap.js` pose les noms, les nombres et les dépôts.
+`tools/parcelles.py` part des contours officiels des quartiers, les sépare d'un filet et écrit
+`js/parcelles.js`, le plan des rues `assets/dessins/plan.svg` et les silhouettes de `css/tokens.css` : `pip install shapely && python3 tools/parcelles.py`.
+`js/sectorMap.js` pose les noms et les dépôts ; les nombres sont dans la rangée de secteurs du panneau.
 
 ## Doigt et texte agrandi
 - Les effets de survol sont toujours dans `@media (hover: hover)` : au doigt, ils restaient collés après l'appui.
@@ -153,12 +155,12 @@ C'est un schéma : les positions sont justes, les surfaces ne le sont pas. La vr
 [Sonner](https://github.com/emilkowalski/sonner) (message que l'on écarte du doigt), [StreetComplete](https://github.com/streetcomplete/StreetComplete) (relevé de terrain).
 
 ## Jetons (`css/tokens.css`)
-- Police unique : [Mona Sans](https://github.com/github/mona-sans) variable (OFL). Licence dans `assets/fonts/licenses/`.
-- Arrondis : plus l'élément est petit, plus l'arrondi l'est (8, 10, 12, 14, 20 px).
+- Police unique : [Geist](https://github.com/vercel/geist-font) variable (OFL). Pictogrammes : [Lucide](https://lucide.dev) (ISC). Licences dans `assets/fonts/licenses/`.
+- Arrondis : plus l'élément est petit, plus l'arrondi l'est (12, 16, 20, 28 px).
 - Seuils : barre basse jusqu'à 767 px, rail dès 768, menu complet dès 1024.
 
 ## Dessins (`assets/dessins/`)
-`familles.svg` : 17 vignettes à deux encres pour les familles de déchets. Aucune image extérieure.
+`familles.svg` : 17 vignettes en gris et vert pour les familles de déchets. Aucune image extérieure.
 
 ## Feuilles de style
 `tokens → base → theme → layout → components → animations`, puis une par vue :

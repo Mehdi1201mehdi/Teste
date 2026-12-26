@@ -5,7 +5,7 @@
 // heure n'est affichée que si le bon porte un horodatage réel (createdAt).
 
 import { state } from "./storage.js";
-import { SECTEURS, TITRE, secStyle } from "./sectors.js";
+import { SECTEURS, TITRE, nomSecteur, secStyle } from "./sectors.js";
 import { adresseText } from "./bp.js";
 import { bpWhen, esc, plural, dateFr, todayISO } from "./utils.js";
 import { dateLongue, dechet, upperFirst } from "./phrase.js";
@@ -41,16 +41,18 @@ function dayOf(iso) {
 
 function build() {
   root.innerHTML = `
+  <div class="hero__map" id="homeMap" data-r="map"></div>
+  <div class="homeSheet">
   <section class="hero" aria-labelledby="homeTitle">
     <div class="hero__text">
       <p class="hero__date" data-r="date"></p>
       <h2 class="hero__title" id="homeTitle"><b data-r="count"></b> <span data-r="countLabel"></span></h2>
       <p class="hero__facts" id="homeFacts" data-r="facts"></p>
     </div>
-    <div class="hero__map" id="homeMap" data-r="map"></div>
+    <div class="secRow" data-r="sectors"></div>
     <div class="hero__cta">
       <button type="button" class="btn heroBtn" id="homeNew" data-view-target="terrain" data-new="1">${icon("plus")}<span data-r="newLabel">Relever un dépôt</span></button>
-      <button type="button" class="btn heroBtn heroBtn--alt" id="homeLocate" data-r="locate">${icon("locate")}<span>Ici</span><span class="visually-hidden">, relever un dépôt à ma position GPS</span></button>
+      <button type="button" class="btn heroBtn heroBtn--alt" id="homeLocate" data-r="locate">${icon("locate")}<span class="visually-hidden">Relever un dépôt à ma position GPS</span></button>
     </div>
   </section>
 
@@ -98,6 +100,7 @@ function build() {
       </button>
       <p class="homeSaved" id="homeSaved" data-r="save"></p>
     </div>
+  </div>
   </div>`;
 
   refs = {};
@@ -116,6 +119,10 @@ function build() {
     e.preventDefault();
     hooks.sector(g.dataset.sector);
   };
+  refs.sectors.onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) hooks.sector(b.dataset.sector);
+  };
   refs.map.addEventListener("click", openSector);
   refs.map.addEventListener("keydown", openSector);
   refs.locate.onclick = () => hooks.locate();
@@ -133,7 +140,7 @@ function renderHero(n, counts, today) {
   const touched = counts.filter((c) => c.n).length;
   const streets = new Set(state.bps.map((b) => b.rue)).size;
   const wastes = state.bps.reduce((sum, b) => sum + (b.wastes || []).length, 0);
-  setText(refs.facts, n ? `${plural(streets, "rue")}, ${plural(wastes, "déchet")}, ${touched} ${touched > 1 ? "secteurs" : "secteur"} sur 5` : "Chaque dépôt relevé s'affichera dans son secteur.");
+  setText(refs.facts, n ? `${plural(streets, "rue")}, ${plural(wastes, "déchet")}, ${touched} ${touched > 1 ? "secteurs" : "secteur"} sur 5` : "Vos dépôts s'afficheront sur la carte.");
 
   // Saisie commencée : le bouton principal la reprend là où elle en était.
   const c = state.current || {};
@@ -152,6 +159,17 @@ function renderHero(n, counts, today) {
   mapSig = sig;
   const fresh = new Set(seen ? state.bps.map((b) => b.id).filter((id) => !seen.has(id)) : []);
   seen = new Set(state.bps.map((b) => b.id));
+  const first = !refs.map.firstChild;
+  refs.map.classList.toggle("is-first", first);
+  refs.sectors.innerHTML = counts
+    .map(({ s, title, n: k }) => {
+      const born = !first && state.bps.some((b) => b.secteur === s && fresh.has(b.id));
+      const body = `<b${born ? ' class="is-popping"' : ""}>${k}</b>${nomSecteur(s)}`;
+      return k
+        ? `<button type="button" class="secChip is-on" data-sector="${s}" style="${secStyle(s)}" aria-label="${esc(title)} : ${plural(k, "bon")}, les voir">${body}</button>`
+        : `<p class="secChip">${body}</p>`;
+    })
+    .join("");
   refs.map.innerHTML = sectorMapSvg(counts, state.bps, fresh);
 }
 

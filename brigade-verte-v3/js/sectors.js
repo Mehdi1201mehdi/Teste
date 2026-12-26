@@ -7,17 +7,17 @@ export const SECTEURS = ["CENTRE", "OUEST", "NORD", "EST", "SUD"];
 
 // Une couleur pleine par secteur (identiques à tokens.css).
 export const COLOR = {
-  CENTRE: "#7443c4",
-  OUEST: "#1f5fd0",
-  NORD: "#1b8453",
-  EST: "#cf3a28",
-  SUD: "#f4b324",
+  CENTRE: "#7445ee",
+  OUEST: "#2563eb",
+  NORD: "#0b8040",
+  EST: "#d93822",
+  SUD: "#f5a300",
 };
 export const COLOR_NONE = "#6b7280";
 
 /** Couleur, encre lisible dessus et silhouette du secteur, à poser dans un attribut style. */
 export function secStyle(s) {
-  return COLOR[s] ? `--sec:${COLOR[s]};--sec-on:${s === "SUD" ? "#0b2a23" : "#fff"};--forme:var(--forme-${s.toLowerCase()})` : `--sec:${COLOR_NONE};--sec-on:#fff`;
+  return COLOR[s] ? `--sec:${COLOR[s]};--sec-on:${s === "SUD" ? "#111" : "#fff"};--forme:var(--forme-${s.toLowerCase()})` : `--sec:${COLOR_NONE};--sec-on:#fff`;
 }
 
 /** « OUEST » → « Ouest ». */

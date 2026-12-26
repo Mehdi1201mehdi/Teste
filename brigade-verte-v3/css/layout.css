@@ -713,7 +713,7 @@
     min-height: calc(48px + env(safe-area-inset-top));
   }
   .app {
-    --sticky-top: calc(48px + env(safe-area-inset-top));
+    --sticky-top: calc(56px + env(safe-area-inset-top));
   }
   .sideBrand {
     display: none;

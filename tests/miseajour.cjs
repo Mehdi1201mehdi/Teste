@@ -26,7 +26,8 @@ run("Mise à jour et hors connexion", async ({ t, site, browser, root }) => {
   await p.waitForTimeout(600);
   t.ok((await p.textContent("[data-r=count]")) === "4", "hors connexion : l'accueil s'ouvre avec les bons");
   t.ok(/Hors ligne/.test(await p.textContent("[data-save-status]")), "hors connexion : signalé");
-  t.ok((await p.locator("#homeMap .is-on").count()) === 3, "hors connexion : carte des secteurs");
+  t.ok((await p.locator("#homeMap .sec.is-on").count()) === 3, "hors connexion : carte des secteurs");
+  t.ok(await p.evaluate(() => fetch("assets/dessins/plan.svg").then((r) => r.ok, () => false)), "hors connexion : plan des rues");
   await p.click("#homeNew");
   await p.fill("#streetInput", "gresset");
   await p.click("#streetSuggest .sug");

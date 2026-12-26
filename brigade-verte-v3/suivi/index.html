@@ -54,7 +54,7 @@ body{
 }
 [hidden]{display:none !important}
 h1,h2,h3{letter-spacing:-.012em}
-button{font:inherit; cursor:pointer; color:inherit; border:0; background:none; border-radius:0; touch-action:manipulation}
+button{-webkit-user-select:none; user-select:none; font:inherit; cursor:pointer; color:inherit; border:0; background:none; border-radius:0; touch-action:manipulation}
 input,textarea{font:inherit; color:var(--ink); border-radius:0; -webkit-appearance:none; appearance:none}
 :focus-visible{outline:3px solid var(--signal); outline-offset:2px}
 .icon{width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:butt; stroke-linejoin:miter}
@@ -260,7 +260,7 @@ table.rep tr.grp-rue td{font-weight:700; border-top:1px solid var(--rule)}
 }
 </style>
 </head>
-<body>
+<body ontouchstart="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10.5 13.5 21 3M18 13.500V21H3V6h7.5"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M9.5 13.5 21.5 2.5 13 21.500z"/></g><path d="M21.5 2.5 2.5 9.500l7 4 3.5 8zM21.5 2.500l-12 11"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M2.5 5h19L12 13z"/></g><path d="M2.5 5h19v14h-19z"/><path d="m2.5 5.5 9.5 8 9.5-8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M4 3h11v4H8v9H4z"/></g><path d="M8.5 7.500h11v13h-11zM5.5 16H4V3h11v1.5"/><path d="M12 12h4M12 16h4"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M8 7h8v4H8z"/></g><path d="M4.5 2.500h15v19L17 19.500l-2.5 2-2.5-2-2.5 2-2.5-2-2.5 2z"/><path d="M8 7h8v4H8zM8 15h8"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M3 17h18v4H3z"/></g><path d="M3 14.500V21h18v-6.500M12 3v11M7 9.500l5 5 5-5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><g style="fill:var(--ic2);stroke:none"><path d="M6 7h12l-.4 4H6.400z"/></g><path d="M3 6.500h18M5.5 6.5 7 21h10l1.5-14.500M9 6V3h6v3M10 11v6M14 11v6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></symbol></svg>
 
 <header class="top">
@@ -270,9 +270,9 @@ table.rep tr.grp-rue td{font-weight:700; border-top:1px solid var(--rule)}
     <span class="save-dot" id="saveDot" role="status" aria-live="polite">Enregistré</span>
   </div>
   <div class="stats-strip">
-    <div class="stat"><b id="hRues" class="tnum">0</b><span>rues</span></div>
-    <div class="stat"><b id="hNums" class="tnum">0</b><span>numéros</span></div>
-    <div class="stat s-pb"><b id="hPb" class="tnum">0</b><span>anomalies</span></div>
+    <div class="stat"><b id="hRues" class="tnum">0</b><span>rue</span></div>
+    <div class="stat"><b id="hNums" class="tnum">0</b><span>numéro</span></div>
+    <div class="stat s-pb"><b id="hPb" class="tnum">0</b><span>anomalie</span></div>
   </div>
 </header>
 
@@ -293,7 +293,7 @@ table.rep tr.grp-rue td{font-weight:700; border-top:1px solid var(--rule)}
     <div class="subbar">
       <button class="back" id="backStreets" aria-label="Retour aux secteurs">‹</button>
       <h2 id="streetsTitle">Secteur</h2>
-      <span class="count" id="streetCount">0 rues</span>
+      <span class="count" id="streetCount">0 rue</span>
     </div>
     <div class="search-wrap">
       <input id="streetFilter" class="search-input" type="search" placeholder="Filtrer les rues…" autocomplete="off" aria-label="Filtrer les rues">
@@ -451,6 +451,8 @@ function streetHasPb(d) { return d.nums.some(function (x) { return x.k === "pb";
 function streetIsDone(d) { var c = numCounts(d); return c.total > 0 && c.seen === c.total && c.pb === 0; }
 function streetTouched(d) { return !!(d.note && d.note.trim()) || d.nums.some(function (x) { return x.k; }); }
 
+function pl(n, un, plusieurs) { return n > 1 ? (plusieurs || un + "s") : un; }
+
 // ── Données rues + secteurs + numéros officiels ──────────────────────
 var RUES = [];
 function loadStreets() {
@@ -553,9 +555,9 @@ function renderReport(elm) {
     (state.motif ? '<p class="doc-sub">' + esc(state.motif) + '</p>' : '') +
     '<p class="doc-meta">' + esc(dateLong()) + (state.agent ? " · " + esc(state.agent) : "") + '</p></div>';
   h += '<div class="kpis">' +
-    '<div class="kpi"><b>' + s.rues + '</b><span>rues contrôlées</span></div>' +
-    '<div class="kpi"><b>' + s.numsSeen + '</b><span>numéros contrôlés</span></div>' +
-    '<div class="kpi kpi-pb"><b>' + s.numsPb + '</b><span>anomalies</span></div>' +
+    '<div class="kpi"><b>' + s.rues + '</b><span>' + pl(s.rues, "rue contrôlée", "rues contrôlées") + '</span></div>' +
+    '<div class="kpi"><b>' + s.numsSeen + '</b><span>' + pl(s.numsSeen, "numéro contrôlé", "numéros contrôlés") + '</span></div>' +
+    '<div class="kpi kpi-pb"><b>' + s.numsPb + '</b><span>' + pl(s.numsPb, "anomalie") + '</span></div>' +
     '<div class="kpi"><b>' + esc(s.duration) + '</b><span>temps de tournée</span></div></div>';
   h += '<p class="doc-meta">Début ' + hm(m.startedAt) + ' · dernier contrôle ' + hm(m.lastAt) + '</p>';
   if (s.numsPb === 0) {
@@ -697,6 +699,10 @@ function globalStats() {
 }
 function updateHeader() {
   var s = globalStats();
+  // libellés accordés : « 1 rue », « 2 rues »
+  $("hRues").nextElementSibling.textContent = pl(s.rues, "rue");
+  $("hNums").nextElementSibling.textContent = pl(s.nums, "numéro");
+  $("hPb").nextElementSibling.textContent = pl(s.pb, "anomalie");
   $("hRues").textContent = s.rues;
   $("hNums").textContent = s.nums;
   $("hPb").textContent = s.pb;
@@ -722,7 +728,7 @@ function renderSectors() {
     var pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
     card.innerHTML = '<span class="sc-emoji">' + meta.emoji + '</span><span class="sc-body">' +
       '<span class="sc-name">Secteur ' + esc(meta.label) + '</span>' +
-      '<span class="sc-meta">' + counts[sec] + ' rues' + (p.pb ? ' · <b class="sc-pb">' + p.pb + ' ⚠</b>' : "") + '</span>' +
+      '<span class="sc-meta">' + counts[sec] + ' ' + pl(counts[sec], "rue") + (p.pb ? ' · <b class="sc-pb">' + p.pb + ' ⚠</b>' : "") + '</span>' +
       '<span class="sc-bar"><i style="width:' + pct + '%"></i></span></span>' +
       '<span class="sc-go" aria-hidden="true">›</span>';
     card.addEventListener("click", function () { nav("streets", { sector: sec }); });
@@ -746,7 +752,7 @@ function renderStreetList(filter) {
   var streets = streetsOfSector(currentSector);
   var q = norm(filter);
   if (q) streets = streets.filter(function (r) { return norm(r.rue).indexOf(q) !== -1; });
-  $("streetCount").textContent = streets.length + " rues";
+  $("streetCount").textContent = streets.length + " " + pl(streets.length, "rue");
   if (!streets.length) { listEl.appendChild(el("p", "empty", "Aucune rue ne correspond.")); return; }
   streets.forEach(function (r) {
     var d = state.streets[r.rue], p = streetPill(d);

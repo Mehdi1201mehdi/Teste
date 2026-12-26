@@ -198,8 +198,10 @@
   line-height: 1;
   color: #fff;
 }
-.marker.pin:hover svg {
-  transform: scale(1.15);
+@media (hover: hover) {
+  .marker.pin:hover svg {
+    transform: scale(1.15);
+  }
 }
 .marker.pin.is-editing .body {
   fill: var(--info);
@@ -295,9 +297,11 @@
   color: var(--ink);
   transition: background var(--t-fast), color var(--t-fast);
 }
-.mapBtn:hover {
-  background: var(--sheet-raised);
-  color: var(--brand);
+@media (hover: hover) {
+  .mapBtn:hover {
+    background: var(--sheet-raised);
+    color: var(--brand);
+  }
 }
 /* GPS en recherche : anneau qui « sonde » autour du bouton (et non un spinner
    générique) — même langage que le cercle de précision sur la carte. */

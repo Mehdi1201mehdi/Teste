@@ -75,6 +75,45 @@ h3,
   width: 56px;
 }
 
+/* Étiquettes : la police du texte, sans capitales ni espacement */
+.label,
+.sectorChip,
+.colCard h3 small,
+.colNext small,
+.gpsStatus {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sectorChip {
+  font-size: var(--fs-14);
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* ─────────────────────────────── Toucher ─────────────────────────────── */
+/* Réponse immédiate (pas d'attente de double appui), et un appui long sur une
+   commande ne sélectionne pas son libellé. Le contenu, lui, reste copiable. */
+a,
+button,
+summary,
+label,
+select,
+input,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+summary,
+.brand,
+.vsBtn {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* ─────────────────────────────── Boutons ─────────────────────────────── */
 /* Le panneau : pointe à droite. Dessinée en fond, rien n'est rogné. */
 .heroBtn:first-child,
@@ -188,10 +227,12 @@ h3,
   text-underline-offset: 4px;
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
-.linkBtn:hover,
-.tAct:hover {
-  background: none;
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .linkBtn:hover,
+  .tAct:hover {
+    background: none;
+    text-decoration-color: currentColor;
+  }
 }
 
 /* ─────────────────────────────── En-tête ─────────────────────────────── */
@@ -199,8 +240,17 @@ h3,
   width: 36px;
   height: 36px;
 }
+/* Texte agrandi sur le téléphone : le nom passe à la ligne, donc disparaît,
+   plutôt que de recouvrir la date. Le logo reste. */
 .appbar .brand {
-  gap: 10px;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: flex-start;
+  gap: 16px 10px;
+  min-width: 36px;
+  height: 36px;
+  overflow: hidden;
 }
 .wordmark b {
   font-size: 1.25rem;
@@ -778,9 +828,11 @@ html.kb-open #viewCollecte .collecteHead::before {
 .mapBtn + .mapBtn {
   border-top: 0;
 }
-.mapBtn:hover {
-  background: var(--green-50);
-  color: var(--text);
+@media (hover: hover) {
+  .mapBtn:hover {
+    background: var(--green-50);
+    color: var(--text);
+  }
 }
 .mapBtn:active {
   background: var(--text);
@@ -995,8 +1047,10 @@ html.kb-open #viewCollecte .collecteHead::before {
   border-radius: 0;
   background: var(--text);
 }
-.view--terrain .comboAdd:hover {
-  background: var(--green-900);
+@media (hover: hover) {
+  .view--terrain .comboAdd:hover {
+    background: var(--green-900);
+  }
 }
 .suggest,
 .view--terrain .suggest,
@@ -1095,7 +1149,9 @@ html.kb-open #viewCollecte .collecteHead::before {
   text-align: left;
 }
 .plate b {
-  font-size: 1.75rem;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+  font-size: min(clamp(1.375rem, 0.75rem + 4vw, 1.75rem), 7.2vw);
   font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.08;
@@ -1107,15 +1163,18 @@ html.kb-open #viewCollecte .collecteHead::before {
   color: var(--on-dark-2);
 }
 .plateNum {
-  flex-basis: 100px;
+  flex: 0 0 auto;
+  min-width: 100px;
+  padding-inline: 8px;
   border-left: 1.5px solid rgba(255, 255, 255, 0.55);
 }
 .plateNum label {
   color: var(--on-dark-2);
 }
 .plateNum input {
-  width: 88px;
-  font-size: 2rem;
+  width: 4.1em;
+  padding: 0;
+  font-size: min(1.5rem, 7.2vw); /* « 128 bis » tient en entier */
   font-weight: 800;
 }
 .plateNum:focus-within {
@@ -1268,6 +1327,16 @@ html.kb-open #viewCollecte .collecteHead::before {
 .view--terrain #stageBack {
   border-radius: 0;
 }
+.view--terrain #stageNext span {
+  white-space: normal;
+  line-height: 1.15;
+}
+@media (max-width: 359px) {
+  .view--terrain #stageNext {
+    padding-left: 12px;
+    font-size: 1.0625rem;
+  }
+}
 .gpsPanel {
   border: 1.5px solid var(--text);
   border-top: 6px solid var(--gp);
@@ -1412,8 +1481,10 @@ html.kb-open #viewCollecte .collecteHead::before {
   color: var(--text);
   font-weight: 700;
 }
-.toastAction:hover {
-  background: #7fe0b6;
+@media (hover: hover) {
+  .toastAction:hover {
+    background: #7fe0b6;
+  }
 }
 dialog::backdrop {
   background: rgba(20, 32, 35, 0.6);

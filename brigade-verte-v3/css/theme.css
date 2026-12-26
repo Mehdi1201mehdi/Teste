@@ -59,9 +59,11 @@
   color: #fff;
   transition: background var(--t-fast), border-color var(--t-fast);
 }
-.stamp:hover {
-  border-color: rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.12);
+@media (hover: hover) {
+  .stamp:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.12);
+  }
 }
 .stamp:active {
   transform: scale(0.98);
@@ -118,9 +120,11 @@
     background: var(--surface);
     color: var(--text);
   }
-  .stamp:hover {
-    border-color: var(--text);
-    background: var(--bg);
+  @media (hover: hover) {
+    .stamp:hover {
+      border-color: var(--text);
+      background: var(--bg);
+    }
   }
   .stampDate {
     color: var(--text);
@@ -244,8 +248,10 @@
   background: var(--green-700);
   color: #fff;
 }
-.btn--signal:hover {
-  background: var(--green-800);
+@media (hover: hover) {
+  .btn--signal:hover {
+    background: var(--green-800);
+  }
 }
 .btn:disabled,
 .btn[aria-disabled="true"],
@@ -361,8 +367,10 @@
   font-weight: var(--fw-sb);
   color: var(--green-700);
 }
-.linkBtn:hover {
-  background: var(--green-50);
+@media (hover: hover) {
+  .linkBtn:hover {
+    background: var(--green-50);
+  }
 }
 .iconBtn {
   width: 44px;
@@ -370,9 +378,11 @@
   border-radius: var(--r-md);
   color: var(--text-2);
 }
-.iconBtn:hover {
-  background: var(--bg-sunken);
-  color: var(--text);
+@media (hover: hover) {
+  .iconBtn:hover {
+    background: var(--bg-sunken);
+    color: var(--text);
+  }
 }
 
 /* ─────────────────────────────── Champs ─────────────────────────────── */
@@ -384,8 +394,10 @@
   color: var(--text);
   font-size: max(16px, var(--fs-md));
 }
-.input:hover {
-  border-color: var(--text-2);
+@media (hover: hover) {
+  .input:hover {
+    border-color: var(--text-2);
+  }
 }
 .input:focus,
 .input:focus-visible {
@@ -561,16 +573,20 @@
   color: var(--nav-active);
   font-weight: var(--fw-sb);
 }
-.toastAction:hover {
-  background: rgba(134, 211, 163, 0.24);
+@media (hover: hover) {
+  .toastAction:hover {
+    background: rgba(134, 211, 163, 0.24);
+  }
 }
 .toastClose {
   border-radius: var(--r-sm);
   color: #c3cbd2;
 }
-.toastClose:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+@media (hover: hover) {
+  .toastClose:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
 }
 .toast :focus-visible {
   box-shadow: 0 0 0 2px var(--text), 0 0 0 4px var(--nav-active);
@@ -632,8 +648,10 @@ dialog.sheet {
   min-height: 60px;
   border-radius: var(--r-md);
 }
-.rowBtn:hover {
-  background: var(--bg);
+@media (hover: hover) {
+  .rowBtn:hover {
+    background: var(--bg);
+  }
 }
 @media (min-width: 700px) and (max-width: 1023px) {
   dialog.sheet {

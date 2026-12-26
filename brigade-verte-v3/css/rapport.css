@@ -512,8 +512,10 @@
   font-weight: var(--fw-sb);
   color: var(--green-700);
 }
-.tAct:hover {
-  background: var(--bg);
+@media (hover: hover) {
+  .tAct:hover {
+    background: var(--bg);
+  }
 }
 .tAct:focus-visible {
   box-shadow: var(--focus);
@@ -596,7 +598,7 @@
   }
   .rpLayout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(400px, 520px);
+    grid-template-columns: minmax(320px, 1fr) minmax(0, 520px); /* les bons gardent toujours une largeur lisible */
     gap: var(--s7);
     align-items: start;
     margin-top: var(--s6);

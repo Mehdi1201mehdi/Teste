@@ -162,9 +162,11 @@
   line-height: 1.2;
   transition: color var(--t-fast) var(--ease-out);
 }
-.sidebar .vsBtn:hover {
-  background: none;
-  color: var(--text);
+@media (hover: hover) {
+  .sidebar .vsBtn:hover {
+    background: none;
+    color: var(--text);
+  }
 }
 .vsIcon {
   position: relative;
@@ -409,10 +411,12 @@
     border-radius: var(--r-md);
     color: var(--on-dark-2);
   }
-  .sidebar .vsBtn:hover,
-  .sideSettings:hover {
-    color: var(--on-dark);
-    background: rgba(255, 255, 255, 0.06);
+  @media (hover: hover) {
+    .sidebar .vsBtn:hover,
+    .sideSettings:hover {
+      color: var(--on-dark);
+      background: rgba(255, 255, 255, 0.06);
+    }
   }
   .sidebar .vsBtn[aria-current="page"] {
     color: #fff;
@@ -549,10 +553,12 @@
     font-weight: var(--fw-m);
     text-align: left;
   }
-  .sidebar .vsBtn:hover,
-  .sideSettings:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.06);
+  @media (hover: hover) {
+    .sidebar .vsBtn:hover,
+    .sideSettings:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
   }
   .vsIcon {
     position: static;

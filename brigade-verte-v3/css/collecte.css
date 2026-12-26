@@ -108,8 +108,10 @@
   font-size: 1.0625rem;
   color: var(--text);
 }
-#viewCollecte .colForm .input:hover {
-  border-color: var(--text-2);
+@media (hover: hover) {
+  #viewCollecte .colForm .input:hover {
+    border-color: var(--text-2);
+  }
 }
 #viewCollecte .colForm .input:focus,
 #viewCollecte .colForm .input:focus-visible {

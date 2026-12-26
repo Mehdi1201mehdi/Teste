@@ -29,8 +29,10 @@
   width: 18px;
   height: 18px;
 }
-.vsBtn:hover {
-  color: var(--slate-ink);
+@media (hover: hover) {
+  .vsBtn:hover {
+    color: var(--slate-ink);
+  }
 }
 .vsBtn[aria-current="page"] {
   background: var(--sheet);
@@ -69,9 +71,11 @@
   color: var(--slate-ink);
   transition: border-color var(--t), background var(--t);
 }
-.stamp:hover {
-  border-color: var(--glow);
-  background: rgba(199, 242, 107, 0.06);
+@media (hover: hover) {
+  .stamp:hover {
+    border-color: var(--glow);
+    background: rgba(199, 242, 107, 0.06);
+  }
 }
 
 .stampDate {
@@ -257,10 +261,12 @@
 }
 .input::placeholder {
   color: var(--muted);
-  opacity: 0.85;
+  opacity: 1;
 }
-.input:hover {
-  border-color: var(--line-strong);
+@media (hover: hover) {
+  .input:hover {
+    border-color: var(--line-strong);
+  }
 }
 .input:focus-visible,
 .input:focus {
@@ -305,9 +311,11 @@
   gap: 6px;
   color: var(--muted);
 }
-.comboClear:hover {
-  background: var(--paper-2);
-  color: var(--ink);
+@media (hover: hover) {
+  .comboClear:hover {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
 }
 .comboAdd {
   padding: 0 var(--s3);
@@ -353,9 +361,13 @@
   text-align: left;
   font-size: var(--fs-base);
 }
-.sug:hover,
 .sug[aria-selected="true"] {
   background: var(--paper);
+}
+@media (hover: hover) {
+  .sug:hover {
+    background: var(--paper);
+  }
 }
 .sugName {
   flex: 1;
@@ -428,8 +440,10 @@
   width: 16px;
   height: 16px;
 }
-.chipBtn:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .chipBtn:hover {
+    border-color: var(--ink);
+  }
 }
 .chipBtn[aria-busy="true"] {
   border-color: var(--brand);
@@ -552,7 +566,11 @@
   background: var(--sheet);
   transition: border-color var(--t-fast), background var(--t-fast);
 }
-.gpsCand:hover { border-color: var(--ink); }
+@media (hover: hover) {
+  .gpsCand:hover {
+    border-color: var(--ink);
+  }
+}
 .gpsCand:first-child:not(.is-chosen) { background: var(--paper); }
 .gpsCand.is-chosen { border-color: var(--brand); background: var(--brand-tint); }
 .gpsCand .icon { grid-row: span 2; width: 18px; height: 18px; color: var(--brand); }
@@ -601,8 +619,10 @@
   font-size: var(--fs-xs);
   color: var(--ink-2);
 }
-.sectorTag:hover {
-  background: var(--paper);
+@media (hover: hover) {
+  .sectorTag:hover {
+    background: var(--paper);
+  }
 }
 .sectorTag .icon {
   width: 14px;
@@ -635,7 +655,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  transition: all var(--t-fast);
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
 .sectorOpt::before {
   content: "";
@@ -671,8 +691,10 @@
   color: var(--ink-2);
   transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
 }
-.toggle:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .toggle:hover {
+    border-color: var(--ink);
+  }
 }
 .toggle:active {
   transform: scale(0.97);
@@ -742,8 +764,10 @@
   border-radius: 6px;
   color: var(--signal-strong);
 }
-.chip:hover .x {
-  background: var(--signal-tint);
+@media (hover: hover) {
+  .chip:hover .x {
+    background: var(--signal-tint);
+  }
 }
 .chip .x .icon {
   width: 14px;
@@ -775,8 +799,10 @@
   height: 14px;
   color: var(--muted);
 }
-.pick:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .pick:hover {
+    border-color: var(--ink);
+  }
 }
 .pick:active {
   transform: scale(0.97);
@@ -875,30 +901,38 @@
   background: var(--signal);
   color: var(--signal-ink);
 }
-.btn--signal:hover {
-  background: var(--signal-strong);
+@media (hover: hover) {
+  .btn--signal:hover {
+    background: var(--signal-strong);
+  }
 }
 .btn--line {
   border-color: var(--line-strong);
   background: var(--sheet);
   color: var(--ink);
 }
-.btn--line:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .btn--line:hover {
+    border-color: var(--ink);
+  }
 }
 .btn--quiet {
   color: var(--ink-2);
   padding: 0 var(--s3);
 }
-.btn--quiet:hover {
-  background: var(--paper-2);
+@media (hover: hover) {
+  .btn--quiet:hover {
+    background: var(--paper-2);
+  }
 }
 .btn--danger {
   background: var(--danger);
   color: #fff;
 }
-.btn--danger:hover {
-  background: #8f1b12;
+@media (hover: hover) {
+  .btn--danger:hover {
+    background: #8f1b12;
+  }
 }
 .btn.is-done {
   background: var(--ok);
@@ -919,8 +953,10 @@
   width: 16px;
   height: 16px;
 }
-.linkBtn:hover {
-  background: var(--paper-2);
+@media (hover: hover) {
+  .linkBtn:hover {
+    background: var(--paper-2);
+  }
 }
 .iconBtn {
   width: 44px;
@@ -930,8 +966,10 @@
   border-radius: var(--r-sm);
   color: var(--ink-2);
 }
-.iconBtn:hover {
-  background: var(--paper-2);
+@media (hover: hover) {
+  .iconBtn:hover {
+    background: var(--paper-2);
+  }
 }
 
 .actionHint {
@@ -1100,8 +1138,10 @@ dialog::backdrop {
   text-align: left;
   color: var(--ink);
 }
-.rowBtn:hover {
-  background: var(--paper);
+@media (hover: hover) {
+  .rowBtn:hover {
+    background: var(--paper);
+  }
 }
 .rowBtn .icon {
   color: var(--ink-2);
@@ -1566,7 +1606,11 @@ dialog::backdrop {
   white-space: nowrap;
   transition: background var(--t-fast);
 }
-.toastAction:hover { background: rgba(199, 242, 107, 0.24); }
+@media (hover: hover) {
+  .toastAction:hover {
+    background: rgba(199, 242, 107, 0.24);
+  }
+}
 .toastClose {
   display: grid;
   place-items: center;
@@ -1577,7 +1621,11 @@ dialog::backdrop {
   color: var(--slate-muted);
   transition: color var(--t-fast), background var(--t-fast);
 }
-.toastClose:hover { color: var(--slate-ink); background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) {
+  .toastClose:hover {
+    color: var(--slate-ink); background: rgba(255, 255, 255, 0.06);
+  }
+}
 .toastClose .icon { width: 18px; height: 18px; }
 .toast :focus-visible { box-shadow: 0 0 0 2px var(--slate), 0 0 0 4px var(--glow); outline: none; }
 @media (min-width: 1024px) {

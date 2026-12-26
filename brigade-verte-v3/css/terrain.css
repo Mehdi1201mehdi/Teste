@@ -814,10 +814,15 @@
 .view--terrain #stageBack:focus-visible {
   box-shadow: var(--focus);
 }
-.view--terrain #stageNext.is-done,
-.view--terrain #stageNext.is-done:hover {
+.view--terrain #stageNext.is-done {
   background: var(--ok);
   color: #fff;
+}
+@media (hover: hover) {
+  .view--terrain #stageNext.is-done:hover {
+    background: var(--ok);
+    color: #fff;
+  }
 }
 @keyframes trCheckPop {
   0% {

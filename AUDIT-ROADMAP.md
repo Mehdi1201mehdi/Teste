@@ -1,6 +1,6 @@
 # Brigade Verte — Audit & feuille de route
 
-_Audit du 24/09/2026, complété le 17/11/2026 · application `brigade-verte-v3` · complète `DESIGN-SYSTEM.md`._
+_Audit du 24/09/2026, complété le 17/11/2026 · application `brigade-verte-v3` · complète `DESIGN.md`._
 
 ## 1. Ce qui existe (et qu'on garde)
 
@@ -153,12 +153,13 @@ Analyse : audit technique & données, expert métier, designer UX/UI. Réalisati
 
 ## 9. Version 7 (24/12/2026)
 
-- **Design** : voir `DESIGN-SYSTEM.md` (silhouette des secteurs, plaque de rue, une action principale par écran).
+- **Design** : voir `DESIGN.md` (silhouette des secteurs, plaque de rue, une action principale par écran).
 - **Publication** : `build.mjs` regroupe scripts et styles (49 → 9 requêtes au premier chargement).
 - **Tests** : versionnés dans `tests/`, lancés sur la version construite, mise à jour depuis la v6.1 comprise.
 - **Semaine 53** : aucune règle publiée trouvée. L'écran Collecte invite à vérifier la date sur amiens.fr autour des semaines 53 et 1.
 - **Restant** : essais sur vrais téléphones (ouverture d'Outlook Android, GPS en rue).
 - **Localisation (7.0.1)** : « Localisation impossible » sur tous les téléphones. Le délai de 12 s courait pendant la demande d'autorisation, une position de plus de 30 s était ignorée, et Wi-Fi / antennes n'étaient jamais demandés. Corrigé dans `geo.js`, cas reproduits dans `tests/gps.cjs`.
-- **7.1.0 (25/12/2026)** : design « maquette », blocs qui s'enfoncent, appui maintenu pour clôturer. Voir `DESIGN-SYSTEM.md`.
-- **8.0.0 (25/12/2026)** : identité « Amiens, affiche et émail ». Habillage seul : aucun fichier de `js/` ni de `data/` modifié. Voir `DESIGN-SYSTEM.md`.
-- **9.0.0 (25/12/2026)** : identité « Relevé urbain », `/suivi/` compris. Aucun fichier de `js/` ni de `data/` modifié ; dans `/suivi/`, seuls les emojis et les teintes de secteur changent dans le script. Voir `DESIGN-SYSTEM.md`.
+- **7.1.0 (25/12/2026)** : design « maquette », blocs qui s'enfoncent, appui maintenu pour clôturer. Voir `DESIGN.md`.
+- **8.0.0 (25/12/2026)** : identité « Amiens, affiche et émail ». Habillage seul : aucun fichier de `js/` ni de `data/` modifié. Voir `DESIGN.md`.
+- **9.0.0 (25/12/2026)** : identité « Relevé urbain », `/suivi/` compris. Aucun fichier de `js/` ni de `data/` modifié ; dans `/suivi/`, seuls les emojis et les teintes de secteur changent dans le script. Voir `DESIGN.md`.
+- **9.1.0 (26/12/2026)** : contrôle avec les outils d'Impeccable, Hallmark, Emil Kowalski et DESIGN.md. Corrigés : adresses écrasées dans Rapports vers 1 024 px, « 128 bis » et « Enregistrer le dépôt » coupés, en-tête superposé en texte agrandi, survols collés au doigt, pluriels de `/suivi/`. Nouveau test `extremes.cjs`.

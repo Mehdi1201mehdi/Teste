@@ -156,12 +156,9 @@ main{max-width:752px; min-height:calc(100dvh - 110px); margin:0 auto; padding:20
 .bulk-ras.on{background:var(--ok); color:var(--ok-ink)}
 
 .num-toolbar{margin-bottom:12px}
-.load{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:16px; padding:14px 0}
-.spin{width:18px; height:18px; border:2.5px solid var(--line); border-top-color:var(--ink); border-radius:50%; animation:sp .7s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
 
 .num-list{display:grid; gap:6px}
+.num-src{margin:14px 0 0; font-size:14px; color:var(--muted)}
 .num-top{display:flex; align-items:stretch; gap:6px}
 .num-face{flex:1; display:flex; align-items:center; gap:12px; padding:0 14px; text-align:left; min-height:60px; background:var(--card-2)}
 .num-n{font-size:24px; font-weight:600; min-width:64px; letter-spacing:-.01em}
@@ -300,7 +297,7 @@ table.rep tr.grp-rue td{font-weight:600; border-top:1px solid var(--line)}
     <div class="street-head">
       <span class="sec" id="streetSector">Secteur</span>
       <h2 id="streetName">Rue</h2>
-      <div class="street-prog" id="streetProg">Chargement…</div>
+      <div class="street-prog" id="streetProg"></div>
       <label class="note-lbl" for="streetNote">Observation générale sur la rue</label>
       <textarea id="streetNote" class="street-note" placeholder="Ex. : rue barrée, travaux, commerce fermé…"></textarea>
       <button class="bulk-ras" id="bulkRas">✓ Toute la rue RAS</button>
@@ -309,8 +306,8 @@ table.rep tr.grp-rue td{font-weight:600; border-top:1px solid var(--line)}
     <div class="num-toolbar">
       <input id="numFilter" class="num-filter" type="search" placeholder="Aller à un numéro…" autocomplete="off" aria-label="Filtrer les numéros">
     </div>
-    <div class="load" id="numLoad" hidden><span class="spin"></span> Chargement des numéros de la rue…</div>
     <div id="numList" class="num-list"></div>
+    <p class="num-src">Numéros : Base Adresse Nationale, décembre 2026.</p>
   </section>
 
   <!-- VUE 4 : COMPTE RENDU -->
@@ -373,8 +370,6 @@ var SECTOR_META = {
 // Boutons rapides d'anomalie = catégories terrain demandées.
 var OBJETS = ["Bac OM", "Bac Jaune", "Conteneur Veolia", "Mobilier Commerce",
   "Objet", "Encombrant", "Dépôt", "Autre"];
-var ADRESSE_API = "https://api-adresse.data.gouv.fr/search/";
-var AMIENS_CITYCODE = "80021";
 var KEY = "brigade-suivi-v1";
 
 // ── Petits utilitaires ───────────────────────────────────────────────
@@ -401,7 +396,7 @@ function numKey(v) {
 
 // ── État + persistance (hors ligne) ──────────────────────────────────
 function fresh() {
-  return { agent: "", motif: "", date: new Date().toISOString().slice(0, 10),
+  return { agent: "", motif: "", date: stamp(),
     startedAt: null, lastAt: null, streets: {} };
 }
 var state = fresh();
@@ -409,9 +404,25 @@ function load() {
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || "null");
     if (saved && typeof saved === "object") { var f = fresh(); for (var k in f) if (!(k in saved)) saved[k] = f[k]; Object.assign(state, saved); }
+    if (!state.streets || typeof state.streets !== "object") state.streets = {};
   } catch (e) { /* stockage indisponible : état par défaut */ }
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+var saveFailed = false;
+/** Une rue seulement ouverte n'est pas gardée : ses numéros officiels reviennent du fichier. */
+function toStore() {
+  var streets = {};
+  Object.keys(state.streets).forEach(function (n) {
+    var d = state.streets[n], official = NUMEROS[n] ? NUMEROS[n].split(",").length : 0;
+    if (streetTouched(d) || d.nums.length > official) streets[n] = d;
+  });
+  return Object.assign({}, state, { streets: streets });
+}
+function save() {
+  clearTimeout(saveTimer);
+  var failed = false;
+  try { localStorage.setItem(KEY, JSON.stringify(toStore())); } catch (e) { failed = true; }
+  if (failed !== saveFailed) { saveFailed = failed; updateHeader(); }
+}
 var saveTimer = null;
 function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
 function touch() {
@@ -420,10 +431,19 @@ function touch() {
   state.lastAt = iso;
 }
 function resetAll() { var a = state.agent, mo = state.motif; state = fresh(); state.agent = a; state.motif = mo; save(); }
+/** Numéros officiels de la rue (fichier embarqué : disponibles hors connexion). */
+function addOfficial(d, name) {
+  if (!NUMEROS[name]) return;
+  var have = {}; d.nums.forEach(function (x) { have[numId(x.n)] = 1; });
+  NUMEROS[name].split(",").forEach(function (n) { if (!have[numId(n)]) d.nums.push({ n: n, k: "", objs: [], note: "" }); });
+}
+/** « 12 bis », « 12bis » : le même numéro. */
+function numId(n) { return norm(n).replace(/ /g, ""); }
 function streetState(name) {
   var d = state.streets[name];
-  if (!d) { d = { fetched: false, nums: [], note: "", firstAt: null, lastAt: null }; state.streets[name] = d; }
+  if (!d) { d = { nums: [], note: "", firstAt: null, lastAt: null }; state.streets[name] = d; }
   if (!Array.isArray(d.nums)) d.nums = [];
+  addOfficial(d, name);
   return d;
 }
 function touchStreet(d) {
@@ -453,6 +473,12 @@ function pl(n, un, plusieurs) { return n > 1 ? (plusieurs || un + "s") : un; }
 
 // ── Données rues + secteurs + numéros officiels ──────────────────────
 var RUES = [];
+// Base Adresse Nationale (Licence Ouverte 2.0), préparée par tools/numeros.py.
+var NUMEROS = {};
+function loadNumbers() {
+  return fetch("../data/numeros.json").then(function (r) { return r.json(); })
+    .then(function (j) { NUMEROS = j || {}; }).catch(function () { NUMEROS = {}; });
+}
 function loadStreets() {
   return fetch("../data/streets.json").then(function (r) { return r.json(); })
     .then(function (list) {
@@ -488,28 +514,6 @@ function searchStreets(query, limit) {
   }
   scored.sort(function (a, b) { return b.score - a.score; });
   return scored.slice(0, limit).map(function (x) { return x.r; });
-}
-function baseName(name) { return name.replace(/\(.*?\)/g, "").trim(); }
-function fetchHouseNumbers(name) {
-  var q = baseName(name), target = norm(q);
-  var url = ADRESSE_API + "?q=" + encodeURIComponent(q) + "&citycode=" + AMIENS_CITYCODE +
-    "&type=housenumber&autocomplete=0&limit=100";
-  return fetch(url).then(function (r) {
-    if (!r.ok) return null;
-    return r.json().then(function (j) {
-      var seen = {}, out = [];
-      (j.features || []).forEach(function (f) {
-        var p = f.properties || {};
-        if (!p.housenumber) return;
-        if (norm(p.street || p.name).indexOf(target) === -1) return;
-        var k = norm(p.housenumber);
-        if (seen[k]) return; seen[k] = 1;
-        out.push(String(p.housenumber));
-      });
-      out.sort(function (a, b) { return numKey(a) - numKey(b) || a.localeCompare(b, "fr"); });
-      return out;
-    });
-  }).catch(function () { return null; });
 }
 
 // ── Compte rendu (modèle + rendu + exports) ──────────────────────────
@@ -645,7 +649,11 @@ function download(filename, mime, content) {
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
 }
-function stamp() { return new Date().toISOString().slice(0, 10); }
+/** AAAA-MM-JJ, heure locale (l'heure universelle donnait la veille après minuit). */
+function stamp() {
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
 function exportCSV() {
   var rows = rowsForExport().rows;
   var head = ["Secteur", "Rue", "N°", "Objet", "Précision"];
@@ -679,7 +687,10 @@ function nav(view, data, push) {
 }
 function applyRoute(view, data) {
   if (view === "sectors") { renderSectors(); showView("sectors"); }
-  else if (view === "streets") { currentSector = data.sector; renderStreetList(); showView("streets"); }
+  else if (view === "streets") {
+    if (currentSector !== data.sector) $("streetFilter").value = "";
+    currentSector = data.sector; renderStreetList($("streetFilter").value); showView("streets");
+  }
   else if (view === "street") { currentStreet = data.street; currentSector = data.sector || currentSector; renderStreet(); showView("street"); }
   else if (view === "report") { renderReport($("reportDoc")); showView("report"); }
   var fab = $("goReport"); if (fab) fab.hidden = view === "report";
@@ -704,7 +715,7 @@ function updateHeader() {
   $("hRues").textContent = s.rues;
   $("hNums").textContent = s.nums;
   $("hPb").textContent = s.pb;
-  $("saveDot").textContent = navigator.onLine ? "Enregistré" : "Hors ligne — enregistré";
+  $("saveDot").textContent = saveFailed ? "Non enregistré : téléphone plein" : navigator.onLine ? "Enregistré" : "Hors ligne — enregistré";
 }
 
 function sectorProgress(sec) {
@@ -776,32 +787,20 @@ function renderStreet() {
   filter.value = "";
   filter.oninput = function () { renderNums(d, filter.value); };
   $("bulkRas").onclick = function () {
+    if (!d.nums.length) return toast("Ajoutez d'abord un numéro.");
     if (streetIsDone(d)) { d.nums.forEach(function (x) { if (x.k === "ok") x.k = ""; }); }
     else { d.nums.forEach(function (x) { if (x.k !== "pb") x.k = "ok"; }); touchStreet(d); }
     save(); renderNums(d, filter.value); updateStreetHeader(d); updateHeader();
   };
   updateStreetHeader(d);
-  ensureNumbers(d).then(function () { renderNums(d, filter.value); });
+  renderNums(d, "");
 }
 function updateStreetHeader(d) {
   var c = numCounts(d);
   $("streetProg").textContent = c.total
-    ? (c.seen + "/" + c.total + " numéros" + (c.pb ? " · " + c.pb + " anomalie" + (c.pb > 1 ? "s" : "") : ""))
-    : "Chargement…";
+    ? (c.seen + "/" + c.total + " " + pl(c.total, "numéro") + (c.pb ? " · " + c.pb + " anomalie" + (c.pb > 1 ? "s" : "") : ""))
+    : "Aucun numéro officiel";
   $("bulkRas").classList.toggle("on", streetIsDone(d));
-}
-function ensureNumbers(d) {
-  if (d.fetched) return Promise.resolve();
-  $("numLoad").hidden = false;
-  return fetchHouseNumbers(currentStreet).then(function (got) {
-    $("numLoad").hidden = true;
-    d.fetched = true;
-    if (got && got.length) {
-      var have = {}; d.nums.forEach(function (x) { have[norm(x.n)] = 1; });
-      got.forEach(function (n) { if (!have[norm(n)]) d.nums.push({ n: n, k: "", objs: [], note: "" }); });
-      save();
-    }
-  });
 }
 function renderNums(d, filter) {
   filter = filter || "";
@@ -811,9 +810,7 @@ function renderNums(d, filter) {
   var shown = q ? d.nums.filter(function (x) { return norm(x.n).indexOf(q) !== -1; }) : d.nums;
   if (!d.nums.length) {
     var warn = el("div", "num-empty");
-    warn.innerHTML = navigator.onLine
-      ? "Aucun numéro trouvé pour cette rue.<br>Ajoutez-les ci-dessous."
-      : "Numéros indisponibles hors ligne.<br>Ils se chargeront au retour du réseau, ou ajoutez-les manuellement.";
+    warn.innerHTML = "Aucun numéro officiel pour cette voie.<br>Ajoutez-les ci-dessous.";
     box.appendChild(warn);
   }
   shown.forEach(function (rec) { box.appendChild(numRow(d, rec)); });
@@ -875,7 +872,7 @@ function manualAdder(d) {
   var btn = el("button", "manual-btn", "＋");
   function add() {
     var v = inp.value.trim(); if (!v) return;
-    var exists = d.nums.some(function (x) { return norm(x.n) === norm(v); });
+    var exists = d.nums.some(function (x) { return numId(x.n) === numId(v); });
     if (!exists) d.nums.push({ n: v, k: "", objs: [], note: "" });
     inp.value = ""; save(); renderNums(d, $("numFilter").value); updateStreetHeader(d);
   }
@@ -904,9 +901,11 @@ function initGlobalSearch() {
   document.addEventListener("click", function (e) { if (!e.target.closest(".search-wrap")) box.hidden = true; });
 }
 
+var toastTimer = null;
 function toast(msg) {
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
-  setTimeout(function () { t.classList.remove("show"); }, 1900);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
 }
 function copyText(txt) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -929,7 +928,7 @@ function initReportActions() {
   $("expSms").onclick = function () { window.location.href = "sms:?&body=" + encodeURIComponent(reportText()); };
   $("expMail").onclick = function () {
     var subject = "Compte rendu tournée préventive — " + new Date().toLocaleDateString("fr-FR");
-    window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(reportText());
+    window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(reportText().replace(/\n/g, "\r\n"));
   };
   $("expCsv").onclick = exportCSV;
   $("expXls").onclick = exportXLS;
@@ -957,13 +956,10 @@ function bindChrome() {
 
   $("streetFilter").oninput = function (e) { renderStreetList(e.target.value); };
 
-  window.addEventListener("online", function () {
-    updateHeader();
-    if (currentStreet && $("view-street").classList.contains("active")) {
-      var d = streetState(currentStreet);
-      if (!d.nums.length) { d.fetched = false; ensureNumbers(d).then(function () { renderNums(d, $("numFilter").value); }); }
-    }
-  });
+  window.addEventListener("online", updateHeader);
+  // Téléphone verrouillé ou page quittée juste après une frappe : rien ne se perd.
+  window.addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) save(); });
   window.addEventListener("offline", updateHeader);
 
   // Clavier mobile : recentre le champ actif (délégation → champs dynamiques inclus).
@@ -985,7 +981,7 @@ function initRouter() {
 
 function main() {
   load();
-  loadStreets().then(function () {
+  Promise.all([loadStreets(), loadNumbers()]).then(function () {
     bindChrome();
     initGlobalSearch();
     initReportActions();

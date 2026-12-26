@@ -250,7 +250,7 @@ function errorCard(msg) {
 
 function useButton(rue, num) {
   if (!hooks.useAddress) return "";
-  const where = num ? `au ${num} ${rue.rue}` : `dans la rue ${rue.rue}`;
+  const where = num ? `${num} ${rue.rue}` : rue.rue;
   return `<button type="button" class="btn btn--primary colUse" id="colUse" aria-label="Relever un dépôt ici, ${esc(where)}">${icon("plus")}<span>Relever un dépôt ici</span></button>`;
 }
 
@@ -280,7 +280,7 @@ function renderStreet(res, rue, numRaw) {
     box.querySelectorAll("[data-near]").forEach((b) => {
       b.onclick = () => {
         const v = near[+b.dataset.near];
-        renderStreet({ ...res, exact: res.rows.filter((r) => r.voie === v), near: [] }, { ...rue, rue: v }, numRaw);
+        renderStreet({ ...res, exact: res.rows.filter((r) => r.voie === v), near: [] }, { ...rue, rue: v, source: rue }, numRaw);
       };
     });
     return;
@@ -327,7 +327,8 @@ function renderStreet(res, rue, numRaw) {
 
 function bindUse(rue, num) {
   const b = $("colUse");
-  if (b) b.onclick = () => hooks.useAddress?.(rue, num);
+  // Voie proche : le bon garde le nom de rue de l'application, pas celui du fichier.
+  if (b) b.onclick = () => hooks.useAddress?.(rue.source || rue, num);
 }
 
 function renderCommune(res, name) {
@@ -466,13 +467,15 @@ export function initCollecte(opts = {}) {
   window.addEventListener("offline", renderIdle);
   renderRecent();
   renderIdle();
-  onRoute((view) => {
-    if (view !== "collecte") return;
+  const refresh = () => {
+    if ($("viewCollecte").hidden) return;
     refreshWeek();
     if (current?.kind === "rue") map.setTarget(current.rue.rue, { fly: false });
     // Vue restée ouverte après minuit : « aujourd'hui » et les reports sont recalculés (cache, sans réseau).
     if (current && renderedDay && renderedDay !== dayKey()) run();
-  });
+  };
+  onRoute(refresh);
+  document.addEventListener("visibilitychange", () => !document.hidden && refresh());
 }
 
 /** Ouvre la vue Collecte sur une adresse (depuis la carte « lieu » du Terrain). */

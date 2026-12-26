@@ -193,21 +193,32 @@ export function nextPickup(schedule, from = new Date(), { commune = false } = {}
   const { days, parity } = parseSchedule(schedule);
   if (!days.length) return null;
   const start = new Date(from.getFullYear(), from.getMonth(), from.getDate());
-  for (let i = 0; i < 21; i++) {
+  let best = null;
+  const keep = (c) => {
+    if (c.date >= start && (!best || c.date < best.date)) best = c;
+  };
+  // On part de la semaine passée : un férié d'hier peut être reporté à aujourd'hui.
+  for (let i = -6; i < 21; i++) {
     const d = new Date(start);
     d.setDate(start.getDate() + i);
     if (!days.includes(d.getDay())) continue;
     if (parity && (isoWeek(d) % 2 === 0 ? "paire" : "impaire") !== parity) continue;
-    if (!isOffDay(d)) return { date: d, moved: false };
+    if (!isOffDay(d)) {
+      keep({ date: d, moved: false });
+      continue;
+    }
     // Férié tombant un mercredi à Amiens (ou un dimanche) : la règle publiée ne
     // dit pas où va la collecte — on ne l'invente pas, l'agent est invité à vérifier.
-    if (!commune && (d.getDay() === 3 || d.getDay() === 0)) return { date: d, moved: false, unsure: true };
+    if (!commune && (d.getDay() === 3 || d.getDay() === 0)) {
+      keep({ date: d, moved: false, unsure: true });
+      continue;
+    }
     const m = new Date(d);
     if (commune) m.setDate(d.getDate() + 1);
     else m.setDate(d.getDate() + (3 - d.getDay())); // mercredi de la même semaine
-    if (m >= start) return { date: m, moved: true };
+    keep({ date: m, moved: true });
   }
-  return null;
+  return best;
 }
 
 /** « aujourd'hui », « demain », « jeudi 26/09 ». */

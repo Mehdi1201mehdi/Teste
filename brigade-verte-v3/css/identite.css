@@ -290,7 +290,8 @@ body {
   justify-content: flex-start;
   gap: 16px 10px;
   min-width: 36px;
-  height: 34px;
+  height: 44px;
+  padding-block: 5px; /* 34 px de logo, centrés sur les 44 px de l'en-tête */
   overflow: hidden;
 }
 .appbar .wordmark {

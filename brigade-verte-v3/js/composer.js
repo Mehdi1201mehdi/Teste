@@ -9,7 +9,7 @@
 import { $, esc, scrollBehavior } from "./utils.js";
 import { state, save, emptyCurrent, newBpId } from "./storage.js";
 import { SECTEURS, TITRE, nomSecteur, secStyle, resolveSector } from "./sectors.js";
-import { buildBp, adresseText, mailLine, splitPrecisions, addressOk, wastesOk, findDuplicate } from "./bp.js";
+import { buildBp, numeroDe, adresseText, mailLine, splitPrecisions, addressOk, wastesOk, findDuplicate } from "./bp.js";
 import { showStreetSuggest, streetEntry, getStreets } from "./streets.js";
 import { showWasteSuggest, resolveTypedWaste, frequent, categories, categoryItems, shortCat, pickButtons, familyIcon, familyGroups } from "./waste.js";
 import { showSuggestions, hideSuggestions, bindComboKeys, renderChips } from "./components.js";
@@ -48,9 +48,13 @@ export function chooseRue(rue, { fly = true, keepGps = false } = {}) {
   map.setTarget(rue.rue, { fly });
   map.clearProbe();
   $("mapPick").hidden = true;
+  $("sectorPicker").hidden = true;
+  $("sectorTag").setAttribute("aria-expanded", "false");
   renderPlace();
   renderComposer();
   save();
+  // Rue corrigée après la saisie du numéro : le secteur est revérifié.
+  if (c.numero) refineSector();
   // Le numéro est la prochaine info utile : on y place le curseur (sans ouvrir
   // le clavier de force sur mobile si l'agent venait de la carte).
   if (!window.matchMedia("(pointer: coarse)").matches) $("numeroRue").focus();
@@ -167,7 +171,7 @@ async function refineSector() {
     renderPlace();
     renderComposer();
     save();
-    toast(`Secteur ajusté d'après le numéro : ${s}`);
+    toast(`Secteur ajusté d'après le numéro : ${nomSecteur(s)}.`);
   }
 }
 
@@ -354,7 +358,10 @@ async function useMyPosition(btn) {
       },
     });
     // Annulée pendant l'identification de la rue (croix, ou rue choisie à la main).
-    if (ctrl.signal.aborted) return hideGpsPanel();
+    if (ctrl.signal.aborted) {
+      gpsStatus("");
+      return hideGpsPanel();
+    }
     const { fix, decision } = res;
     // À plus de 2 km de toute rue connue : l'agent est hors d'Amiens (ou le GPS
     // se trompe lourdement) — proposer des rues à 100 km n'aurait aucun sens.
@@ -421,7 +428,7 @@ async function useMyPosition(btn) {
       hint: e?.hint ? esc(e.hint) : "En attendant : recherchez la rue par son nom ou touchez la carte.",
     });
   } finally {
-    locating = null;
+    if (locating === ctrl) locating = null;
     map.setLocating(false);
     buttons.forEach((b) => b.removeAttribute("aria-busy"));
   }
@@ -664,12 +671,10 @@ function undoSave(id, before) {
     else delete state.wasteFreq[w];
   });
   invalidateMail();
+  locating?.abort();
   state.editing = null;
-  state.current = before;
-  $("streetInput").value = before.rue?.rue || "";
-  $("numeroRue").value = before.numero || "";
-  $("precCustom").value = before.precisionCustom || "";
-  map.setTarget(before.rue?.rue || null, { fly: false });
+  state.parked = null;
+  fillCurrent(before);
   hideSavedFlash();
   hooks.changed({});
   go("terrain", before.rue ? 2 : 1);
@@ -692,7 +697,6 @@ function saveBp() {
     // Les champs non saisis ici (date de création, identifiant, note… des
     // versions précédentes) sont conservés ; l'heure de modification est notée.
     state.bps[index] = { ...state.bps[index], ...bp, updatedAt: new Date().toISOString() };
-    state.editing = null;
   } else {
     // Date et heure réelles du relevé (les bons plus anciens n'en ont pas :
     // aucune heure n'est jamais inventée pour eux).
@@ -705,6 +709,7 @@ function saveBp() {
   const note = invalidateMail();
   // Le bon est sauvegardé tout de suite (rien ne peut se perdre) ; seul
   // l'affichage marque une courte pause pour montrer la coche sur le bouton.
+  const parked = wasEditing ? state.parked : null;
   state.current = emptyCurrent();
   state.editing = null;
   save();
@@ -714,12 +719,14 @@ function saveBp() {
     const next = $("stageNext");
     next.classList.remove("is-done");
     resetCurrent({ silent: true });
+    if (parked) fillCurrent(parked);
     hooks.changed({ fresh: wasEditing ? -1 : index });
-    go("terrain", 1);
+    // L'agent est peut-être déjà passé à un autre écran : on ne l'en sort pas.
+    if (state.view === "terrain") go("terrain", 1);
     replay($("hudCount"), "is-ticking");
     document.querySelectorAll(".navCount").forEach((el) => replay(el, "is-ticking"));
     const what = wasEditing ? `Bon n°${index + 1} mis à jour` : `Dépôt n°${index + 1} enregistré`;
-    showSavedFlash(wasEditing ? `${what}.` : `${what} — prêt pour le suivant.`);
+    showSavedFlash(wasEditing ? `${what}.${parked ? " Votre saisie en cours est de retour." : ""}` : `${what} — prêt pour le suivant.`);
     // « Annuler » seulement pour une création (une modification se refait par « Modifier »).
     toast(`${what}.${note}`, wasEditing ? null : { label: "Annuler", onClick: () => undoSave(id, before) }, note ? "warn" : "ok");
     // Prêt pour le dépôt suivant : curseur dans « Rue » (sans ouvrir le clavier de force sur mobile).
@@ -733,9 +740,33 @@ function saveBp() {
   saveTimer = setTimeout(finish, 380);
 }
 
+/** Remet une saisie dans l'état et dans les champs. */
+function fillCurrent(c) {
+  state.current = c;
+  $("streetInput").value = c.rue?.rue || "";
+  $("numeroRue").value = c.numero || "";
+  $("precCustom").value = c.precisionCustom || "";
+  map.setTarget(c.rue?.rue || null, { fly: false });
+}
+
+const hasContent = (c) => !!(c.rue || c.numero || c.precisions.length || (c.precisionCustom || "").trim() || c.wastes.length);
+
+/** Fin d'une modification sans enregistrer : la saisie mise de côté revient. */
+export function dropEdit() {
+  const parked = state.parked;
+  resetCurrent({ silent: true });
+  if (!parked) return;
+  fillCurrent(parked);
+  renderAllComposer();
+  save();
+}
+
 export function resetCurrent({ silent = false } = {}) {
+  // Une localisation encore en cours ne doit pas remplir la saisie suivante.
+  locating?.abort();
   state.current = emptyCurrent();
   state.editing = null;
+  state.parked = null;
   $("streetInput").value = "";
   $("numeroRue").value = "";
   $("precCustom").value = "";
@@ -759,10 +790,14 @@ export function editBp(i) {
   const rue = getStreets().find((r) => r.rue === bp.rue);
   const { keys, custom } = splitPrecisions(bp);
   hideSavedFlash();
+  locating?.abort();
+  hideGpsPanel();
+  // Un dépôt commencé n'est pas perdu : il est mis de côté le temps de corriger.
+  if (state.editing == null && hasContent(state.current)) state.parked = state.current;
   state.editing = i;
   state.current = {
     rue: rue ? { rue: rue.rue, lon: rue.lon, lat: rue.lat, secteur: rue.secteur } : { rue: bp.rue, secteur: bp.secteur },
-    numero: bp.numero || "",
+    numero: numeroDe(bp),
     secteur: bp.secteur,
     secteurAuto: !rue || rue.secteur === bp.secteur,
     precisions: keys,
@@ -770,7 +805,7 @@ export function editBp(i) {
     wastes: [...(bp.wastes || [])],
   };
   $("streetInput").value = bp.rue;
-  $("numeroRue").value = bp.numero || "";
+  $("numeroRue").value = state.current.numero;
   $("precCustom").value = custom;
   map.setTarget(bp.rue);
   renderAllComposer();
@@ -782,7 +817,7 @@ export function editBp(i) {
 
 function cancelEdit() {
   const n = state.editing + 1;
-  resetCurrent({ silent: true });
+  dropEdit();
   hooks.changed({});
   go("terrain", 1);
   toast(`Modification du bon n°${n} annulée.`);

@@ -3,24 +3,31 @@
 // issus du service WFS d'Amiens Métropole — plus aucun appel WFS à l'exécution.
 // Toute panne réseau est absorbée ici : l'appelant reçoit simplement `null`.
 
-const ADRESSE_API = "https://api-adresse.data.gouv.fr/search/";
+// Service de la Géoplateforme IGN ; l'ancienne adresse, officiellement arrêtée en
+// janvier 2026, ne sert plus que de secours.
+const ADRESSE_APIS = ["https://data.geopf.fr/geocodage/search", "https://api-adresse.data.gouv.fr/search/"];
 const AMIENS_CITYCODE = "80021";
 
-/** Géocode "numéro + rue" à Amiens et renvoie [lon, lat], ou null si indisponible. */
+/**
+ * Géocode "numéro + rue" à Amiens et renvoie [lon, lat], ou null si indisponible.
+ * Un numéro inconnu du service est ramené au milieu de la rue, ou à une autre
+ * voie : ce point ne dit rien du numéro, il est ignoré.
+ */
 export async function geocodeAddress(numero, rue) {
-  try {
-    const q = `${numero} ${rue} Amiens`;
-    const url = `${ADRESSE_API}?q=${encodeURIComponent(q)}&citycode=${AMIENS_CITYCODE}&limit=1`;
-    // Réseau faible : abandon après 4 s, le secteur de la rue reste valable.
-    const r = await fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
-    if (!r.ok) return null;
-    const j = await r.json();
-    const f = (j.features || [])[0];
-    if (f && f.geometry) return f.geometry.coordinates;
-    return null;
-  } catch (e) {
-    return null;
+  const q = `?q=${encodeURIComponent(`${numero} ${rue} Amiens`)}&citycode=${AMIENS_CITYCODE}&limit=1`;
+  for (const base of ADRESSE_APIS) {
+    try {
+      // Réseau faible : abandon après 4 s, le secteur de la rue reste valable.
+      const r = await fetch(base + q, { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined });
+      if (!r.ok) continue;
+      const f = ((await r.json()).features || [])[0];
+      const p = f?.properties || {};
+      return f?.geometry && p.type === "housenumber" && p.score >= 0.7 ? f.geometry.coordinates : null;
+    } catch (e) {
+      /* service injoignable : adresse suivante */
+    }
   }
+  return null;
 }
 
 /* ─── Géocodage inverse : coordonnées → adresse la plus proche ───

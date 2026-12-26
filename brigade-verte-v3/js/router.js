@@ -94,6 +94,8 @@ export function go(view, stage = state.stage, { replace = false } = {}) {
   if (view === "terrain" && stage > state.stage && !canEnterStage(stage)) {
     return blockedMessage(stage) || false;
   }
+  // Saisie vidée depuis un autre écran (clôture, import) : on repart du lieu.
+  if (view === "terrain" && !canEnterStage(stage)) stage = 1;
   const prevView = state.view;
   const dir = view === state.view ? Math.sign(stage - state.stage) : 0;
   const entry = { view, stage };

@@ -289,6 +289,8 @@ function duplicateBp(i) {
   bp.id = newBpId();
   delete bp.updatedAt;
   state.bps.splice(i + 1, 0, bp);
+  // Le bon en cours de modification a pu descendre d'un rang.
+  if (state.editing != null && state.editing > i) state.editing++;
   const note = invalidateMail();
   hooks.changed({ fresh: i + 1 });
   save();
@@ -315,7 +317,8 @@ function delBp(i) {
   const removed = state.bps[i];
   if (!removed) return;
   state.bps.splice(i, 1);
-  if (state.editing === i) state.editing = null;
+  // Le bon supprimé était en cours de modification : sa saisie part avec lui.
+  if (state.editing === i) hooks.dropEdit();
   else if (state.editing != null && state.editing > i) state.editing--;
   const note = invalidateMail();
   hooks.changed({});
@@ -325,7 +328,9 @@ function delBp(i) {
   toast(`Bon n°${i + 1} supprimé.${note}`, {
     label: "Annuler",
     onClick: () => {
-      state.bps.splice(Math.min(i, state.bps.length), 0, removed);
+      const at = Math.min(i, state.bps.length);
+      state.bps.splice(at, 0, removed);
+      if (state.editing != null && state.editing >= at) state.editing++;
       invalidateMail();
       hooks.changed({ fresh: i });
       save();
@@ -358,6 +363,7 @@ async function clearTour({ sent = false, held = false } = {}) {
   openKeys.clear();
   resetLedgerFilters();
   askSent("");
+  $("sendFallback").hidden = true;
   showTab("message");
   hooks.changed({});
   go("accueil");
@@ -366,6 +372,7 @@ async function clearTour({ sent = false, held = false } = {}) {
     label: "Annuler",
     onClick: () => {
       // Un bon relevé entre-temps est conservé, à la suite des anciens.
+      if (state.editing != null) state.editing += before.bps.length;
       state.bps = [...before.bps, ...state.bps];
       state.mailCustom = before.mailCustom;
       state.staleSince = before.staleSince;
@@ -379,6 +386,9 @@ async function clearTour({ sent = false, held = false } = {}) {
 /* ─── Envoi ───
    Tout passe par email.js : un seul endroit pour l'encodage, le choix du
    lien selon l'appareil, la copie (HTML + texte) et les replis. */
+
+/** Fin de retouche : le texte n'est « modifié à la main » que s'il a changé. */
+let mailBefore = { text: "", custom: "" };
 
 /** Message courant : texte en cours d'édition, sinon texte du rapport. */
 function currentMessage() {
@@ -566,11 +576,13 @@ function bindSend() {
       mailEl.setAttribute("contenteditable", "false");
       btn.setAttribute("aria-pressed", "false");
       btn.querySelector("span").textContent = "Modifier le texte";
-      state.mailCustom = mailEl.innerText.trim();
+      const text = mailEl.innerText.trim();
+      state.mailCustom = text === mailBefore.text ? mailBefore.custom : text;
       renderReport();
       save();
       toast("Texte enregistré.", null, "ok");
     } else {
+      mailBefore = { text: mailEl.innerText.trim(), custom: state.mailCustom };
       mailEl.setAttribute("contenteditable", "true");
       btn.setAttribute("aria-pressed", "true");
       btn.querySelector("span").textContent = "Terminer la modification";
@@ -578,6 +590,12 @@ function bindSend() {
       toast("Modifiez directement le texte.");
     }
   };
+
+  // Chaque frappe est gardée : le téléphone peut fermer l'application à tout moment.
+  $("mail").addEventListener("input", () => {
+    state.mailCustom = $("mail").innerText.trim();
+    save();
+  });
 
   $("resetMail").onclick = async () => {
     if (state.mailCustom) {

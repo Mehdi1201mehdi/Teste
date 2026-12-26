@@ -1,5 +1,6 @@
 // Moteur de recherche générique (utilisé par la recherche de rue et de déchets) :
-// filtre "contient", puis fait remonter les résultats qui commencent par la saisie.
+// d'abord ce qui commence par la saisie, puis ce qui la contient, puis ce qui en
+// contient tous les mots dans un autre ordre (« barni jules »).
 
 import { norm } from "./utils.js";
 
@@ -13,10 +14,13 @@ import { norm } from "./utils.js";
 export function fuzzySearch(items, query, keyFn, limit = 12) {
   const nq = norm(query);
   if (!nq) return [];
-  const matches = items
-    .map((item) => [item, norm(keyFn(item))])
-    .filter(([, key]) => key.includes(nq));
-  const starts = matches.filter(([, key]) => key.startsWith(nq));
-  const rest = matches.filter(([, key]) => !key.startsWith(nq));
-  return [...starts, ...rest].slice(0, limit).map(([item]) => item);
+  const words = nq.split(" ");
+  const tiers = [[], [], []];
+  for (const item of items) {
+    const key = norm(keyFn(item));
+    if (key.startsWith(nq)) tiers[0].push(item);
+    else if (key.includes(nq)) tiers[1].push(item);
+    else if (words.length > 1 && words.every((w) => key.includes(w))) tiers[2].push(item);
+  }
+  return tiers.flat().slice(0, limit);
 }

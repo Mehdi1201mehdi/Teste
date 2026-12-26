@@ -2,7 +2,7 @@
 // Les lignes du message sont rédigées en français correct par phrase.js
 // (même ordre qu'avant : lieu précis, adresse, « : », déchets).
 
-import { ligne } from "./phrase.js";
+import { ligne, numero as numeroLisible } from "./phrase.js";
 
 // Les 7 précisions autorisées ; le libellé exact est conservé pour le message.
 export const PREC = {
@@ -41,13 +41,21 @@ export function adresseText(bp) {
  */
 export function mailLine(bp) {
   const { keys, custom } = splitPrecisions(bp);
-  // Numéro : celui du bon, sinon celui écrit dans « Devant le n°4 » (anciens bons).
-  let num = (bp.numero || "").trim();
-  if (!num) {
-    const m = (bp.precisions || []).join(" ").match(/n°\s*([0-9]+\s*(?:bis|ter|quater|[a-z])?)/i);
-    if (m) num = m[1];
+  return ligne({ rue: bp.rue, numero: numeroDe(bp), keys, custom }, bp.wastes || []);
+}
+
+/**
+ * Numéro du bon, sinon celui écrit dans « Devant le n°4 » (anciens bons). Un n°
+ * cité dans une précision libre (« derrière le n°12 ») n'est pas l'adresse.
+ */
+export function numeroDe(bp) {
+  const num = String(bp.numero || "").trim();
+  if (num) return num;
+  for (const label of bp.precisions || []) {
+    const m = String(label).match(/^(?:En face du|Devant le) n°\s*(\d+\s*(?:bis|ter|quater|[a-z])?)\s*$/i);
+    if (m) return m[1];
   }
-  return ligne({ rue: bp.rue, numero: num, keys, custom }, bp.wastes || []);
+  return "";
 }
 
 /** Construit un BP à partir de la saisie en cours (null si incomplète). */
@@ -92,10 +100,10 @@ export const wastesOk = (c) => c.wastes.length > 0;
 export function findDuplicate(bps, bp, except = null) {
   if (!bp || !bp.rue) return null;
   const rue = bp.rue.trim().toLowerCase();
-  const num = (bp.numero || "").trim().toLowerCase();
-  const index = bps.findIndex(
-    (b, i) => i !== except && (b.rue || "").trim().toLowerCase() === rue && (b.numero || "").trim().toLowerCase() === num,
-  );
+  // « 12bis », « 12 bis » et « 12B » : le même numéro.
+  const cle = (b) => numeroLisible(b.numero).toLowerCase();
+  const num = cle(bp);
+  const index = bps.findIndex((b, i) => i !== except && (b.rue || "").trim().toLowerCase() === rue && cle(b) === num);
   if (index < 0) return null;
   const sameWaste = (bp.wastes || []).some((w) => (bps[index].wastes || []).includes(w));
   return { index, sameWaste };

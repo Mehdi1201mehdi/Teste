@@ -3,7 +3,7 @@
 // elles passent directement au réseau et l'application retombe déjà, côté JS,
 // sur le secteur embarqué dans data/streets.json si le réseau est indisponible.
 
-const VERSION = "v11.0.0";
+const VERSION = "v11.0.1";
 const SHELL_CACHE = `brigade-verte-shell-${VERSION}`;
 const DATA_CACHE = `brigade-verte-data-${VERSION}`;
 // Tuiles du Plan IGN : cache persistant entre versions, borné (~700 tuiles ≈ 20 Mo).
@@ -73,7 +73,7 @@ const SHELL_ASSETS = [
   "./suivi/index.html",
 ];
 
-const DATA_ASSETS = ["./data/streets.json", "./data/streets-geo.json", "./data/waste.json", "./data/quartiers.geojson", "./data/secteurs.geojson"];
+const DATA_ASSETS = ["./data/streets.json", "./data/streets-geo.json", "./data/numeros.json", "./data/waste.json", "./data/quartiers.geojson", "./data/secteurs.geojson"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

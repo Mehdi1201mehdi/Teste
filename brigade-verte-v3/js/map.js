@@ -2,7 +2,7 @@
 // · Fond : Plan IGN (Géoplateforme, gratuit, sans clé), adouci aux couleurs de l'app.
 // · Quartiers : les 27 quartiers officiels d'Amiens Métropole (data/quartiers.geojson),
 //   teintés par secteur Brigade Verte, avec leur nom ; limites de secteur en pointillé.
-// · Dépôts : balises orange numérotées ; rue choisie : mire ; agent : point GPS.
+// · Dépôts : balises noires numérotées ; rue choisie : mire ; agent : point GPS.
 // · Hors connexion : si le fond IGN ne charge pas, les 1 437 rues embarquées
 //   s'affichent en points — la carte reste utilisable sans réseau.
 // Toucher la carte propose les rues les plus proches (jamais de choix imposé).
@@ -10,14 +10,14 @@
 
 import { esc } from "./utils.js";
 import { findNearestStreets } from "./locate.js";
-import { secteursData } from "./sectors.js";
+import { COLOR, COLOR_NONE, secteursData } from "./sectors.js";
 
 const L = window.L;
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Couleurs de secteur sur fond clair (identiques à tokens.css)
-const SEC = { CENTRE: "#6b4fc8", OUEST: "#2563a8", NORD: "#2e7d4f", EST: "#b8412f", SUD: "#9a6210" };
-const SEC_NONE = "#6b7280";
+// Mêmes couleurs de secteur que partout ailleurs.
+const SEC = COLOR;
+const SEC_NONE = COLOR_NONE;
 
 const IGN_URL =
   "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0" +
@@ -192,7 +192,12 @@ export function initMap(container, data, opts = {}) {
   // pan par défaut : le CENTRE est conservé quand la carte se replie/se redéploie
   // (clavier mobile) — la rue choisie reste au milieu au lieu de filer sous le compteur.
   new ResizeObserver(() => resized()).observe(host);
-  window.addEventListener("online", syncDots);
+  // Réseau revenu : les morceaux de carte manquants sont redemandés.
+  window.addEventListener("online", () => {
+    tileErrors = 0;
+    tiles.redraw();
+    syncDots();
+  });
   window.addEventListener("offline", syncDots);
 }
 
@@ -469,7 +474,7 @@ export function setTarget(name, { fly = true } = {}) {
   if (targetMarker) markerLayer.removeLayer(targetMarker);
   targetMarker = null;
   clearProbe();
-  if (!targetStreet) return;
+  if (!targetStreet) return highlightQuartier(null);
   targetMarker = L.marker([targetStreet.lat, targetStreet.lon], {
     interactive: false,
     keyboard: false,

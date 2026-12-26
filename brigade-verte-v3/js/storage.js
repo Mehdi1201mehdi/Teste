@@ -33,6 +33,7 @@ function defaultState() {
     current: emptyCurrent(),
     bps: [],
     editing: null,
+    parked: null, // saisie mise de côté pendant la modification d'un bon
     mailCustom: "",
     mailTo: "", // destinataire(s) du rapport, gardé d'une tournée à l'autre
     gps: true,
@@ -53,6 +54,7 @@ function migrate(saved) {
   if (!Array.isArray(c.wastes)) c.wastes = [];
   if (typeof c.secteurAuto !== "boolean") c.secteurAuto = true;
   if (!Array.isArray(saved.bps)) saved.bps = [];
+  saved.bps = saved.bps.filter((b) => b && typeof b === "object" && typeof b.rue === "string");
   if (!saved.wasteFreq || typeof saved.wasteFreq !== "object") saved.wasteFreq = {};
   if (typeof saved.mailTo !== "string") saved.mailTo = "";
 
@@ -70,8 +72,10 @@ function migrate(saved) {
   // la position dans la liste). Ajouté seulement s'il manque : un identifiant
   // venu d'une ancienne version est conservé.
   saved.bps.forEach((b) => {
-    if (b && typeof b === "object" && !b.id) b.id = newBpId();
+    if (!b.id) b.id = newBpId();
   });
+  // Modification d'un bon qui n'existe plus : abandonnée.
+  if (saved.editing != null && !saved.bps[saved.editing]) saved.editing = null;
   if (![1, 2, 3].includes(saved.stage)) saved.stage = 1;
   saved.version = SCHEMA;
   return saved;

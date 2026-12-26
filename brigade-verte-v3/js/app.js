@@ -14,8 +14,8 @@ import { loadStreets, streetEntry } from "./streets.js";
 import { loadWaste } from "./waste.js";
 import { adresseText } from "./bp.js";
 import { loadSectorContours } from "./sectors.js";
-import { initComposer, renderAllComposer, renderComposer, chooseRue, editBp, resetCurrent } from "./composer.js";
-import { initReport, renderReport, sectorCounts, sectorBarHtml, revealBp, revealSector, showOutlookAndroidFailed } from "./report.js";
+import { initComposer, renderAllComposer, renderComposer, chooseRue, editBp, resetCurrent, dropEdit } from "./composer.js";
+import { initReport, renderReport, sectorCounts, sectorBarHtml, revealBp, revealSector, showOutlookAndroidFailed, invalidateMail } from "./report.js";
 import { ANDROID_RETURN_PARAM } from "./email.js";
 import { showSuggestions } from "./components.js";
 import { fmtDist } from "./geo.js";
@@ -185,7 +185,7 @@ function bindSettings() {
       if (!ok) return;
     }
     // Une modification en cours visait un bon de l'ancienne tournée : abandonnée.
-    if (state.editing != null) resetCurrent({ silent: true });
+    if (state.editing != null) dropEdit();
     // Identifiants : conservés, complétés s'ils manquent ou se répètent.
     const seen = new Set();
     clean.forEach((b) => {
@@ -194,7 +194,7 @@ function bindSettings() {
     });
     state.bps = clean;
     state.staleSince = "";
-    state.mailCustom = "";
+    invalidateMail();
     state.editing = null;
     changed();
     save();
@@ -334,7 +334,7 @@ function restoreInputs() {
   $("streetInput").value = c.rue?.rue || "";
   $("numeroRue").value = c.numero || "";
   $("precCustom").value = c.precisionCustom || "";
-  if (c.rue) map.setTarget(c.rue.rue, { fly: false });
+  map.setTarget(c.rue ? c.rue.rue : null, { fly: false });
 }
 
 /**
@@ -345,10 +345,13 @@ function restoreInputs() {
 function syncTabs() {
   window.addEventListener("storage", (e) => {
     if (e.key !== STORAGE_KEY || e.newValue == null) return;
+    // Chaque onglet garde son écran : seule la tournée est partagée.
+    const { view, stage } = state;
     reload();
+    Object.assign(state, { view, stage });
     restoreInputs();
     changed();
-    renderComposer();
+    if (view === "terrain" && stage > 1 && !state.current.rue) go("terrain", 1);
     toast("Tournée mise à jour depuis un autre onglet.");
   });
 }
@@ -422,7 +425,7 @@ async function main() {
   });
 
   initComposer({ changed, reveal: revealBp });
-  initReport({ changed, edit: editBp, dropEdit: () => resetCurrent({ silent: true }) });
+  initReport({ changed, edit: editBp, dropEdit });
   initDashboard({
     edit: editBp,
     reveal: revealBp,
@@ -436,13 +439,18 @@ async function main() {
   initCollecte({
     // « Relever un dépôt ici » depuis la vue Collecte : l'adresse passe au Terrain.
     useAddress: (rue, num) => {
-      go("terrain", 1);
-      chooseRue(rue);
-      if (num) {
-        const input = $("numeroRue");
-        input.value = num;
-        input.dispatchEvent(new Event("input", { bubbles: true }));
+      // « Relever ici » est un nouveau dépôt : le bon en cours de modification reste tel quel.
+      if (state.editing != null) {
+        dropEdit();
+        renderTour();
       }
+      go("terrain", 1);
+      // Le numéro d'une autre adresse ne suit pas la nouvelle rue.
+      state.current.numero = "";
+      chooseRue(rue);
+      const input = $("numeroRue");
+      input.value = num || "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
     },
   });
   bindSettings();
